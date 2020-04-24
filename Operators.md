@@ -13,11 +13,17 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 #### Methods
 * **`Operator(x)`**
   Constructs an instance of `Operator`.
+  
   **Parameters**
+  
   * `x`: Either `int` or `ndarray`. In the latter case, the constructor checks that the given object is a square array of numbers, and raises appropriate errors if it is not.
+  
   **Action**
+  
   When `x` is an integer, the constructor initialises `matrix` as an `x`-dimensional identity array. When `x` is an array, it is assigned directly to `matrix`.
+  
   **Returns**
+  
   The initialised Operator object.
   
 * **`dimension()`**
@@ -25,31 +31,47 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 * **`(o_left)+(o_right)`**
   Returns the sum of two Operator objects.
+  
   **Parameters**
+  
   * `o_left`,`o_right`: Instances of the class Operator.
+  
   **Returns**
+  
   A new Operator object initialised with the sum of the addends' matrices.
 
 * **`(o_left)-(o_right)`**
   Returns the difference of two Operator objects.
+  
   **Parameters**
+  
   * `o_left`,`o_right`: Instances of the class Operator.
+  
   **Returns**
+  
   A new Operator object initialised with the difference of the arguments'matrices.
 
 * **`(o)*(a)`** or **`(a)*(o)`**
   Returns the Operator resulting either from: (1) the product of two Operator objects; (2) the multiplication of an Operator by a scalar.
+  
   **Parameters**
+  
   * `o`: Instance of the class Operator.
   * `a`: (1) Instance of the class operator; (2) scalar quantity (it is required that it can be cast into complex).
+  
   **Returns**
+  
   A new Operator object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
   
 * **`(o)**(exponent)
   Returns the Operator to the power of `exponent`.
+  
   **Parameters**
+  
   * `exponent`: Integer (either positive, negative, or 0).
+  
   **Returns**
+  
   A new Operator object initialised with the matrix of `o` to the power of `exponent`.
 
 
@@ -57,7 +79,11 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 * **`Random_Operator(d)`**
   Returns a randomly generated Operator of dimensions `d`.
+  
   **Parameters**
+  
   * `d`: Dimensions of the output Operator (positive integer).
+  
   **Returns**
+  
   An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-128., 128.).
