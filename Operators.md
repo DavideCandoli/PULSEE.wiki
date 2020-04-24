@@ -63,7 +63,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
   A new Operator object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
   
-* **`(o)**(exponent)
+* **`(o)**(exponent)`**
   Returns the Operator to the power of `exponent`.
   
   **Parameters**
@@ -73,6 +73,9 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   **Returns**
   
   A new Operator object initialised with the matrix of `o` to the power of `exponent`.
+  
+* **`exp()`**
+  Returns the exponential of the Operator, initialised with `scipy.linalg.expm(matrix)`.
 
 
 ### Other functions
