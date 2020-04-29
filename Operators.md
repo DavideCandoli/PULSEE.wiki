@@ -1,5 +1,3 @@
-# Operators
-
 Operators is the package which provides the classes for the representation of operators in finite-dimensional Hilbert spaces (as is the case of spin systems). Currently, these classes are:
 * `Operator`
 * `Density_Matrix(Operator)`
@@ -89,4 +87,4 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
   **Returns**
   
-  An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-128., 128.).
+  An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
