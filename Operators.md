@@ -24,6 +24,11 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
   The initialised Operator object.
   
+  **Raises**
+  * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a tuple, while array or integers are expected);
+  * `ValueError`, in two distinct cases: 1) if `x` is an array, when some elements of the array cannot be cast into complex numbers; 2) if `x` is a scalar, when it cannot be cast into an integer (such as strings);
+  * `IndexError`, when the passed array `x` is not a 2D square array.
+  
 * **`dimension()`**
   Returns the dimensions of the matrix, i.e. the dimensionality of the Hilbert space where the operator acts.
 
@@ -53,14 +58,18 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   Returns the Operator resulting either from: (1) the product of two Operator objects; (2) the multiplication of an Operator by a scalar.
   
   **Parameters**
-  
+
   * `o`: Instance of the class Operator.
   * `a`: (1) Instance of the class operator; (2) scalar quantity (it is required that it can be cast into complex).
-  
+
   **Returns**
-  
+
   A new Operator object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
-  
+
+  **Raises**
+
+  * `ValueError`, when `a` can neither be interpreted as an Operator object nor as a number.
+
 * **`(o)**(exponent)`**
   Returns the Operator to the power of `exponent`.
   
@@ -74,6 +83,21 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
 * **`exp()`**
   Returns the exponential of the Operator, initialised with `scipy.linalg.expm(matrix)`.
+
+* **`sim_trans(change_of_basis_operator)`**
+  Returns the Operator resulting from the similarity transformation P^{-1}MP, where M is the owner object and P is represented by `change_of_basis_operator`.
+  
+  **Parameters**
+  
+  * `change_of_basis_operator`: Operator object with self-explanatory name.
+
+  **Returns**
+
+  A new Operator object representing the outcome of the similarity transformation.
+  
+  **Raises**
+  * `TypeError`, when the argument passed to the method is not recognised as an instance of Operator;
+  * `LinAlgError`, when the matrix of `change_of_basis_operator` is singular.
 
 
 ### Other functions
