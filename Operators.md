@@ -89,12 +89,12 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
 * **`exp()`**
 
-  Returns the exponential of the Operator, initialised with `scipy.linalg.expm(matrix)`.
+  Returns the exponential of the Operator, which is a new Operator object initialised with `scipy.linalg.expm(matrix)`.
 
 * **`sim_trans(change_of_basis_operator)`**
 
-  Returns the Operator resulting from the similarity transformation <a href="https://www.codecogs.com/eqnedit.php?latex=\textup{P}^{-1}&space;\textup{M}&space;\textup{P}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textup{P}^{-1}&space;\textup{M}&space;\textup{P}" title="\textup{P}^{-1} \textup{M} \textup{P}" /></a>, where M is the owner object and P is represented by `change_of_basis_operator`.
-  
+  Returns the Operator resulting from the similarity transformation P<sup>-1</sup>MP, where M is the owner object and P is represented by `change_of_basis_operator`.
+
   **Parameters**
   
   * `change_of_basis_operator`: Operator object with self-explanatory name.
@@ -107,6 +107,9 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   * `TypeError`, when the argument passed to the method is not recognised as an instance of Operator;
   * `LinAlgError`, when the matrix of `change_of_basis_operator` is singular.
 
+* **`trace()`**
+
+  Returns the trace of the operator (which is a complex number).
 
 ### Other functions
 
