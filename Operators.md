@@ -10,6 +10,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 #### Methods
 * **`Operator(x)`**
+
   Constructs an instance of `Operator`.
   
   **Parameters**
@@ -30,9 +31,11 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   * `IndexError`, when the passed array `x` is not a 2D square array.
   
 * **`dimension()`**
+
   Returns the dimensions of the matrix, i.e. the dimensionality of the Hilbert space where the operator acts.
 
 * **`(o_left)+(o_right)`**
+
   Returns the sum of two Operator objects.
   
   **Parameters**
@@ -44,6 +47,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   A new Operator object initialised with the sum of the addends' matrices.
 
 * **`(o_left)-(o_right)`**
+
   Returns the difference of two Operator objects.
   
   **Parameters**
@@ -55,6 +59,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   A new Operator object initialised with the difference of the arguments'matrices.
 
 * **`(o)*(a)`** or **`(a)*(o)`**
+
   Returns the Operator resulting either from: (1) the product of two Operator objects; (2) the multiplication of an Operator by a scalar.
   
   **Parameters**
@@ -71,6 +76,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   * `ValueError`, when `a` can neither be interpreted as an Operator object nor as a number.
 
 * **`(o)**(exponent)`**
+
   Returns the Operator to the power of `exponent`.
   
   **Parameters**
@@ -82,10 +88,12 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   A new Operator object initialised with the matrix of `o` to the power of `exponent`.
   
 * **`exp()`**
+
   Returns the exponential of the Operator, initialised with `scipy.linalg.expm(matrix)`.
 
 * **`sim_trans(change_of_basis_operator)`**
-  Returns the Operator resulting from the similarity transformation P^{-1}MP, where M is the owner object and P is represented by `change_of_basis_operator`.
+
+  Returns the Operator resulting from the similarity transformation <a href="https://www.codecogs.com/eqnedit.php?latex=\textup{P}^{-1}&space;\textup{M}&space;\textup{P}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\textup{P}^{-1}&space;\textup{M}&space;\textup{P}" title="\textup{P}^{-1} \textup{M} \textup{P}" /></a>, where M is the owner object and P is represented by `change_of_basis_operator`.
   
   **Parameters**
   
