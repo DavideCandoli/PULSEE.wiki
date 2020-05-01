@@ -111,6 +111,10 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
   Returns the trace of the operator (which is a complex number).
 
+* **`dagger()`**
+
+  Returns a new Operator object initialised with the adjoint (complex conjugate transposed) of the matrix of the owner object.
+
 ### Other functions
 
 * **`Random_Operator(d)`**
@@ -123,3 +127,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   **Returns**
   
   An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
+  
+* **`Commutator(A, B)`**
+
+  Returns a new Operator object representing the Commutator of the instances of class Operator `A` and `B`.
