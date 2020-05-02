@@ -145,8 +145,22 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 * **`check_hermitianity()`**
 
-  Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint (within a relative error tolerance of 10<sup>-10</sup>) (`True`) or not (`False`).
+  Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint, comparing their matrix attributes element-wise (with a relative error tolerance of 10<sup>-10</sup>).
+  
+  **Returns**
+  
+  `True`, when hermitianity is verified.
+  `False`, when hermitianity is not verified.
 
+  
+* **`check_unit_trace()`**
+
+  Returns a boolean which expresses whether the trace of the Density_Matrix is equal to 1, within a relative error tolerance of 10<sup>-10</sup>.
+  
+  **Returns**
+  
+  `True`, when unit trace is verified.
+  `False`, when unit trace is not verified.
 
 ### Other functions
 
