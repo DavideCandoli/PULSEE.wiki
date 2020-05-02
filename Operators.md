@@ -8,6 +8,12 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 ### Class Operator
 
+#### Attributes
+
+* `matrix`
+
+  Square array of complex numbers.
+
 #### Methods
 * **`Operator(x)`**
 
@@ -133,7 +139,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
   A new Operator object equivalent to the owner object but expressed in the new picture.
 
-### Class Density_Matrix
+### Class Density_Matrix(Operator)
 
 #### Methods
 
