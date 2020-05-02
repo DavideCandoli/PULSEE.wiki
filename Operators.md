@@ -91,7 +91,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
   Returns the exponential of the Operator.
   
-  This a new Operator object initialised applying to the Operator's matrix the function `expm(A, q)`, which leverages the Pade approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
+  This is a new Operator object constructed using the function `expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
 
 * **`sim_trans(change_of_basis_operator)`**
 
@@ -132,6 +132,15 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   **Returns**
 
   A new Operator object equivalent to the owner object but expressed in the new picture.
+
+### Class Density_Matrix
+
+#### Methods
+
+* **`check_hermitianity()`**
+
+  Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint (within a relative error tolerance of 10<sup>-10</sup>) (`True`) or not (`False`).
+
 
 ### Other functions
 
