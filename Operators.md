@@ -89,7 +89,9 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
 * **`exp()`**
 
-  Returns the exponential of the Operator, which is a new Operator object initialised with `scipy.linalg.expm(matrix)`.
+  Returns the exponential of the Operator.
+  
+  This a new Operator object initialised applying to the Operator's matrix the function `expm(A, q)`, which leverages the Pade approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
 
 * **`sim_trans(change_of_basis_operator)`**
 
@@ -125,7 +127,7 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   
   * `time`: Instant of evaluation of the Operator in the new picture.
   
-  * `invert`: When it is False, the owner Operator object is assumed to be expressed in the Schroedinger picture and it is converted into the Dirac's one. When it is True, the owner object is thought in the Dirac picture and the opposite operation is performed.
+  * `invert`: When it is False, the owner Operator object is assumed to be expressed in the Schroedinger picture and is converted into the Dirac's one. When it is True, the owner object is thought in the Dirac picture and the opposite operation is performed.
 
   **Returns**
 
