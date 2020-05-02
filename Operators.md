@@ -138,18 +138,15 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   **Returns**
 
   A new Operator object equivalent to the owner object but expressed in the new picture.
-
-### Class Density_Matrix(Operator)
-
-#### Methods
-
+  
 * **`check_hermitianity()`**
 
-  Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint, comparing their matrix attributes element-wise (with a relative error tolerance of 10<sup>-10</sup>).
+  Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint, comparing their matrix attributes element-wise with a relative error tolerance of 10<sup>-10</sup>.
   
   **Returns**
   
   `True`, when hermitianity is verified.
+  
   `False`, when hermitianity is not verified.
 
   
@@ -160,7 +157,22 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
   **Returns**
   
   `True`, when unit trace is verified.
+  
   `False`, when unit trace is not verified.
+
+* **`check_positivity()`**
+
+  Returns a boolean which expresses whether a Density_Matrix is a positive operator, i.e. its matrix has only non-negative eigenvalues.
+  
+  **Returns**
+  
+  `True`, when positivity is verified.
+  
+  `False`, when positivity is not verified.
+
+### Class Density_Matrix(Operator)
+
+#### Methods
 
 ### Other functions
 
