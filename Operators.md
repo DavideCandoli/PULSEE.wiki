@@ -115,6 +115,22 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
   Returns a new Operator object initialised with the adjoint (complex conjugate transposed) of the matrix of the owner object.
 
+* **`interaction_picture(unperturbed_hamiltonian, time, invert=False)`**
+
+  Casts the Operator either in its Dirac picture or back to the Schroedinger picture, according to the given (stationary) `unperturbed_hamiltonian`.
+
+  **Parameters**
+  
+  * `unperturbed_hamiltonian`: Operator object with self-explanatory name.
+  
+  * `time`: Instant of evaluation of the Operator in the new picture.
+  
+  * `invert`: When it is False, the owner Operator object is assumed to be expressed in the Schroedinger picture and it is converted into the Dirac's one. When it is True, the owner object is thought in the Dirac picture and the opposite operation is performed.
+
+  **Returns**
+
+  A new Operator object equivalent to the owner object but expressed in the new picture.
+
 ### Other functions
 
 * **`Random_Operator(d)`**
