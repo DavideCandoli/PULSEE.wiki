@@ -40,10 +40,12 @@ Operators are linear applications which transform vectors inside a given linear 
     1. if `x` is an array, when some elements of the array cannot be cast into complex numbers;
     1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
   * `IndexError`, when the passed array `x` is not a 2D square array.
-  
+
+
 * **`dimension()`**
 
   Returns the dimensions of the matrix, i.e. the dimensionality of the Hilbert space where the operator acts.
+
 
 * **`(o_left)+(o_right)`**
 
@@ -57,6 +59,7 @@ Operators are linear applications which transform vectors inside a given linear 
   
   A new Operator object initialised with the sum of the addends' matrices.
 
+
 * **`(o_left)-(o_right)`**
 
   Returns the difference of two Operator objects.
@@ -68,6 +71,7 @@ Operators are linear applications which transform vectors inside a given linear 
   **Returns**
   
   A new Operator object initialised with the difference of the arguments'matrices.
+
 
 * **`(o)*(a)`** or **`(a)*(o)`**
 
@@ -86,6 +90,7 @@ Operators are linear applications which transform vectors inside a given linear 
 
   * `ValueError`, when `a` can neither be interpreted as an Operator object nor as a number.
 
+
 * **`(o)**(exponent)`**
 
   Returns the Operator to the power of `exponent`.
@@ -97,21 +102,23 @@ Operators are linear applications which transform vectors inside a given linear 
   **Returns**
   
   A new Operator object initialised with the matrix of `o` to the power of `exponent`.
-  
+
+
 * **`exp()`**
 
   Returns the exponential of the Operator.
   
   This is a new Operator object constructed using the function `expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
 
-* **`sim_trans(change_of_basis_operator)`**
+
+* **`sim_trans(change_of_basis_operator, exp=False)`**
 
   Returns the Operator resulting from the similarity transformation P<sup>-1</sup>MP, where M is the owner object and P is represented by `change_of_basis_operator`.
 
   **Parameters**
   
   * `change_of_basis_operator`: Operator object with self-explanatory name.
-  * `exp`: boolean, which specifies wether the change of basis is performed using the `change_of_basis_operator` by itself or its exponential `change_of_basis_operator.exp()`.
+  * `exp`: boolean, which specifies whether the change of basis is performed using the `change_of_basis_operator` by itself (`exp=False`) or its exponential `change_of_basis_operator.exp()` (`exp=True`). Default value is set to `False`.
 
   **Returns**
 
@@ -121,13 +128,16 @@ Operators are linear applications which transform vectors inside a given linear 
   * `TypeError`, when the argument passed to the method is not recognised as an instance of Operator;
   * `LinAlgError`, when the matrix of `change_of_basis_operator` is singular.
 
+
 * **`trace()`**
 
   Returns the trace of the operator (which is a complex number).
 
+
 * **`dagger()`**
 
   Returns a new Operator object initialised with the adjoint (complex conjugate transposed) of the matrix of the owner object.
+
 
 * **`interaction_picture(unperturbed_hamiltonian, time, invert=False)`**
 
@@ -144,7 +154,8 @@ Operators are linear applications which transform vectors inside a given linear 
   **Returns**
 
   A new Operator object equivalent to the owner object but expressed in the new picture.
-  
+
+
 * **`check_hermitianity()`**
 
   Returns a boolean which expresses whether the Density_Matrix is equal to its adjoint, comparing their matrix attributes element-wise with a relative error tolerance of 10<sup>-10</sup>.
@@ -165,6 +176,7 @@ Operators are linear applications which transform vectors inside a given linear 
   `True`, when unit trace is verified.
   
   `False`, when unit trace is not verified.
+
 
 * **`check_positivity()`**
 
@@ -216,9 +228,24 @@ The axiomatic definition of density matrix is based on the following properties:
     1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
   * `IndexError`, when the passed array `x` is not a 2D square array.
 
+
+* **`free_evolution(stat_hamiltonian, time)`**
+
+  Returns the density matrix represented by the owner object evolved through a time interval `time` under the action of the stationary Hamiltonian `stat_hamiltonian`.
+  
+  **Parameters**
+  
+  * `stat_hamiltonian`: Instance of the class `Observable`, or in general an hermitian Operator, representing the stationary Hamiltonian of the system;
+  * `time`: Floating-point number representing the duration of the evolution.
+  
+  **Returns**
+  
+  A `Density_Matrix` object representing the evolved state.
+
 ### Other functions
 
 * **`Random_Operator(d)`**
+
   Returns a randomly generated Operator of dimensions `d`.
   
   **Parameters**
@@ -228,7 +255,34 @@ The axiomatic definition of density matrix is based on the following properties:
   **Returns**
   
   An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
+
+
+* **`Random_Hermitian(d)`**
+
+  Returns a randomly generated hermitian Operator of dimensions `d`.
   
+  **Parameters**
+  
+  * `d`: Dimensions of the output Operator (positive integer).
+  
+  **Returns**
+  
+  An Operator object equal to its adjoint whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
+
+
+* **`Random_Density_Matrix(d)`**
+
+  Returns a randomly generated density matrix of dimensions `d`.
+  
+  **Parameters**
+  
+  * `d`: Dimensions of the output Operator (positive integer).
+  
+  **Returns**
+  
+  A `Density_Matrix` object whose matrix is `d`-dimensional and has eigenvalues randomly generated in the interval \[0, 10.).
+
+
 * **`Commutator(A, B)`**
 
   Returns a new Operator object representing the Commutator of the instances of class Operator `A` and `B`.
