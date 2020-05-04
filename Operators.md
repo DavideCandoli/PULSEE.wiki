@@ -183,10 +183,24 @@ Operators are linear applications which transform vectors inside a given linear 
   Returns a boolean which expresses whether a Density_Matrix is a positive operator, i.e. its matrix has only non-negative eigenvalues.
   
   **Returns**
-  
+
   `True`, when positivity is verified.
-  
+
   `False`, when positivity is not verified.
+
+* **`cast_to_Density_Matrix()`**
+
+  Returns an object of the class `Density_Matrix` initialised with the matrix of the owner Operator, if all the properties of a density matrix are satisfied.
+
+  **Raises**
+  
+  `ValueError`, when any of the three properties of density matrices is missing in the matrix of the owner object. Also, an error message displaying which properties are not satisfied is shown.
+  
+
+* **`free_evolution(stat_hamiltonian, time)`**
+
+  Tries to cast the Operator into the type Density_Matrix (using method `cast_to_Density_Matrix`), and in case of success returns this object evolved through the time `time` under the effect of `stat_hamiltonian`, calling the method of Density_Matrix with the same name. See the description of `Density_Matrix.free_evolution` below for details.
+
 
 ### Class Density_Matrix(Operator)
 
@@ -224,7 +238,7 @@ The axiomatic definition of density matrix is based on the following properties:
   * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a tuple, while array or integer are expected);
   * `ValueError`, in three distinct cases:
     1. when `x` is an array and some elements of the array cannot be cast into complex numbers;
-    1. when `x` is an array and some of the three definining properties (hermitianity, unit trace and positivity) are not verified;
+    1. when `x` is an array and some of the three definining properties (hermitianity, unit trace and positivity) are not verified. Also, an error message displaying which properties are missing is shown;
     1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
   * `IndexError`, when the passed array `x` is not a 2D square array.
 
@@ -264,10 +278,10 @@ The axiomatic definition of density matrix is based on the following properties:
   **Parameters**
   
   * `d`: Dimensions of the output Operator (positive integer).
-  
+
   **Returns**
-  
-  An Operator object equal to its adjoint whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
+
+  A hermitian Operator object (equal to its adjoint) whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
 
 
 * **`Random_Density_Matrix(d)`**
