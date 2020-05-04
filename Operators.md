@@ -190,7 +190,7 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`cast_to_Density_Matrix()`**
 
-  Returns an object of the class `Density_Matrix` initialised with the matrix of the owner Operator, if all the properties of a density matrix are satisfied.
+  Returns an object of the class `Density_Matrix` initialised with the matrix of the owner Operator object, if all the properties of a density matrix are satisfied.
 
   **Raises**
   
@@ -199,7 +199,20 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`free_evolution(stat_hamiltonian, time)`**
 
-  Tries to cast the Operator into the type Density_Matrix (using method `cast_to_Density_Matrix`), and in case of success returns this object evolved through the time `time` under the effect of `stat_hamiltonian`, calling the method of Density_Matrix with the same name. See the description of `Density_Matrix.free_evolution` below for details.
+  Tries to cast the Operator into the type `Density_Matrix` (using method `cast_to_Density_Matrix`), and in case of success returns this object evolved through the time `time` under the effect of `stat_hamiltonian`, calling the method of `Density_Matrix` with the same name. See the description of `Density_Matrix.free_evolution` below for details.
+  
+  
+* **`cast_to_Observable()`**
+
+  Returns an object of the class `Observable` initialised with the matrix of the owner Operator object, if it is hermitian.
+
+  **Raises**
+
+  `ValueError`, when the owner Operator object is not hermitian.
+  
+* **`expectation_value(density_matrix)`**
+
+  Tries to cast the Operator into the type `Observable` (using method `cast_to_Observable`), and in case of success returns its expectation value in the state represented by `density_matrix`, calling the method of `Observable` with the same name. See the description of `Observable.expectation_value` below for details.
 
 
 ### Class Density_Matrix(Operator)
