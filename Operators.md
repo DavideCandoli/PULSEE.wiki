@@ -288,6 +288,18 @@ The expectation value of an observable of a quantum system in a certain state is
     1. when `x` is an array but it is not hermitian;
     1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
   * `IndexError`, when the passed array `x` is not a 2D square array.
+  
+* **`expectation_value(density_matrix)`**
+
+  Returns the expectation value of the observable calculated in the state represented by `density_matrix`.
+  
+  **Parameters**
+  
+  * `density_matrix`: `Density_Matrix` object or just an Operator which satisfies the defining properties of density matrices.
+  
+  **Returns**
+  
+  In general, a complex number representing the expectation value of the observable for the given density matrix. When the imaginary part of this number is smaller than 10<sup>-10</sup> (in absolute value), only the real part is retained.
 
 
 
@@ -306,17 +318,17 @@ The expectation value of an observable of a quantum system in a certain state is
   An Operator object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
 
 
-* **`Random_Hermitian(d)`**
+* **`Random_Observable(d)`**
 
-  Returns a randomly generated hermitian Operator of dimensions `d`.
+  Returns a randomly generated observable of dimensions `d`.
   
   **Parameters**
   
-  * `d`: Dimensions of the output Operator (positive integer).
+  * `d`: Dimensions of the output `Observable` object (positive integer).
 
   **Returns**
 
-  A hermitian Operator object (equal to its adjoint) whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
+  An `Observable` object whose matrix is `d`-dimensional and has random complex elements with real and imaginary parts in the half-open interval \[-10., 10.).
 
 
 * **`Random_Density_Matrix(d)`**
