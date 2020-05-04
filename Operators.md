@@ -237,8 +237,8 @@ The axiomatic definition of density matrix is based on the following properties:
   **Raises**
   * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a tuple, while array or integer are expected);
   * `ValueError`, in three distinct cases:
-    1. when `x` is an array and some elements of the array cannot be cast into complex numbers;
-    1. when `x` is an array and some of the three definining properties (hermitianity, unit trace and positivity) are not verified. Also, an error message displaying which properties are missing is shown;
+    1. when `x` is an array but some elements of the array cannot be cast into complex numbers;
+    1. when `x` is an array but some of the three definining properties (hermitianity, unit trace and positivity) are not verified. Also, an error message displaying which properties are missing is shown;
     1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
   * `IndexError`, when the passed array `x` is not a 2D square array.
 
@@ -255,6 +255,41 @@ The axiomatic definition of density matrix is based on the following properties:
   **Returns**
   
   A `Density_Matrix` object representing the evolved state.
+
+
+### Class Observable(Operator)
+
+Observables are the measurable properties of a physical system, and in quantum mechanics are represented by hermitian operators.
+
+The expectation value of an observable of a quantum system in a certain state is conventionally computed as the bra-operator-ket product of the observable's operator in between the state vectors. Alternatively, one can exploit the density matrix representation of the state and find the expectation value as the trace of the product of the density matrix and the observable's operator.
+
+#### Methods
+
+* **`Observable(x)`**
+
+  Constructs an instance of `Observable`.
+  
+  **Parameters**
+  
+  * `x`: Either `int` or `ndarray`. In the latter case, the constructor checks that the given object is a hermitian square matrix, and raises appropriate errors if it is not.
+  
+  **Action**
+  
+  When `x` is an integer, the constructor initialises `matrix` as an `x`-dimensional identity operator. When `x` is an array, it is assigned directly to `matrix`.
+  
+  **Returns**
+  
+  The initialised Operator object.
+  
+  **Raises**
+  * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a tuple, while array or integer are expected);
+  * `ValueError`, in three distinct cases:
+    1. when `x` is an array but some elements of the array cannot be cast into complex numbers;
+    1. when `x` is an array but it is not hermitian;
+    1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
+  * `IndexError`, when the passed array `x` is not a 2D square array.
+
+
 
 ### Other functions
 
