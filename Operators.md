@@ -379,3 +379,19 @@ The expectation value of an observable of a quantum system in a certain state is
 * **`Commutator(A, B)`**
 
   Returns a new Operator object representing the Commutator of the instances of class Operator `A` and `B`.
+  
+* **`Integrate_Operator(O, t1, t2)`**
+
+  Returns an Operator representing the integral of an Operator function of a single real parameter.
+  
+  **Parameters**
+  
+  * `O`: Function to be integrated. Technically, a Python function which takes a real number as a unique argument and returns Operator objects;
+
+  * `t1`: Real number representing the left bound of the interval of integration;
+  
+  * `t2`: Real number representing the right bound of the interval of integration.
+  
+  **Returns**
+  
+  An Operator object computed applying the trapezoidal rule to the input function `O`. This latter is sampled at discrete equally-spaced points with a step width of ~10<sup>-2<\sup>.
