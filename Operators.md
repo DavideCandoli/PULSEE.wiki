@@ -89,6 +89,25 @@ Operators are linear applications which transform vectors inside a given linear 
   **Raises**
 
   * `ValueError`, when `a` can neither be interpreted as an Operator object nor as a number.
+  
+
+* **`(o)/(c)`**
+
+  Returns the Operator divided by a complex number.
+  
+  **Parameters**
+  
+  * `o`: Instance of the class Operator.
+  * `c`: Scalar quantity (it is required that it can be cast to complex).
+  
+  **Returns**
+  
+  A new Operator object initialised with the division of the matrix of `o` by the quantity `c`.
+  
+  **Raises**
+  
+  * `ValueError`, when the casting of `c` into complex number type fails;
+  * `ZeroDivisionError`, when `c` is cast to 0.
 
 
 * **`(o)**(exponent)`**
