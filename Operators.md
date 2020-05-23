@@ -380,7 +380,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   Returns a new Operator object representing the Commutator of the instances of class Operator `A` and `B`.
   
-* **`Integrate_Operator(O, t1, t2)`**
+* **`Integrate_Operator(O, left_bound, right_bound)`**
 
   Returns an Operator representing the integral of an Operator function of a single real parameter.
   
@@ -388,10 +388,25 @@ The expectation value of an observable of a quantum system in a certain state is
   
   * `O`: Function to be integrated. Technically, a Python function which takes a real number as a unique argument and returns Operator objects;
 
-  * `t1`: Real number representing the left bound of the interval of integration;
+  * `left_bound`: Real number representing the left bound of the interval of integration;
   
-  * `t2`: Real number representing the right bound of the interval of integration.
+  * `right_bound`: Real number representing the right bound of the interval of integration.
   
   **Returns**
   
-  An Operator object computed applying the trapezoidal rule to the input function `O`. This latter is sampled at discrete equally-spaced points with a step width of ~10<sup>-2<\sup>.
+  An Operator object computed applying the trapezoidal rule to the input function `O`. This latter is sampled at discrete equally-spaced points with a step width of ~10<sup>-2</sup>.
+  
+
+* **`Magnus_Expansion_1st_Term(Hamiltonian, t)`**
+
+  Returns an Operator representing the 1<sup>st</sup> order term of the Magnus expansion of the passed time dependent Hamiltonian over the time interval \[0, `t`].
+  
+  **Parameters**
+  
+  * `Hamiltonian`: Time-dependent Hamiltonian. Technically, a Python function of a real parameter which returns `Observable` objects;
+  
+  * `t`: Real number indicating the final time for the integration of the Magnus term;
+  
+  **Returns**
+
+  An Operator object resulting from the integration of `Hamiltonian` over the time interval \[0, `t`], multiplied by `-1j`.
