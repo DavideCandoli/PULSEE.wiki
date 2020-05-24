@@ -379,34 +379,36 @@ The expectation value of an observable of a quantum system in a certain state is
 * **`Commutator(A, B)`**
 
   Returns a new Operator object representing the Commutator of the instances of class Operator `A` and `B`.
-  
-* **`Integrate_Operator(O, left_bound, right_bound)`**
 
-  Returns an Operator representing the integral of an Operator function of a single real parameter.
+
+* **`Magnus_Expansion_1st_Term(h, time_step)`**
+
+  Returns the 1<sup>st</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian.
   
   **Parameters**
   
-  * `O`: Function to be integrated. Technically, a Python function which takes a real number as a unique argument and returns Operator objects;
+  * `h`: Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
-  * `left_bound`: Real number representing the left bound of the interval of integration;
-  
-  * `right_bound`: Real number representing the right bound of the interval of integration.
-  
+  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`.
+
   **Returns**
-  
-  An Operator object computed applying the trapezoidal rule to the input function `O`. This latter is sampled at discrete equally-spaced points with a step width of ~10<sup>-2</sup>.
-  
 
-* **`Magnus_Expansion_1st_Term(Hamiltonian, t)`**
+  An Operator object resulting from the integral of `h` over the whole array size, multiplied by `-1j`. The integration is carried out through the traditional trapezoidal rule.
 
-  Returns an Operator representing the 1<sup>st</sup> order term of the Magnus expansion of the passed time dependent Hamiltonian over the time interval \[0, `t`].
-  
+
+* **`Magnus_Expansion_2nd_Term(h, time_step)`**
+
+  Returns the 2<sup>nd</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian.
+
   **Parameters**
-  
-  * `Hamiltonian`: Time-dependent Hamiltonian. Technically, a Python function of a real parameter which returns `Observable` objects;
-  
-  * `t`: Real number indicating the final time for the integration of the Magnus term;
-  
+
+  * `h`: Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
+
+  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`.
+
   **Returns**
 
-  An Operator object resulting from the integration of `Hamiltonian` over the time interval \[0, `t`], multiplied by `-1j`.
+  An Operator object representing the 2<sup>nd</sup> order Magnus term of the Hamiltonian, calculated summing and applying `Commutator` to the elements in `h`.
+
+
+
