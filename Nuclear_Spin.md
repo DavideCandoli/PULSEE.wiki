@@ -77,7 +77,10 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   * `TypeError`, when the argument `s` cannot be cast to `float`;
   * `ValueError`, when the argument `s` is not a half-integer number.
   
-  
+
+* **`multiplicity()`**
+
+  Returns the spin state multiplicity, namely 2s+1, where s is the spin quantum number.
   
   
   
