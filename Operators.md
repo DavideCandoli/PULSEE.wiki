@@ -385,7 +385,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   Returns the 1<sup>st</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian. The mathematical formula of this term is
   
-  [[Magnus1st.png]]
+[[Magnus1st.png]]
   
   **Parameters**
   
@@ -402,7 +402,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   Returns the 2<sup>nd</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian. The mathematical expression of this term is
   
-  [[Magnus2nd.png]]
+[[Magnus2nd.png]]
 
   **Parameters**
 

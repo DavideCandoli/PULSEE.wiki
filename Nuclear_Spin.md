@@ -15,7 +15,7 @@ The spin vector operator **I** can be expressed in different bases. Its cartesia
 
 The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub> and I<sub>-1</sub>, and they are related to the cartesian basis through the following conversion rules
 
-[[Wiki_Pictures/SphericalCartesianCoordinatesAM.png]]
+[[Wiki_Pictures/SphericalCartesianCoordinatesAMSmall.png]]
 
 
 #### Attributes
