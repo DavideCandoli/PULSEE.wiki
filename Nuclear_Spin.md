@@ -1,5 +1,6 @@
 `Nuclear_Spin` is the package dedicated to the definition of the same-named class. Its instances represent full-fledged nuclear spins, equipped with their Operator representations in cartesian and spherical components and other useful parameters.
 
+
 ### Class Nuclear_Spin
 
 Atomic nuclei, which are the main physical systems investigated through NMR/NQR techniques, possess a spin or intrinsic angular momentum. As opposed to the orbital angular momentum, spin quantum numbers can take half-integer values
@@ -15,3 +16,40 @@ The spin vector operator **I** can be expressed in different bases. Its cartesia
 The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub> and I<sub>-1</sub>, and they are related to the cartesian basis through the following conversion rules
 
 [[Wiki_Pictures/SphericalCartesianCoordinatesAM.png]]
+
+
+#### Attributes
+
+* `quantum_number`
+
+  Half-integer `float` representing the spin quantum number.
+  
+* `d`
+
+  `int`, indicating the dimensions of the spin Hilbert space.
+  
+* `I`
+
+  Dictionary whose values are Operator objects representing the cartesian and spherical components of the spin.
+  
+  * `I['+']`: spin raising operator;
+  
+  * `I['-']`: spin lowering operator;
+  
+  * `I['x']`: spin x component;
+  
+  * `I['y']`: spin y component;
+  
+  * `I['z']`: spin z component;
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
