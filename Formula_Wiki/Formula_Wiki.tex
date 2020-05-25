@@ -1,0 +1,64 @@
+\documentclass[12pt, a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{lmodern}
+\usepackage{titlepic}
+
+\usepackage{multicol}
+\usepackage{wrapfig}
+\usepackage{geometry}
+\usepackage[export]{adjustbox}
+
+\usepackage{physics}
+\usepackage{graphicx, caption}
+\usepackage{amsmath}
+\usepackage{amsbsy}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{array}
+
+\graphicspath{{Figures/}}
+
+\usepackage{upgreek}
+
+\usepackage{cite}
+%\usepackage[citestyle=numeric]{biblatex}
+%\addbibresource{ProjectReport.bib}
+
+
+\begin{document}
+
+\begin{equation}
+[I_i, I_j] = i \hslash \epsilon_{ijk} I_k
+\label{AngularMomentumCommutationRelation}
+\end{equation}
+
+\begin{equation}
+\Omega_1 =
+- \frac{i}{\hslash} \int_0^t dt_1 \mathcal{H}(t_1)
+\label{MagnusExpansion1st}
+\end{equation}
+
+\begin{equation}
+\Omega_2 =
+-\frac{1}{2 \hslash^2} \int_0^t dt_1 \int_0^{t_1} dt_2
+[\mathcal{H}(t_1),
+\mathcal{H}(t_2)]
+\label{MagnusExpansion2nd}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+I_{+} = I_x + iI_y& \qquad I_x = \tfrac{1}{2} (I_+ + I_-) \\
+I_{-} = I_x - iI_y& \qquad I_y = \tfrac{1}{2i} (I_+ - I_-) \\
+&I_0 = I_z
+\end{aligned}
+\end{equation}
+
+\end{document}
+
+
+
+
