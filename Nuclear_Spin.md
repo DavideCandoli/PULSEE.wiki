@@ -10,8 +10,8 @@ so that the multiplicity of their states can take both even and odd values.
 
 The spin vector operator **I** can be expressed in different bases. Its cartesian components are denoted as I<sub>x</sub>, I<sub>y</sub>, I<sub>z</sub>, and obey the commutation relations
 
-[[Wiki_Pictures/CommutationRelationAngularMomentum]]
+[[Wiki_Pictures/CommutationRelationAngularMomentum.png]]
 
 The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub> and I<sub>-1</sub>, and they are related to the cartesian basis through the following conversion rules
 
-[[Wiki_Pictures/SphericalCartesianCoordinatesAM]]
+[[Wiki_Pictures/SphericalCartesianCoordinatesAM.png]]
