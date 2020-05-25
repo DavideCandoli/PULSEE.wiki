@@ -80,9 +80,18 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
 
 * **`multiplicity()`**
 
-  Returns the spin state multiplicity, namely 2s+1, where s is the spin quantum number.
+  Returns the spin state multiplicity, namely 2*`quantum_number`+1.
   
   
+* **`raising_operator()`**
+
+  Returns the raising operator of the spin, built up using its action on the eigenstates of the z component of the spin.
+  
+  [[Wiki_Pictures/RaisingLoweringOperator.png]]
+  
+* **`lowering_operator()`**
+  
+  Returns the lowering operator of the spin, built up using its action on the eigenstates of the z component of the spin (see above).
   
   
   
