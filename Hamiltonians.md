@@ -11,7 +11,9 @@ Each one of these contributions is represented by a distinct function, which tak
 
 1. **`H_Zeeman(spin, theta_z, phi_z, H_0)`**
 
-  Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field.
+  Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field. The mathematical formula for this quantity is the following:
+  
+  [[Wiki_Pictures/ZeemanHamiltonian.png]]
   
   **Parameters**
   
