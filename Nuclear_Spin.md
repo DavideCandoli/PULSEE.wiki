@@ -43,7 +43,39 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   * `I['z']`: spin z component;
 
   
+#### Methods
+
+* **`Nuclear_Spin(s=1)`**
+
+  Constructs an instance of `Nuclear_Spin`.
   
+  **Parameters**
+  
+  * `s`: `float`, interpreted as the spin quantum number. The constructor checks that it can be cast to float and in this case if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed.
+  
+  **Action**
+  
+  Assigns the passed argument to the attribute `quantum_number`.
+  
+  Initialises the attribute `d` with the method `multiplicity()` (see below).
+  
+  Initialises the elements of the dictionary `I` using the methods described later, according to the following correspondence.
+  
+  | `I`  | Method                    |
+  | ---  | ------------------------- |
+  | `x`  | `cartesian_operator()[0]` |
+  | `y`  | `cartesian_operator()[1]` |
+  | `z`  | `cartesian_operator()[2]` |
+  | `+`  | `raising_operator()`      |
+  | `-`  | `lowering_operator()`     |
+
+  **Returns**
+  
+  The initialised Nuclear_Spin object.
+  
+  **Raises**
+  * `TypeError`, when the argument `s` cannot be cast to `float`;
+  * `ValueError`, when the argument `s` is not a half-integer number.
   
   
   
