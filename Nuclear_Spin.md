@@ -85,13 +85,19 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   
 * **`raising_operator()`**
 
-  Returns the raising operator of the spin, built up using its action on the eigenstates of the z component of the spin.
+  Returns an Operator object representing the raising operator I<sub>+</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>. In order to do this, the following relation has been used
   
   [[Wiki_Pictures/RaisingLoweringOperator.png]]
-  
+
+
 * **`lowering_operator()`**
   
-  Returns the lowering operator of the spin, built up using its action on the eigenstates of the z component of the spin (see above).
+  Returns an Operator object representing the lowering operator I<sub>-</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>.
+  
+  
+* **`cartesian_operator()`**
+
+  Returns a list of 3 `Observable` objects representing in the order the x, y and z components of the spin. The first two are built up exploiting their relation with the raising and lowering operators (see above), while the third is simply expressed in its diagonal form, since the chosen basis of representation is made up of its eigenstates.
   
   
   
