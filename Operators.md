@@ -1,4 +1,4 @@
-Operators is the package which provides the classes for the representation of operators in finite-dimensional Hilbert spaces (as is the case of spin systems). Currently, these classes are:
+`Operators` is the package which provides the classes for the representation of operators in finite-dimensional Hilbert spaces (as is the case of spin systems). Currently, these classes are:
 * `Operator`
 * `Density_Matrix(Operator)`
 * `Observable(Operator)`
@@ -383,7 +383,9 @@ The expectation value of an observable of a quantum system in a certain state is
 
 * **`Magnus_Expansion_1st_Term(h, time_step)`**
 
-  Returns the 1<sup>st</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian.
+  Returns the 1<sup>st</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian. The mathematical formula of this term is
+  
+  [[Magnus1st.png]]
   
   **Parameters**
   
@@ -398,7 +400,9 @@ The expectation value of an observable of a quantum system in a certain state is
 
 * **`Magnus_Expansion_2nd_Term(h, time_step)`**
 
-  Returns the 2<sup>nd</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian.
+  Returns the 2<sup>nd</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian. The mathematical expression of this term is
+  
+  [[Magnus2nd.png]]
 
   **Parameters**
 
