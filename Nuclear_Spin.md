@@ -28,6 +28,10 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
 
   `int`, indicating the dimensions of the spin Hilbert space.
   
+* `gyromagnetic_ratio`
+
+  `float`, representing the gyromagnetic ratio of the nuclear spin.
+  
 * `I`
 
   Dictionary whose values are Operator objects representing the cartesian and spherical components of the spin.
@@ -45,17 +49,21 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   
 #### Methods
 
-* **`Nuclear_Spin(s=1)`**
+* **`Nuclear_Spin(s=1, gamma=1)`**
 
   Constructs an instance of `Nuclear_Spin`.
   
   **Parameters**
   
-  * `s`: `float`, interpreted as the spin quantum number. The constructor checks that it can be cast to float and in this case if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed.
+  * `s`: `float`, interpreted as the spin quantum number. The constructor checks if it can be cast to `float` and then if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed. Default value is `1`;
+  
+  * `gamma`: `float`, interpreted as the nuclear spin gyromagnetic ratio. The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
   
   **Action**
   
-  Assigns the passed argument to the attribute `quantum_number`.
+  Assigns the passed argument `s` to the attribute `quantum_number`.
+  
+  Assigns the passed argument `gamma` to the attribute `gyromagnetic_ratio`.
   
   Initialises the attribute `d` with the method `multiplicity()` (see below).
   
@@ -74,27 +82,29 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   The initialised Nuclear_Spin object.
   
   **Raises**
-  * `TypeError`, when the argument `s` cannot be cast to `float`;
+  * `TypeError`, in two distinct cases:
+    1. when the argument `s` cannot be cast to `float`;
+    1. when the argument `gamma` cannot be cast to float.
   * `ValueError`, when the argument `s` is not a half-integer number.
   
 
 * **`multiplicity()`**
 
   Returns the spin state multiplicity, namely 2*`quantum_number`+1.
-  
-  
+
+
 * **`raising_operator()`**
 
   Returns an Operator object representing the raising operator I<sub>+</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>. In order to do this, the following relation has been used
-  
+
   [[Wiki_Pictures/RaisingLoweringOperator.png]]
 
 
 * **`lowering_operator()`**
-  
+
   Returns an Operator object representing the lowering operator I<sub>-</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>.
-  
-  
+
+
 * **`cartesian_operator()`**
 
   Returns a list of 3 `Observable` objects representing in the order the x, y and z components of the spin. The first two are built up exploiting their relation with the raising and lowering operators (see above), while the third is simply expressed in its diagonal form, since the chosen basis of representation is made up of its eigenstates.
