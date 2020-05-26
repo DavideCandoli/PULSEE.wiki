@@ -29,10 +29,36 @@ Each one of these contributions is represented by a distinct function, which tak
   
   An `Observable` object which represents the Zeeman Hamiltonian in the laboratory reference frame.
   
-  
  **Raises**
  
  `ValueError`, when the passed `H_0` is a negative number.
+
+
+1. **`H_Quadrupole(spin, eQ, eq, eta, alpha, beta, gamma)`**
+
+  Computes the term of the Hamiltonian associated with the quadrupolar interaction. The mathematical formula for this quantity is the following:
+  
+  [[Wiki_Pictures/QuadrupoleHamiltonian.png]]
+  
+  **Parameters**
+  
+  * `spin`: `Nuclear_Spin` object, representing the spin under study;
+  
+  * `eQ`: `float` standing for the quadrupole moment constant;
+  
+  * `eq`: `float` standing for the eigenvalue of the electric field gradient (EFG) tensor which is greatest in absolute value;
+  
+  * `eta`: `float` representing the asymmetry parameter of the EFG;
+  
+  * `alpha`, `beta`, `gamma`: `float` representing the Euler angles for the conversion from the lab system (LAB) to the system of the principal axes of the EFG tensor (PAS).
+
+  **Returns**
+  
+  An `Observable` object which represents the quadrupolar Hamiltonian in the laboratory reference frame.
+  
+ **Raises**
+ 
+ `ValueError`, when the passed `eta` is not in the interval \[0, 1].
   
   
   
