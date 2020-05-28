@@ -69,7 +69,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
   Returns the component V<sup>0</sup> of the EFG tensor as seen in the LAB system. This quantity is expressed in terms of the Euler angles which relate PAS and LAB systems and the parameters `eq` and `eta` as shown in the following formula:
 
-[[Wiki_Pictures/V0.png]]
+  [[Wiki_Pictures/V0.png]]
 
   **Parameters**
   
@@ -77,7 +77,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `eta`: `float`, asymmetry parameter;
   
-  * `alpha`, `beta`, `gamma`: `float`,e^{\pm 2 i \alpha} representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
+  * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
   **Returns**
@@ -89,7 +89,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
   Returns the components V<sup>+/-1</sup> of the EFG tensor as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameters `eq` and `eta` as shown in the following formula:
 
-[[Wiki_Pictures/V1.png]]
+  [[Wiki_Pictures/V1.png]]
 
   **Parameters**
   
@@ -99,7 +99,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `eta`: `float`, asymmetry parameter;
   
-  * `alpha`, `beta`, `gamma`: `float`,e^{\pm 2 i \alpha} representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
+  * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
  **Returns**
@@ -110,7 +110,31 @@ Each one of these contributions is represented by a distinct function, which tak
  
  * V<sup>-1</sup>, if `sign` is negative.
   
+
+* **`V2(sign, eq, eta, alpha, beta, gamma)`**
+
+  Returns the components V<sup>+/-2</sup> of the EFG tensor as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameters `eq` and `eta` as shown in the following formula:
+
+  [[Wiki_Pictures/V2.png]]
+
+  **Parameters**
   
+  * `sign`: `float`, intended to specify wether the V<sup>+2</sup> or the V<sup>-2</sup> component is to be returned;
+  
+  * `eq`: `float`, eigenvalue of the EFG tensor with biggest modulus;
+  
+  * `eta`: `float`, asymmetry parameter;
+  
+  * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
+  
+  
+ **Returns**
+ 
+ A `float` representing the component:
+ 
+ * V<sup>+2</sup>, if `sign` is positive;
+ 
+ * V<sup>-2</sup>, if `sign` is negative.
   
   
   
