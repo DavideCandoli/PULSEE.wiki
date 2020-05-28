@@ -80,6 +80,10 @@ Each one of these contributions is represented by a distinct function, which tak
   * `alpha`, `beta`, `gamma`: `float`, `float` representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
+ **Returns**
+ 
+ A `float` representing the component V<sup>0</sup> of the EFG tensor evaluated in the LAB system.
+  
   
   
   
