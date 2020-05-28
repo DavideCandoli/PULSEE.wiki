@@ -9,7 +9,7 @@ In the present simulation program, we study the dynamics of a nuclear spin under
 
 Each one of these contributions is represented by a distinct function, which takes as arguments the dynamical and fixed parameters which appear in the expression of the Hamiltonian (including time, in the third case) and returns an `Observable` object which embodies the corresponding Hamiltonian.
 
-1. **`H_Zeeman(spin, theta_z, phi_z, H_0)`**
+* **`H_Zeeman(spin, theta_z, phi_z, H_0)`**
 
   Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field. The mathematical formula for this quantity is the following:
   
@@ -34,7 +34,7 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `H_0` is a negative number.
 
 
-1. **`H_Quadrupole(spin, eQ, eq, eta, alpha, beta, gamma)`**
+* **`H_Quadrupole(spin, eQ, eq, eta, alpha, beta, gamma)`**
 
   Computes the term of the Hamiltonian associated with the quadrupolar interaction. The mathematical formula for this quantity is the following:
   
@@ -63,7 +63,7 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `eta` is not in the interval \[0, 1].
  
 
-1. **`H_Pulse(spin, theta, phi, frequency, phase, H_1, t)`**
+* **`H_Pulse(spin, theta, phi, frequency, phase, H_1, t)`**
 
   Computes the term of the Hamiltonian describing the interaction with a monochromatic and linearly polarized electromagnetic pulse. The mathematical formula for this quantity is the following:
   
@@ -94,9 +94,7 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, in two distinct cases:
   1. When the passed `frequency` parameter is a negative quantity;
   1. When the passed `H_1` parameter is a negative quantity.
-
-
-### Other functions
+  
 
 * **`V0(eq, eta, alpha, beta, gamma)`**
 
