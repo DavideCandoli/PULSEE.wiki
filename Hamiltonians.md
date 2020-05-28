@@ -29,9 +29,9 @@ Each one of these contributions is represented by a distinct function, which tak
   
   An `Observable` object which represents the Zeeman Hamiltonian in the laboratory reference frame.
   
- **Raises**
+  **Raises**
  
- `ValueError`, when the passed `H_0` is a negative number.
+  `ValueError`, when the passed `H_0` is a negative number.
 
 
 1. **`H_Quadrupole(spin, eQ, eq, eta, alpha, beta, gamma)`**
@@ -58,10 +58,43 @@ Each one of these contributions is represented by a distinct function, which tak
   
   An `Observable` object which represents the quadrupolar Hamiltonian in the laboratory reference frame.
   
- **Raises**
+  **Raises**
  
- `ValueError`, when the passed `eta` is not in the interval \[0, 1].
+  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
  
+
+1. **`H_Pulse(spin, theta, phi, frequency, phase, H_1, t)`**
+
+  Computes the term of the Hamiltonian describing the interaction with a monochromatic and linearly polarized electromagnetic pulse. The mathematical formula for this quantity is the following:
+  
+  [[Wiki_Pictures/PulseHamiltonian.png]]
+  
+  where all quantities labelled with the subscript 1 belong to the oscillating magnetic component **H**<sub>1</sub> of the electromagnetic wave.
+  
+  **Parameters**
+  
+  * `spin`: `Nuclear_Spin` object, representing the spin under study;
+  
+  * `theta`, `phi`: `float` representing the polar and azimuthal angles of the direction of polarization of the magnetic wave in the LAB frame;
+  
+  * `frequency`: non-negative `float` standing for the frequency of the monochromatic wave;
+  
+  * `phase`: `float` representing the inital phase of the wave (at t=0);
+  
+  * `H_1`: non-negative `float` which indicates the maximum amplitude of the oscillating magnetic field;
+  
+  * `t`: `float`, representing the time of evaluation of the Hamiltonian.
+
+  **Returns**
+  
+  An `Observable` object which represents the Hamiltonian of the coupling with the electromagnetic pulse evaluated at time `t`.
+  
+  **Raises**
+ 
+  `ValueError`, in two distinct cases:
+  1. When the passed `frequency` parameter is a negative quantity;
+  1. When the passed `H_1` parameter is a negative quantity.
+
 
 ### Other functions
 
@@ -102,13 +135,13 @@ Each one of these contributions is represented by a distinct function, which tak
   * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
- **Returns**
+  **Returns**
  
- A `float` representing the component:
+  A `float` representing the component:
  
- * V<sup>+1</sup>, if `sign` is positive;
+  * V<sup>+1</sup>, if `sign` is positive;
  
- * V<sup>-1</sup>, if `sign` is negative.
+  * V<sup>-1</sup>, if `sign` is negative.
   
 
 * **`V2(sign, eq, eta, alpha, beta, gamma)`**
@@ -128,13 +161,13 @@ Each one of these contributions is represented by a distinct function, which tak
   * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
- **Returns**
+  **Returns**
  
- A `float` representing the component:
+  A `float` representing the component:
  
- * V<sup>+2</sup>, if `sign` is positive;
+  * V<sup>+2</sup>, if `sign` is positive;
  
- * V<sup>-2</sup>, if `sign` is negative.
+  * V<sup>-2</sup>, if `sign` is negative.
   
   
   
