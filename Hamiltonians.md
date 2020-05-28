@@ -40,17 +40,19 @@ Each one of these contributions is represented by a distinct function, which tak
   
   [[Wiki_Pictures/QuadrupoleHamiltonian.png]]
   
+  where V<sup>0</sup>, V<sup>+/-1</sup>, V<sup>+/-2</sup> are the electric field gradient (EFG) tensor's spherical components, represented by the functions described below.
+  
   **Parameters**
   
   * `spin`: `Nuclear_Spin` object, representing the spin under study;
   
   * `eQ`: `float` standing for the quadrupole moment constant;
   
-  * `eq`: `float` standing for the eigenvalue of the electric field gradient (EFG) tensor which is greatest in absolute value;
+  * `eq`: `float` standing for the eigenvalue of the EFG tensor which is greatest in absolute value;
   
   * `eta`: `float` representing the asymmetry parameter of the EFG;
   
-  * `alpha`, `beta`, `gamma`: `float` representing the Euler angles for the conversion from the lab system (LAB) to the system of the principal axes of the EFG tensor (PAS).
+  * `alpha`, `beta`, `gamma`: `float` representing the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
 
   **Returns**
   
@@ -59,8 +61,23 @@ Each one of these contributions is represented by a distinct function, which tak
  **Raises**
  
  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
+ 
+
+### Other functions
+
+* **`V0(eq, eta, alpha, beta, gamma)`**
+
+  Returns the component V<sup>0</sup> of the EFG tensor as seen in the LAB system. This quantity is expressed as a function of the Euler angles which relate PAS and LAB systems and the parameters `eq` and `eta` as shown in the following formula:
+
+[[Wiki_Pictures/V0]]
+
+  **Parameters**
   
+  * `eq`: `float`, eigenvalue of the EFG tensor with biggest modulus;
   
+  * `eta`: `float`, asymmetry parameter;
+  
+  * `alpha`, `beta`, `gamma`: `float`, `float` representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB).
   
   
   
