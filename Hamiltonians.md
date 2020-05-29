@@ -63,7 +63,7 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `eta` is not in the interval \[0, 1].
  
 
-* **`H_Single_Mode_Pulse(spin, theta, phi, frequency, phase, H_1, t)`**
+* **`H_Single_Mode_Pulse(spin, frequency, phase, H_1, theta, phi, t)`**
 
   Computes the term of the Hamiltonian describing the interaction with a monochromatic and linearly polarized electromagnetic pulse. The mathematical formula for this quantity is the following:
   
@@ -75,13 +75,13 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `spin`: `Nuclear_Spin` object, representing the spin under study;
   
-  * `theta`, `phi`: `float` representing the polar and azimuthal angles of the direction of polarization of the magnetic wave in the LAB frame;
-  
   * `frequency`: non-negative `float` standing for the frequency of the monochromatic wave;
   
   * `phase`: `float` representing the inital phase of the wave (at t=0);
   
   * `H_1`: non-negative `float` which indicates the maximum amplitude of the oscillating magnetic field;
+  
+  * `theta`, `phi`: `float` representing the polar and azimuthal angles of the direction of polarization of the magnetic wave in the LAB frame;
   
   * `t`: `float`, representing the time of evaluation of the Hamiltonian.
 
