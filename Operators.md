@@ -415,4 +415,16 @@ The expectation value of an observable of a quantum system in a certain state is
   An Operator object representing the 2<sup>nd</sup> order Magnus term of the Hamiltonian, calculated summing and applying `Commutator` to the elements in `h`.
 
 
+* **`Canonical_Density_Matrix(hamiltonian, temperature)`**
 
+  Returns the density matrix of the ensemble of nuclear spins at thermal equilibrium, i.e. the canonical density matrix.
+
+  **Parameters**
+
+  * `hamiltonian`: Operator object representing the hamiltonian of the system at equilibrium;
+
+  * `temperature`: `float`, estimating the temperature of the system.
+
+  **Returns**
+
+  A `Density_Matrix` object which embodies the canonical density matrix.
