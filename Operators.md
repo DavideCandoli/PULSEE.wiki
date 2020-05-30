@@ -417,7 +417,9 @@ The expectation value of an observable of a quantum system in a certain state is
 
 * **`Canonical_Density_Matrix(hamiltonian, temperature)`**
 
-  Returns the density matrix of the ensemble of nuclear spins at thermal equilibrium, i.e. the canonical density matrix.
+  Returns the density matrix of the ensemble of nuclear spins at thermal equilibrium, i.e. the canonical density matrix calculated through the formula
+  
+  [[Wiki_Pictures/CanonicalDensityMatrix.png]]
 
   **Parameters**
 
