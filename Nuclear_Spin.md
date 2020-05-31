@@ -30,7 +30,7 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   
 * `gyromagnetic_ratio`
 
-  `float`, representing the gyromagnetic ratio of the nuclear spin.
+  `float`, representing the gyromagnetic ratio of the nuclear spin measured in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>.
   
 * `I`
 
@@ -57,8 +57,8 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   
   * `s`: `float`, interpreted as the spin quantum number. The constructor checks if it can be cast to `float` and then if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed. Default value is `1`;
   
-  * `gamma`: `float`, interpreted as the nuclear spin gyromagnetic ratio. The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
-  
+  * `gamma`: `float`, interpreted as the nuclear spin gyromagnetic ratio (in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>). The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
+
   **Action**
   
   Assigns the passed argument `s` to the attribute `quantum_number`.
