@@ -109,6 +109,7 @@ Each one of these contributions is represented by a distinct function, which tak
   * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the superposition. It is organised according to the following template:
   
   | index | `'frequency'` | `'amplitude'` | `'phase'` | `'theta'` | `'phi'` |
+  | ----- | ------------- | ------------- | --------- | --------- | ------- |
   | index |      MHz      |       G       |    rad    |    rad    |   rad   |
   | ----- | ------------- | ------------- | --------- | --------- | ------- |
   |   0   |    omega_0    |      H_0      |  phase_0  |  theta_0  |  phi_0  |
