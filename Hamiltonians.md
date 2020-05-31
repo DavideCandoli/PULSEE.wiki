@@ -110,8 +110,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   | index | `'frequency'` | `'amplitude'` | `'phase'` | `'theta'` | `'phi'` |
   | ----- | ------------- | ------------- | --------- | --------- | ------- |
-  | index |      MHz      |       G       |    rad    |    rad    |   rad   |
-  | ----- | ------------- | ------------- | --------- | --------- | ------- |
+  |       |     (MHz)     |      (G)      |   (rad)   |   (rad)   |  (rad)  |
   |   0   |    omega_0    |      H_0      |  phase_0  |  theta_0  |  phi_0  |
   |   1   |    omega_1    |      H_1      |  phase_1  |  theta_1  |  phi_1  |
   |  ...  |      ...      |      ...      |    ...    |    ...    |   ...   |
