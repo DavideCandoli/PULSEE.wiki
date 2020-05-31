@@ -169,9 +169,9 @@ Operators are linear applications which transform vectors inside a given linear 
 
   **Parameters**
   
-  * `unperturbed_hamiltonian`: Operator object with self-explanatory name.
+  * `unperturbed_hamiltonian`: Operator object with self-explanatory name;
   
-  * `time`: Instant of evaluation of the Operator in the new picture.
+  * `time`: Instant of evaluation of the Operator in the new picture, expressed in microseconds;
   
   * `invert`: When it is False, the owner Operator object is assumed to be expressed in the Schroedinger picture and is converted into the Dirac's one. When it is True, the owner object is thought in the Dirac picture and the opposite operation is performed.
 
@@ -287,7 +287,7 @@ The axiomatic definition of density matrix is based on the following properties:
   **Parameters**
   
   * `stat_hamiltonian`: Instance of the class `Observable`, or in general an hermitian Operator, representing the stationary Hamiltonian of the system;
-  * `time`: Floating-point number representing the duration of the evolution.
+  * `time`: `float` representing the duration of the evolution, expressed in microseconds.
   
   **Returns**
   
@@ -396,7 +396,7 @@ The expectation value of an observable of a quantum system in a certain state is
   
   * `h`: Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
-  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`.
+  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`, expressed in microseconds.
 
   **Returns**
 
@@ -413,7 +413,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   * `h`: Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
-  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`.
+  * `time_step`: `float` indicating the time difference between adjacent points of the array `h`, expressed in microseconds.
 
   **Returns**
 
@@ -430,7 +430,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   * `hamiltonian`: Operator object representing the hamiltonian of the system at equilibrium;
 
-  * `temperature`: `float`, estimating the temperature of the system.
+  * `temperature`: `float`, estimating the temperature of the system in kelvin.
 
   **Returns**
 
