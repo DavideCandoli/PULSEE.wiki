@@ -130,9 +130,15 @@ Operators are linear applications which transform vectors inside a given linear 
   This is a new Operator object constructed using the function `expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
 
 
-* **`eigenvalues()`**
+* **`diagonalise()`**
 
-  Returns an array listing the eigenvalues of the Operator's matrix.
+  Diagonalises the Operator, returning its eigenvalues and eigenvectors.
+  
+  **Returns**
+  
+  * `[0]`: An array listing the eigenvalues of the Operator's matrix;
+  
+  * `[1]`: An Operator object whose matrix columns are the eigenvectors of the owner object's matrix, appearing in the same order as the returned eigenvalues.  
 
 
 * **`sim_trans(change_of_basis_operator, exp=False)`**
