@@ -11,10 +11,10 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   
   * `spin_par`: map containing information about the nuclear spin under consideration. The keys and values required to this argument are shown in the table below.
   
-     |           key          |         value        |
-     |           ---          |         -----        |
-     |   `'quantum number'`   | half-integer `float` |
-     | `'gyromagnetic ratio'` |        `float`       |
+    |           key          |         value        |
+    |           ---          |         -----        |
+    |   `'quantum number'`   | half-integer `float` |
+    | `'gyromagnetic ratio'` |        `float`       |
   
   * `zeem_par`: map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
     
