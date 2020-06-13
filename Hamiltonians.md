@@ -54,7 +54,9 @@ Each one of these contributions is represented by a distinct function, which tak
 
   **Returns**
   
-  An `Observable` object which represents the quadrupolar Hamiltonian in the laboratory reference frame.
+  If the quantum number of the spin is 1/2, the whole calculation is skipped and a null `Observable` object is returned.
+  
+  Otherwise, the function returns the `Observable` object which represents the quadrupolar Hamiltonian in the laboratory reference frame.
   
   **Raises**
  
