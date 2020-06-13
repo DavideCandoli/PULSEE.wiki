@@ -38,7 +38,7 @@ The main function is `Simulate`, which performs an all-round simulation of the N
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, while `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
 
-  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the superposition. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
   
   * `temperature`: `float`, indicating the temperature of the system (in kelvin);
   
@@ -48,7 +48,7 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   
   Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
   
-  Computes and plots the spectrum of the transitions induced by the application of the specified pulse.
+  Computes and plots the spectrum of the transitions induced by the application of the specified pulse (see the description of `Transition_Spectrum`).
   
   Computes the density matrix of the system at equilibrium and then evolves it under the action of the specified pulse.  
   
@@ -56,4 +56,50 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   
   The `Density_Matrix` object representing the density matrix evolved through a time `pulse_time` under the action of the specified pulse.
  
+
+* **`Transition_Spectrum(spin, h_unperturbed, mode, T)`**
+
+  Plots the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `T`.
+  
+  **Parameters**
+  
+  * `spin`: `Nuclear_Spin` object representing the spin under study;
+  
+  * `h_unperturbed`: `Operator` object representing the unperturbed Hamiltonian of the system;
+  
+  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  
+  * `T`: `float`, indicating the duration of the pulse.
+  
+  **Action**
+  
+  Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
+  
+  Then, it determines the relative proportions of the probabilities of different transitions evaluating the quantity
+  
+  [[Wiki_Pictures/FermiGoldenRule.png]]
+  
+  for each pair of energy eigenstates.
+  
+  Eventually, generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
+  
+  **Returns**
+  
+  Nothing.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
