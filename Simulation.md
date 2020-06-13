@@ -1,0 +1,59 @@
+The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`.
+
+The main function is `Simulate`, which performs an all-round simulation of the NMR/NQR experiment. Inside its scope, other functions defined in the same file are called. Below is the description of each of them.
+
+
+* **`Simulate(spin_par, zeem_par, quad_par, mode, temperature, pulse_time)`**
+
+  Runs the overall simulation.
+  
+  **Parameters**
+  
+  * `spin_par`: map containing information about the nuclear spin under consideration. The keys and values required to this argument are shown in the table below.
+  
+     |           key          |         value        |
+     |           ---          |         -----        |
+     |   `'quantum number'`   | half-integer `float` |
+     | `'gyromagnetic ratio'` |        `float`       |
+  
+  * `zeem_par`: map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
+    
+    |         key         |       value      |
+    |         ---         |       -----      |
+    |     `'theta_z'`     |      `float`     |
+    |      `'phi_z'`      |      `float`     |
+    | `'field magnitude'` | positive `float` |
+    
+    where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system;
+  
+  * `quad_par`: map containing information about the quadrupolar interaction to which the nucleus is subject. The keys and values required to this argument are shown in the table below:
+  
+    |           key           |       value        |
+    |           ---           |       -----        |
+    |  `'coupling constant'`  |       `float`      |
+    | `'asymmetry parameter'` | `float` in \[0, 1] |
+    |       `'alpha_q'`       |       `float`      |
+    |       `'beta_q'`        |       `float`      |
+    |       `'gamma_q'`       |       `float`      |
+    
+    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, while `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
+
+  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the superposition. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  
+  * `temperature`: `float`, indicating the temperature of the system (in kelvin);
+  
+  * `pulse_time`: `float`, indicating the duration of the pulse of radiation sent onto the sample (in microseconds).
+  
+  **Action**
+  
+  Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
+  
+  Computes and plots the spectrum of the transitions induced by the application of the specified pulse.
+  
+  Computes the density matrix of the system at equilibrium and then evolves it under the action of the specified pulse.  
+  
+  **Returns**
+  
+  The `Density_Matrix` object representing the density matrix evolved through a time `pulse_time` under the action of the specified pulse.
+ 
+
