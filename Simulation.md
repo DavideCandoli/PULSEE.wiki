@@ -17,24 +17,24 @@ The main function is `Simulate`, which performs an all-round simulation of the N
     | `'gyromagnetic ratio'` |        `float`       |
   
   * `zeem_par`: map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
-    
+
     |         key         |       value      |
     |         ---         |       -----      |
     |     `'theta_z'`     |      `float`     |
     |      `'phi_z'`      |      `float`     |
     | `'field magnitude'` | positive `float` |
-    
+
     where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system;
-  
+
   * `quad_par`: map containing information about the quadrupolar interaction to which the nucleus is subject. The keys and values required to this argument are shown in the table below:
   
     |           key           |       value        |
     |           ---           |       -----        |
-    |  `'coupling constant'`  |       `float`      |
+    |  `'coupling constant'`  |      `float`       |
     | `'asymmetry parameter'` | `float` in \[0, 1] |
-    |       `'alpha_q'`       |       `float`      |
-    |       `'beta_q'`        |       `float`      |
-    |       `'gamma_q'`       |       `float`      |
+    |       `'alpha_q'`       |      `float`       |
+    |       `'beta_q'`        |      `float`       |
+    |       `'gamma_q'`       |      `float`       |
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, while `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
 
@@ -59,7 +59,7 @@ The main function is `Simulate`, which performs an all-round simulation of the N
 
 * **`Transition_Spectrum(spin, h_unperturbed, mode, T)`**
 
-  Plots the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `T`.
+  Computes the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `T`.
   
   **Parameters**
   
@@ -81,11 +81,34 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   
   for each pair of energy eigenstates.
   
-  Eventually, generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
-  
   **Returns**
   
-  Nothing.
+  1. The list of the frequencies of the transitions between the eigenstates of `h_unperturbed`.
+  
+  1. The list of the probabilities of the transitions between the eigenstates of `h_unperturbed`.
+  
+  The frequencies and probabilities located in the same position in the list refer to the same transition.
+  
+  
+* **`Plot_Transition_Spectrum(frequencies, probabilities)`**
+
+  Plots the transition probabilities as a function of the corresponding frequencies.
+  
+  **Parameters**
+  
+  * `frequencies`: list
+  
+    Frequencies of the transitions.
+    
+  * `probabilities`: list
+  
+    Probabilities of the transitions.
+    
+  **Action**
+  
+  Generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
+  
+  [[Wiki_Pictures/TransitionSpectrum.png]]
 
 
 * **`Evolve(spin, dm_0, h_0, mode, T, o_change_of_picture, n_points=10)`**
@@ -113,17 +136,3 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   **Returns**
   
   A `Density_Matrix` object representing the state of the system at time `T`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
