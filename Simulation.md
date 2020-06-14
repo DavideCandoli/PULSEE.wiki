@@ -54,7 +54,7 @@ The main function is `Simulate`, which performs an all-round simulation of the N
     
   * `RRF_par`: map
   
-    Contains the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`.
+    Specifies the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`. The details on the labeling of these data can be found in the description of function `RRF_Operator`.
     
   **Action**
   
