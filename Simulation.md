@@ -118,7 +118,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   The frequencies and probabilities located in the same position in the list refer to the same transition.
   
   
-* **`Plot_Transition_Spectrum(frequencies, probabilities)`**
+* **`Plot_Transition_Spectrum(frequencies, probabilities, name='TransitionSpectrum', destination='')`**
 
   Plots the transition probabilities as a function of the corresponding frequencies.
   
@@ -131,6 +131,18 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `probabilities`: list
   
     Probabilities of the transitions.
+    
+  * `name`: string
+  
+    Name with which the graph will be saved.
+    
+    Default value is `'TransitionSpectrum'`.
+    
+  * `destination`: string
+  
+    Path of the directory where the graph will be saved (starting from the current directory).
+    
+    Default value is the empty string (current directory).
     
   **Action**
   
@@ -193,7 +205,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   A `Density_Matrix` object representing the state of the system at time `T`.
   
   
-* **`Plot_Real_Density_Matrix(dm)`**
+* **`Plot_Real_Density_Matrix(dm, name='RealPartDensityMatrix', destination='Data/DensityMatrices')`**
 
   Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
   
@@ -202,6 +214,18 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `dm`: `Density_Matrix`
   
     Density matrix to be plotted.
+    
+  * `name`: string
+  
+    Name with which the graph will be saved.
+    
+    Default value is `'RealPartDensityMatrix'`.
+    
+  * `destination`: string
+  
+    Path of the directory where the graph will be saved (starting from the current directory).
+    
+    Default value is the empty string (current directory).
     
   **Action**
   
