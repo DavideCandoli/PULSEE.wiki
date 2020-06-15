@@ -1,11 +1,9 @@
-The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`.
-
-The main function is `Simulate`, which performs an all-round simulation of the NMR/NQR experiment. Inside its scope, other functions defined in the same file are called. Below is the description of each of them.
+The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`, which are described in the following.
 
 
-* **`Simulate(spin_par, zeem_par, quad_par, mode, temperature, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0})`**
+* **`Simulate_Evolution(spin_par, zeem_par, quad_par, mode, temperature, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0})`**
 
-  Runs the overall simulation.
+  Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
   
   **Parameters**
   
@@ -60,15 +58,31 @@ The main function is `Simulate`, which performs an all-round simulation of the N
   
   Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
   
-  Computes and plots the spectrum of the transitions induced by the application of the specified pulse (see the description of `Transition_Spectrum` and `Plot_Transition_Spectrum`).
-  
-  Computes and plots the density matrix of the system at equilibrium and then evolves it under the action of the specified pulse (see `Evolve` and `Plot_Real_Density_Matrix`). Eventually, it generates a 3D histogram showing the real part of the elements of the evolved density matrix.
+  Computes the density matrix of the system at equilibrium and then evolves it under the action of the specified pulse (calling function `Evolve`).
   
   **Returns**
   
-  1. The list of the frequencies of the transitions between the eigenstates of `h_unperturbed`;
-  1. The list of the probabilities of these transitions, in the same order;
-  3. The `Density_Matrix` object representing the density matrix evolved through a time `pulse_time` under the action of the specified pulse.
+  The `Density_Matrix` object representing the density matrix evolved through a time `pulse_time` under the action of the specified pulse.
+ 
+ 
+* **`Simulate_Transition_Spectrum(spin_par, zeem_par, quad_par, mode, pulse_time)`**
+
+  Computes the spectrum of the transitions between the energy levels of a nuclear spin induced by the action of an electromagnetic pulse in a NMR/NQR experiment.
+  
+  **Parameters**
+  
+  * `spin_par`, `zeem_par`, `quad_par`, `mode`, `pulse_time`: analogous to the same-named parameters of function `Simulate_Evolution`.
+    
+  **Action**
+  
+  Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
+  
+  Computes the frequencies and the corresponding probabilities of the transitions between the eigenstates of the system due to the application of the specified pulse for a time `pulse_time`.
+  
+  **Returns**
+  
+  1. A list of the frequencies of transition;
+  1. A list of the probabilities of transition, in the same order.
  
 
 * **`Transition_Spectrum(spin, h_unperturbed, mode, T)`**
