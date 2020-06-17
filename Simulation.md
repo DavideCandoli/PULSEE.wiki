@@ -7,14 +7,18 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Parameters**
   
-  * `spin_par`: map containing information about the nuclear spin under consideration. The keys and values required to this argument are shown in the table below.
+  * `spin_par`: `dict`
+  
+    Map containing information about the nuclear spin under consideration. The keys and values required to this argument are shown in the table below.
   
     |           key          |         value        |
     |           ---          |         -----        |
     |   `'quantum number'`   | half-integer `float` |
     | `'gyromagnetic ratio'` |        `float`       |
   
-  * `zeem_par`: map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
+  * `zeem_par`: `dict`
+  
+    Map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
 
     |         key         |       value      |
     |         ---         |       -----      |
@@ -24,7 +28,9 @@ The high-level tasks of the program are carried out by the functions defined in 
 
     where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system;
 
-  * `quad_par`: map containing information about the quadrupolar interaction to which the nucleus is subject. The keys and values required to this argument are shown in the table below:
+  * `quad_par`: `dict`
+    
+    Map containing information about the quadrupolar interaction between the nucleus and the EFG. The keys and values required to this argument are shown in the table below:
   
     |           key           |       value        |
     |           ---           |       -----        |
@@ -34,13 +40,19 @@ The high-level tasks of the program are carried out by the functions defined in 
     |       `'beta_q'`        |      `float`       |
     |       `'gamma_q'`       |      `float`       |
     
-    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, while `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
+    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
 
-  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  * `mode`: `pandas.DataFrame`
   
-  * `temperature`: `float`, indicating the temperature of the system (in kelvin);
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
   
-  * `pulse_time`: `float`, indicating the duration of the pulse of radiation sent onto the sample (in microseconds).
+  * `temperature`: `float`
+  
+    Temperature of the system (in kelvin);
+  
+  * `pulse_time`: `float`
+  
+    Duration of the pulse of radiation sent onto the sample (in microseconds).
   
   * `picture`: `string`
   
@@ -50,9 +62,9 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     The default value is `RRF`.
     
-  * `RRF_par`: map
+  * `RRF_par`: `dict`
   
-    Specifies the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`. The details on the labeling of these data can be found in the description of function `RRF_Operator`.
+    Specifies the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`. The details on the organisation of these data can be found in the description of function `RRF_Operator`.
     
   * `initial_state`: either string or `Density_Matrix`
   
@@ -60,15 +72,19 @@ The high-level tasks of the program are carried out by the functions defined in 
     1. `'canonical'`, which sets the density matrix of the system at time t=0 as the equilibrium (canonical) density matrix;
     1. Any `Density_Matrix` object, which is assigned directly to the density matrix at time t=0.
     
+    Default value is `canonical`.
+    
   * `n_sample_points`: `float`
   
     Counts (approximatively) the number of points per microsecond in which the time interval \[0, `pulse_time`] is sampled in the discrete approximation of the time-dependent Hamiltonian of the system.
+    
+    Default value is 10.
     
   **Action**
   
   Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
   
-  Computes the density matrix of the system at equilibrium and then evolves it under the action of the specified pulse (calling function `Evolve`).
+  Sets the density matrix of the system at the specified initial value and then evolves it under the action of the specified pulse (calling function `Evolve`). Evolution is carried out in the picture set by parameter `picture`.
   
   **Returns**
   
@@ -78,7 +94,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 * **`Simulate_Transition_Spectrum(spin_par, zeem_par, quad_par, mode, pulse_time)`**
 
   Computes the spectrum of the transitions between the energy levels of a nuclear spin induced by the action of an electromagnetic pulse in a NMR/NQR experiment.
-  
+
   **Parameters**
   
   * `spin_par`, `zeem_par`, `quad_par`, `mode`, `pulse_time`: analogous to the same-named parameters of function `Simulate_Evolution`.
@@ -101,13 +117,21 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Parameters**
   
-  * `spin`: `Nuclear_Spin` object representing the spin under study;
+  * `spin`: `Nuclear_Spin`
   
-  * `h_unperturbed`: `Operator` object representing the unperturbed Hamiltonian of the system;
+    Spin under study;
   
-  * `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  * `h_unperturbed`: `Operator`
   
-  * `T`: `float`, indicating the duration of the pulse.
+    Unperturbed Hamiltonian of the system;
+  
+  * `mode`: `pandas.DataFrame`
+  
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+  
+  * `T`: `float`
+    
+    Duration of the pulse.
   
   **Action**
   
@@ -142,7 +166,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Probabilities of the transitions.
     
-  * `save`: bool
+  * `save`: `bool`
   
     When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
     
@@ -177,7 +201,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Spin under study;
   
-  * `RRF_par`: map
+  * `RRF_par`: `dict`
   
     Specifies the properties of the rotating reference frame. The keys and values required to this argument are shown in the table below:
     
@@ -187,7 +211,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     | `'theta_RRF'` | `float` |
     |  `'phi_RRF'`  | `float` |
     
-    where `'omega_RRF'` is the frequency of rotation of the RRF, while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation.
+    where `'omega_RRF'` is the frequency of rotation of the RRF, while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame.
     
   **Returns**
     
