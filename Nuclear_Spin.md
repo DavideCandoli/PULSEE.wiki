@@ -1,4 +1,4 @@
-`Nuclear_Spin` is the package dedicated to the definition of the same-named class. Its instances represent full-fledged nuclear spins, equipped with their Operator representations in cartesian and spherical components and other useful parameters.
+`Nuclear_Spin` is the package dedicated to the definition of the same-named class. Its instances represent full-fledged nuclear spins, equipped with their operator representations in cartesian and spherical components and other useful parameters.
 
 
 ### Class Nuclear_Spin
@@ -13,28 +13,30 @@ The spin vector operator **I** can be expressed in different bases. Its cartesia
 
 [[Wiki_Pictures/CommutationRelationAngularMomentum.png]]
 
-The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub> and I<sub>-1</sub>, and they are related to the cartesian basis through the following conversion rules
+The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+</sub> and I<sub>-</sub>, and are related to the cartesian basis through the following conversion rules
 
 [[Wiki_Pictures/SphericalCartesianCoordinatesAM.png]]
 
 
 #### Attributes
 
-* `quantum_number`
+* `quantum_number`: `float`
 
-  Half-integer `float` representing the spin quantum number.
+  Half-integer spin quantum number.
   
-* `d`
+* `d`: `int`
 
-  `int`, indicating the dimensions of the spin Hilbert space.
+  Dimensions of the spin Hilbert space.
   
-* `gyromagnetic_ratio`
+* `gyromagnetic_ratio`: `float`
 
-  `float`, representing the gyromagnetic ratio of the nuclear spin measured in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>.
+  Gyromagnetic ratio of the nuclear spin measured in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>. The gyromagnetic ratio is the constant of proportionality between the magnetic moment and the spin angular momentum of the nucleus.
   
-* `I`
+  [[Formula_Wiki/GyromagneticRatio.png]]
+  
+* `I`: `dict`
 
-  Dictionary whose values are Operator objects representing the cartesian and spherical components of the spin.
+  Dictionary whose values are `Operator` objects representing the cartesian and spherical components of the spin.
   
   * `I['+']`: spin raising operator;
   
@@ -55,9 +57,15 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
   
   **Parameters**
   
-  * `s`: `float`, interpreted as the spin quantum number. The constructor checks if it can be cast to `float` and then if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed. Default value is `1`;
+  * `s`: `float`
   
-  * `gamma`: `float`, interpreted as the nuclear spin gyromagnetic ratio (in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>). The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
+    Spin quantum number. The constructor checks if it can be cast to `float` and then if it is a half-integer, and raises appropriate errors in case these conditions are not obeyed.
+    
+    Default value is `1`;
+  
+  * `gamma`: `float`
+  
+    Gyromagnetic ratio (in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>). The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
 
   **Action**
   
@@ -79,37 +87,44 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+1</sub>
 
   **Returns**
   
-  The initialised Nuclear_Spin object.
+  The initialised `Nuclear_Spin` object.
   
   **Raises**
   * `TypeError`, in two distinct cases:
     1. when the argument `s` cannot be cast to `float`;
-    1. when the argument `gamma` cannot be cast to float.
-  * `ValueError`, when the argument `s` is not a half-integer number.
-  
+    1. when the argument `gamma` cannot be cast to `float`.
+  * `ValueError`, when the argument `s` is not a half-integer number (within a relative tolerance of 10<sup>-10</sup>).
+
 
 * **`multiplicity()`**
 
-  Returns the spin state multiplicity, namely 2*`quantum_number`+1.
+  Returns the spin state multiplicity, namely `2*quantum_number+1`, cast to `int`.
 
 
 * **`raising_operator()`**
 
-  Returns an Operator object representing the raising operator I<sub>+</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>. In order to do this, the following relation has been used
+  Returns an `Operator` object representing the raising operator I<sub>+</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>. In order to do this, the following relation has been used
 
   [[Wiki_Pictures/RaisingLoweringOperator.png]]
 
 
 * **`lowering_operator()`**
 
-  Returns an Operator object representing the lowering operator I<sub>-</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>.
+  Returns an `Operator` object representing the lowering operator I<sub>-</sub> of the spin, expressing its `matrix` attribute with respect to the basis of the eigenstates of I<sub>z</sub>.
 
 
 * **`cartesian_operator()`**
 
   Returns a list of 3 `Observable` objects representing in the order the x, y and z components of the spin. The first two are built up exploiting their relation with the raising and lowering operators (see above), while the third is simply expressed in its diagonal form, since the chosen basis of representation is made up of its eigenstates.
   
+  **Returns**
   
+  * `[0]`: an `Observable` object standing for the x component of the spin;
   
-  
+  * `[1]`: an `Observable` object standing for the y component of the spin;
+
+  * `[2]`: an `Observable` object standing for the z component of the spin;
+
+
+
   
