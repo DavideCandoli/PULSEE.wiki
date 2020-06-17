@@ -1,7 +1,7 @@
 The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`, which are described in the following.
 
 
-* **`Simulate_Evolution(spin_par, zeem_par, quad_par, mode, temperature, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0})`**
+* **`Simulate_Evolution(spin_par, zeem_par, quad_par, mode, temperature, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, initial_state = 'canonical', n_sample_points=10)`**
 
   Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
   
@@ -53,6 +53,16 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `RRF_par`: map
   
     Specifies the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`. The details on the labeling of these data can be found in the description of function `RRF_Operator`.
+    
+  * `initial_state`: either string or `Density_Matrix`
+  
+    It can take the following values:
+    1. `'canonical'`, which sets the density matrix of the system at time t=0 as the equilibrium (canonical) density matrix;
+    1. Any `Density_Matrix` object, which is assigned directly to the density matrix at time t=0.
+    
+  * `n_sample_points`: `float`
+  
+    Counts (approximatively) the number of points per microsecond in which the time interval \[0, `pulse_time`] is sampled in the discrete approximation of the time-dependent Hamiltonian of the system.
     
   **Action**
   
@@ -204,7 +214,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `o_change_of_picture`: `Operator` object which generates the picture where evolution is carried out;
   
-  * `n_points`: `int`, counts (approximatively) the number of points per microsecond in which the time interval \[0, `T`] is sampled.
+  * `n_points`: `float`, counts (approximatively) the number of points per microsecond in which the time interval \[0, `T`] is sampled.
   
   **Returns**
   
