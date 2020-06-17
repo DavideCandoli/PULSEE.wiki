@@ -32,7 +32,7 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+</sub> 
 
   Gyromagnetic ratio of the nuclear spin measured in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>. The gyromagnetic ratio is the constant of proportionality between the magnetic moment and the spin angular momentum of the nucleus.
   
-  [[Formula_Wiki/GyromagneticRatio.png]]
+  [[Wiki_Pictures/GyromagneticRatio.png]]
   
 * `I`: `dict`
 
