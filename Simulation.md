@@ -118,7 +118,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   The frequencies and probabilities located in the same position in the list refer to the same transition.
   
   
-* **`Plot_Transition_Spectrum(frequencies, probabilities, name='TransitionSpectrum', destination='')`**
+* **`Plot_Transition_Spectrum(frequencies, probabilities, save=False, name='TransitionSpectrum', destination='')`**
 
   Plots the transition probabilities as a function of the corresponding frequencies.
   
@@ -132,6 +132,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Probabilities of the transitions.
     
+  * `save`: bool
+  
+    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
+    
+    Default value is `False`.
+    
   * `name`: string
   
     Name with which the graph will be saved.
@@ -140,7 +146,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `destination`: string
   
-    Path of the directory where the graph will be saved (starting from the current directory).
+    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
     
     Default value is the empty string (current directory).
     
@@ -215,6 +221,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Density matrix to be plotted.
     
+  * `save`: bool
+  
+    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
+    
+    Default value is `False`.
+    
   * `name`: string
   
     Name with which the graph will be saved.
@@ -223,7 +235,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `destination`: string
   
-    Path of the directory where the graph will be saved (starting from the current directory).
+    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
     
     Default value is the empty string (current directory).
     
