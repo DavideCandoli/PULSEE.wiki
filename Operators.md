@@ -8,11 +8,11 @@ All of them possess an attribute called `matrix` which expresses the matrix repr
 
 ### Class Operator
 
-Operators are linear applications which transform vectors inside a given linear space. For the purposes of our simulation, where the systems under study are nuclear spins, we consider operators acting in finite-dimensional Hilbert spaces. The main advantage of finite-dimensional operators is that they admit a matrix representation which depends on a chosen basis set.
+Operators are linear applications which transform vectors inside a given linear space. For the purposes of our simulation, where the systems under study are nuclear spins, we consider operators acting in finite-dimensional Hilbert spaces. The main advantage of finite-dimensional operators is that they admit a matrix representation, which depends on the chosen basis set of vectors.
 
 #### Attributes
 
-* `matrix`
+* `matrix`: `numpy.ndarray`
 
   Square array of complex numbers providing the matrix representation of the operator in the desired basis set.
 
@@ -24,21 +24,20 @@ Operators are linear applications which transform vectors inside a given linear 
   
   **Parameters**
   
-  * `x`: Either `int` or `ndarray`. In the latter case, the constructor checks that the given object is a square array of numbers, and raises appropriate errors if it is not.
+  * `x`: either `int` or `numpy.ndarray`
   
-  **Action**
-  
-  When `x` is an integer, the constructor initialises `matrix` as an `x`-dimensional identity array. When `x` is an array, it is assigned directly to `matrix`.
-  
+    When `x` is a positive integer, the constructor initialises `matrix` as an `x`-dimensional identity array.
+    
+    When `x` is an array, it is assigned directly to `matrix`.
+    In this case, the constructor checks that the given object is a square array of numbers, and raises appropriate errors if it is not.
+    
   **Returns**
   
-  The initialised Operator object.
+  The initialised `Operator` object.
   
   **Raises**
-  * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a tuple, while array or integer are expected);
-  * `ValueError`, in two distinct cases:
-    1. if `x` is an array, when some elements of the array cannot be cast into complex numbers;
-    1. if `x` is a scalar, when it cannot be cast into an integer (such as strings).
+  * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a string, while array or integers are expected);
+  * `ValueError`, when `x` is an array and some of its elements cannot be cast into complex numbers;
   * `IndexError`, when the passed array `x` is not a 2D square array.
 
 
@@ -49,60 +48,64 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`(o_left)+(o_right)`**
 
-  Returns the sum of two Operator objects.
+  Returns the sum of two `Operator` objects.
   
   **Parameters**
   
-  * `o_left`,`o_right`: Instances of the class Operator.
+  * `o_left`,`o_right`: `Operator`
+  
+    Addends of the sum.
   
   **Returns**
   
-  A new Operator object initialised with the sum of the addends' matrices.
+  A new `Operator` object initialised with the sum of the addends' matrices.
 
 
 * **`(o_left)-(o_right)`**
 
-  Returns the difference of two Operator objects.
+  Returns the difference of two `Operator` objects.
   
   **Parameters**
   
-  * `o_left`,`o_right`: Instances of the class Operator.
+  * `o_left`,`o_right`: `Operator`
+  
+    Minuend and subtrahend in the difference, respectively.
   
   **Returns**
   
-  A new Operator object initialised with the difference of the arguments'matrices.
+  A new `Operator` object initialised with the difference of the arguments' matrices.
 
 
 * **`(o)*(a)`** or **`(a)*(o)`**
 
-  Returns the Operator resulting either from: (1) the product of two Operator objects; (2) the multiplication of an Operator by a scalar.
+  Returns the `Operator` resulting either from: (1) the product of two `Operator` objects; (2) the multiplication of an `Operator` by a scalar.
   
   **Parameters**
 
-  * `o`: Instance of the class Operator.
-  * `a`: (1) Instance of the class operator; (2) scalar quantity (it is required that it can be cast into complex).
+  * `o`: `Operator`
+  * `a`: (1) `Operator`; (2) scalar quantity (it is required that it can be cast into complex).
 
   **Returns**
 
-  A new Operator object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
+  A new `Operator` object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
 
   **Raises**
 
-  * `ValueError`, when `a` can neither be interpreted as an Operator object nor as a number.
+  * `ValueError`, when `a` can neither be interpreted as an `Operator` nor as a number.
   
 
 * **`(o)/(c)`**
 
-  Returns the Operator divided by a complex number.
+  Returns the operator divided by a complex number.
   
   **Parameters**
   
-  * `o`: Instance of the class Operator.
+  * `o`: `Operator`
   * `c`: Scalar quantity (it is required that it can be cast to complex).
   
   **Returns**
   
-  A new Operator object initialised with the division of the matrix of `o` by the quantity `c`.
+  A new `Operator` object initialised with the division of the matrix of `o` by the quantity `c`.
   
   **Raises**
   
@@ -112,50 +115,60 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`(o)**(exponent)`**
 
-  Returns the Operator to the power of `exponent`.
+  Returns the operator to the power of `exponent`.
   
   **Parameters**
   
-  * `exponent`: Integer (either positive, negative, or 0).
+  * `exponent`: `int` 
+     
+     Exponent of the power. Can be positive, negative, or 0.
   
   **Returns**
   
-  A new Operator object initialised with the matrix of `o` to the power of `exponent`.
+  A new `Operator` object initialised with the matrix of `o` to the power of `exponent`.
 
 
 * **`exp()`**
 
-  Returns the exponential of the Operator.
+  Returns the exponential of the operator.
   
-  This is a new Operator object constructed using the function `expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
+  This is a new `Operator` object constructed using the function `Pade_Exp.expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
 
 
 * **`diagonalise()`**
 
-  Diagonalises the Operator, returning its eigenvalues and eigenvectors.
+  Diagonalises the operator, returning its eigenvalues and eigenvectors.
   
   **Returns**
   
   * `[0]`: An array listing the eigenvalues of the Operator's matrix;
   
-  * `[1]`: An Operator object whose matrix columns are the eigenvectors of the owner object's matrix, appearing in the same order as the returned eigenvalues.  
+  * `[1]`: An `Operator` object whose matrix columns are the eigenvectors of the considered operator, appearing in the same order as the corresponding eigenvalues in the first output.  
 
 
 * **`sim_trans(change_of_basis_operator, exp=False)`**
 
-  Returns the Operator resulting from the similarity transformation P<sup>-1</sup>MP, where M is the owner object and P is represented by `change_of_basis_operator`.
+  Returns the `Operator` resulting from the application of the similarity transformation P<sup>-1</sup>MP to the `Operator` M which owns the method.
 
   **Parameters**
   
-  * `change_of_basis_operator`: Operator object with self-explanatory name.
-  * `exp`: boolean, which specifies whether the change of basis is performed using the `change_of_basis_operator` by itself (`exp=False`) or its exponential `change_of_basis_operator.exp()` (`exp=True`). Default value is set to `False`.
+  * `change_of_basis_operator`: `Operator`
+  
+    Operator which enters expression P<sup>-1</sup>MP with the role of P.
+    
+  * `exp`: `bool`
+  
+    Specifies whether the change of basis is performed using as P the `change_of_basis_operator` by itself (`exp=False`) or its exponential `change_of_basis_operator.exp()` (`exp=True`).
+    
+    Default value is set to `False`.
 
   **Returns**
 
-  A new Operator object representing the outcome of the similarity transformation.
+  A new `Operator` object representing the outcome of the similarity transformation.
   
   **Raises**
-  * `TypeError`, when the argument passed to the method is not recognised as an instance of Operator;
+  
+  * `TypeError`, when the argument passed to the method is not recognised as an instance of `Operator`;
   * `LinAlgError`, when the matrix of `change_of_basis_operator` is singular.
 
 
@@ -166,20 +179,28 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`dagger()`**
 
-  Returns a new Operator object initialised with the adjoint (complex conjugate transposed) of the matrix of the owner object.
+  Returns a new `Operator` object initialised with the adjoint (complex conjugate transposed) of the matrix of the owner object.
 
 
 * **`change_picture(h_change_of_picture, time, invert=False)`**
 
-  Casts the Operator either in a new picture generated by the Operator `h_change_of_picture` or back to the Schroedinger picture, according to the parameter `invert`.
+  Casts the operator either in a new picture generated by the `Operator` `h_change_of_picture` or back to the Schroedinger picture, according to the parameter `invert`.
 
   **Parameters**
   
-  * `h_change_of_picture`: Operator object with self-explanatory name;
+  * `h_change_of_picture`: `Operator`
   
-  * `time`: Instant of evaluation of the Operator in the new picture, expressed in microseconds;
+    Operator which generates the change to the new picture;
   
-  * `invert`: When it is False, the owner Operator object is assumed to be expressed in the Schroedinger picture and is converted into the new one. When it is True, the owner object is thought in the new picture and the opposite operation is performed.
+  * `time`: `float`
+  
+    Instant of evaluation of the operator in the new picture, expressed in microseconds;
+  
+  * `invert`: `bool`
+  
+    When it is `False`, the owner `Operator` object is assumed to be expressed in the Schroedinger picture and is converted into the new one.
+    
+    When it is `True`, the owner object is thought in the new picture and the opposite operation is performed.
 
   **Returns**
 
