@@ -26,7 +26,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     |      `'phi_z'`      |      `float`     |
     | `'field magnitude'` | positive `float` |
 
-    where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system;
+    where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system.
 
   * `quad_par`: `dict`
     
@@ -44,11 +44,11 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   * `mode`: `pandas.DataFrame`
   
-    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
   
   * `temperature`: `float`
   
-    Temperature of the system (in kelvin);
+    Temperature of the system (in kelvin).
   
   * `pulse_time`: `float`
   
@@ -119,15 +119,15 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `spin`: `Nuclear_Spin`
   
-    Spin under study;
+    Spin under study.
   
   * `h_unperturbed`: `Operator`
   
-    Unperturbed Hamiltonian of the system;
+    Unperturbed Hamiltonian of the system.
   
   * `mode`: `pandas.DataFrame`
   
-    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
   
   * `T`: `float`
     
@@ -199,7 +199,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `spin`: `Nuclear_Spin`
   
-    Spin under study;
+    Spin under study.
   
   * `RRF_par`: `dict`
   
@@ -224,21 +224,33 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Parameters**
   
-  * `spin`: `Nuclear_Spin` object representing the spin under study;
+  * `spin`: `Nuclear_Spin`
   
-  * `dm_0`: `Density_Matrix` object representing the density matrix at time t=0;
+    Spin under study.
   
-  * `h_0`: `Operator` object representing the unperturbed Hamiltonian;
+  * `dm_0`: `Density_Matrix`
   
-  * `mode`: `mode`: `pandas.DataFrame` which lists the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data;
+    State of the system at time t=0.
+  
+  * `h_0`: `Operator`
+  
+    Unperturbed Hamiltonian.
+  
+  * `mode`: `mode`: `pandas.DataFrame`
+  
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
   
   * `T`: `float`
   
     Duration of the pulse.
   
-  * `o_change_of_picture`: `Operator` object which generates the picture where evolution is carried out;
+  * `o_change_of_picture`: `Operator`
   
-  * `n_points`: `float`, counts (approximatively) the number of points per microsecond in which the time interval \[0, `T`] is sampled.
+    Operator which generates the picture where evolution is carried out.
+  
+  * `n_points`: `float`
+  
+    Counts (approximatively) the number of points per microsecond in which the time interval \[0, `T`] is sampled.
   
   **Returns**
   
@@ -255,7 +267,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Density matrix to be plotted.
     
-  * `save`: bool
+  * `save`: `bool`
   
     When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
     
