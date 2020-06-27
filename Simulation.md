@@ -1,10 +1,10 @@
 The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`, which are described in the following.
 
 
-* **`Simulate_Evolution(spin_par, zeem_par, quad_par, mode, temperature, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, initial_state = 'canonical', n_sample_points=10)`**
+* **`Nuclear_System_Setup(spin_par, zeem_par, quad_par)`**
 
-  Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
-  
+  Sets up the nuclear system under study, returning the objects representing respectively the spin and the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions).
+
   **Parameters**
   
   * `spin_par`: `dict`
@@ -41,18 +41,53 @@ The high-level tasks of the program are carried out by the functions defined in 
     |       `'gamma_q'`       |      `float`       |
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
+    
+  **Returns**
+  
+  * `[0]`: `Nuclear_Spin`
+  
+    The spin subject to the NMR/NQR experiment.
+    
+  * `[1]`: `Observable`
+  
+    The unperturbed Hamiltonian, consisting of the Zeeman and quadrupolar terms.
+
+
+* **`Evolve(spin, h_unperturbed, mode, pulse_time, initial_state = 'canonical', temperature=1e-4, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10)`**
+
+  Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
+  
+  **Parameters**
+  
+  * `spin`: `Nuclear_Spin`
+  
+    Spin under study.
+    
+  * `h_unperturbed`: `Operator`
+  
+    Hamiltonian of the nucleus at equilibrium.
 
   * `mode`: `pandas.DataFrame`
   
     Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
+    
+  * `pulse_time`: `float`
+  
+    Duration of the pulse of radiation sent onto the sample (in microseconds).
+    
+  * `initial_state`: either string or `Density_Matrix`
+  
+    It can take the following values:
+    1. `'canonical'`, which sets the density matrix of the system at time t=0 as the equilibrium (canonical) density matrix;
+    1. Any `Density_Matrix` object, which is assigned directly to the density matrix at time t=0.
+    
+    Default value is `canonical`.
   
   * `temperature`: `float`
   
     Temperature of the system (in kelvin).
-  
-  * `pulse_time`: `float`
-  
-    Duration of the pulse of radiation sent onto the sample (in microseconds).
+    
+    Default value is 10<sup>-4</sup>.
   
   * `picture`: `string`
   
@@ -66,54 +101,88 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Specifies the properties of the rotating reference frame where evolution is carried out when `picture='RRF'`. The details on the organisation of these data can be found in the description of function `RRF_Operator`.
     
-  * `initial_state`: either string or `Density_Matrix`
-  
-    It can take the following values:
-    1. `'canonical'`, which sets the density matrix of the system at time t=0 as the equilibrium (canonical) density matrix;
-    1. Any `Density_Matrix` object, which is assigned directly to the density matrix at time t=0.
+    By default, all the values in this map are set to 0 (RRF equivalent to the LAB frame).
     
-    Default value is `canonical`.
-    
-  * `n_sample_points`: `float`
+  * `n_points`: `float`
   
     Counts (approximatively) the number of points per microsecond in which the time interval \[0, `pulse_time`] is sampled in the discrete approximation of the time-dependent Hamiltonian of the system.
     
     Default value is 10.
     
   **Action**
-  
-  Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
-  
-  Sets the density matrix of the system at the specified initial value and then evolves it under the action of the specified pulse (calling function `Evolve`). Evolution is carried out in the picture set by parameter `picture`.
+    
+  Sets the density matrix of the system at the specified initial value and then evolves it under the action of the specified pulse. Evolution is carried out in the picture set by parameter `picture`.
   
   **Returns**
   
-  The `Density_Matrix` object representing the density matrix evolved through a time `pulse_time` under the action of the specified pulse.
- 
- 
-* **`Simulate_Transition_Spectrum(spin_par, zeem_par, quad_par, mode, pulse_time)`**
+  The `Density_Matrix` object representing the state of the system (in the Schroedinger picture) evolved through a time `pulse_time` under the action of the specified pulse.
+  
+  
+* **`RRF_Operator(spin, RRF_par)`**
 
-  Computes the spectrum of the transitions between the energy levels of a nuclear spin induced by the action of an electromagnetic pulse in a NMR/NQR experiment.
-
+  Returns the operator for the change of picture equivalent to moving to the RRF.
+  
   **Parameters**
   
-  * `spin_par`, `zeem_par`, `quad_par`, `mode`, `pulse_time`: analogous to the same-named parameters of function `Simulate_Evolution`.
+  * `spin`: `Nuclear_Spin`
+  
+    Spin under study.
+  
+  * `RRF_par`: `dict`
+  
+    Specifies the properties of the rotating reference frame. The keys and values required to this argument are shown in the table below:
+    
+    |      key      |  value  |
+    |      ---      |  -----  |
+    | `'omega_RRF'` | `float` |
+    | `'theta_RRF'` | `float` |
+    |  `'phi_RRF'`  | `float` |
+    
+    where `'omega_RRF'` is the frequency of rotation of the RRF, while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame.
+    
+  **Returns**
+    
+  An `Observable` object representing the operator which generates the change to the RRF picture.
+  
+  
+* **`Plot_Real_Density_Matrix(dm, name='RealPartDensityMatrix', destination='Data/DensityMatrices')`**
+
+  Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
+  
+  **Parameters**
+  
+  * `dm`: `Density_Matrix`
+  
+    Density matrix to be plotted.
+    
+  * `save`: `bool`
+  
+    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
+    
+    Default value is `False`.
+    
+  * `name`: string
+  
+    Name with which the graph will be saved.
+    
+    Default value is `'RealPartDensityMatrix'`.
+    
+  * `destination`: string
+  
+    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
+    
+    Default value is the empty string (current directory).
     
   **Action**
   
-  Builds the objects associated with the nuclear spin under study and its unperturbed Hamiltonian (made up of the quadrupole and Zeeman contributions in the general case).
+  Draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
   
-  Computes the frequencies and the corresponding probabilities of the transitions between the eigenstates of the system due to the application of the specified pulse for a time `pulse_time`.
-  
-  **Returns**
-  
-  1. A list of the frequencies of transition;
-  1. A list of the probabilities of transition, in the same order.
+  [[Wiki_Pictures/DensityMatrixHisto.png]]
  
 
-* **`Transition_Spectrum(spin, h_unperturbed, mode, T)`**
+* **`Transition_Spectrum(spin, h_unperturbed, mode, pulse_time)`**
 
-  Computes the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `T`.
+  Computes the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `pulse_time`.
   
   **Parameters**
   
@@ -129,7 +198,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
   
-  * `T`: `float`
+  * `pulse_time`: `float`
     
     Duration of the pulse.
   
@@ -141,13 +210,13 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   [[Wiki_Pictures/FermiGoldenRule.png]]
   
-  for each pair of energy eigenstates.
+  for each pair of distinct energy eigenstates.
   
   **Returns**
   
-  1. The list of the frequencies of the transitions between the eigenstates of `h_unperturbed`.
+  * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed`;
   
-  1. The list of the probabilities of the transitions between the eigenstates of `h_unperturbed`.
+  * `[1]`: The list of the probabilities of transition between the eigenstates of `h_unperturbed`.
   
   The frequencies and probabilities located in the same position in the list refer to the same transition.
   
@@ -189,83 +258,62 @@ The high-level tasks of the program are carried out by the functions defined in 
   Generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
   
   [[Wiki_Pictures/TransitionSpectrum.png]]
+  
+  
+* **`FID_Signal(spin, h_unperturbed, dm, time_window)`**
 
-
-* **`RRF_Operator(spin, RRF_par)`**
-
-  Returns the operator for the change of picture equivalent to moving to the RRF.
+  Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the density matrix of the system and the time interval of acquisition are given.
   
   **Parameters**
   
   * `spin`: `Nuclear_Spin`
   
     Spin under study.
-  
-  * `RRF_par`: `dict`
-  
-    Specifies the properties of the rotating reference frame. The keys and values required to this argument are shown in the table below:
     
-    |      key      |  value  |
-    |      ---      |  -----  |
-    | `'omega_RRF'` | `float` |
-    | `'theta_RRF'` | `float` |
-    |  `'phi_RRF'`  | `float` |
+  * `h_unperturbed`: `Operator`
+  
+    Unperturbed Hamiltonian of the system.
     
-    where `'omega_RRF'` is the frequency of rotation of the RRF, while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame.
-    
-  **Returns**
-    
-  An `Observable` object representing the operator which generates the change to the RRF picture.
-    
-
-* **`Evolve(spin, dm_0, h_0, mode, T, o_change_of_picture, n_points=10)`**
-
-  Returns the density matrix of the system after the application of the specified pulse for a time `T`, given the initial preparation of the ensemble. The evolution is performed in the picture generated by `o_change_of_picture`.
-  
-  **Parameters**
-  
-  * `spin`: `Nuclear_Spin`
-  
-    Spin under study.
-  
-  * `dm_0`: `Density_Matrix`
-  
-    State of the system at time t=0.
-  
-  * `h_0`: `Operator`
-  
-    Unperturbed Hamiltonian.
-  
-  * `mode`: `mode`: `pandas.DataFrame`
-  
-    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
-  
-  * `T`: `float`
-  
-    Duration of the pulse.
-  
-  * `o_change_of_picture`: `Operator`
-  
-    Operator which generates the picture where evolution is carried out.
-  
-  * `n_points`: `float`
-  
-    Counts (approximatively) the number of points per microsecond in which the time interval \[0, `T`] is sampled.
-  
-  **Returns**
-  
-  A `Density_Matrix` object representing the state of the system at time `T`.
-  
-  
-* **`Plot_Real_Density_Matrix(dm, name='RealPartDensityMatrix', destination='Data/DensityMatrices')`**
-
-  Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
-  
-  **Parameters**
-  
   * `dm`: `Density_Matrix`
   
-    Density matrix to be plotted.
+    Density matrix representing the state of the system at the beginning of the acquisition of the signal.
+    
+  * `time_window`: `float`
+  
+    Duration of the acquisition of the signal, expressed in microseconds.
+    
+  **Action**
+  
+  Samples the time interval \[0, `time_window`] with approximately 10 points per microsecond.
+  
+  The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the x-y plane of the LAB system. Thus, it is calculated through the formula
+  
+  [[Wiki_Pictures/FIDSignal.png]]
+  
+  **Returns**
+  
+  * `[0]`: `np.ndarray`
+  
+    Vector of equally spaced sampled instants of time in the interval \[0, `time_window`].
+  
+  * `[1]`: list
+  
+    FID signal evaluated at the discrete times reported in the first output.
+
+
+* **`Plot_FID_Signal(times, FID, save=False, name='FIDSignal', destination='')`**
+
+  Plots the real part of the FID signal as a function of time.
+  
+  **Parameters**
+  
+  * `times`: list
+  
+    Sampled instants of time.
+    
+  * `FID`: list
+  
+    Sampled FID values.
     
   * `save`: `bool`
   
@@ -277,7 +325,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Name with which the graph will be saved.
     
-    Default value is `'RealPartDensityMatrix'`.
+    Default value is `'FIDSignal'`.
     
   * `destination`: string
   
@@ -287,17 +335,81 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
+  Generates a plot of the FID signal as a function of time.
   
-  [[Wiki_Pictures/DensityMatrixHisto.png]]
-  
-  
+  [[Wiki_Pictures/FIDSignalPlot.png]]
   
   
+* **`Fourier_Transform_Signal(signal, times, frequency_start, frequency_stop)`**
+
+  Computes the Fourier transform of the passed time-domain signal over the frequency interval \[`frequency_start`, `frequency_stop`]. The implemented Fourier transform operation is
   
+  [[Wiki_Pictures/FourierTransform.png]]
   
+  where S is the original signal and T is its duration.
+
+  **Parameters**
   
+  * `signal`: list
   
+    Sampled signal to be transformed in the frequency domain.
+  
+  * `times`: list
+  
+    Sampled time domain.
+  
+  * `frequency_start`, `frequency_stop`: `float`
+  
+    Left and right bounds of the frequency interval of interest, respectively.
+    
+  **Returns**
+  
+  * `[0]`: `np.ndarray`
+  
+    Vector of 1000 equally spaced sampled values of frequency in the interval \[`frequency_start`, `frequency_stop`].
+  
+  * `[1]`: list
+  
+    Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
+  
+
+* **`Plot_Fourier_Transform(frequencies, fourier, save=False, name='FTSignal', destination='')`**
+
+  Plots the Fourier transform of a signal as a function of the frequency.
+  
+  **Parameters**
+  
+  * `frequencies`: list
+  
+    Sampled value of frequency.
+    
+  * `fourier`: list
+  
+    Sampled values of the Fourier transform.
+    
+  * `save`: `bool`
+  
+    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
+    
+    Default value is `False`.
+    
+  * `name`: string
+  
+    Name with which the graph will be saved.
+    
+    Default value is `'FTSignal'`.
+    
+  * `destination`: string
+  
+    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
+    
+    Default value is the empty string (current directory).
+    
+  **Action**
+  
+  Generates a plot of the Fourier transform as a function of the frequency.
+  
+  [[Wiki_Pictures/FourierTransformPlot.png]]
   
   
   
