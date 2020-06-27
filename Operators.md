@@ -482,6 +482,27 @@ The expectation value of an observable of a quantum system in a certain state is
   An `Operator` object representing the 2<sup>nd</sup> order Magnus term of the Hamiltonian, calculated applying `Commutator` to the elements in `h` and summing them.
 
 
+* **`Magnus_Expansion_3rd_Term(h, time_step)`**
+
+  Returns the 3<sup>rd</sup> order term of the Magnus expansion of the passed time-dependent Hamiltonian. The mathematical expression of this term is
+  
+  [[Wiki_Pictures/Magnus3rd.png]]
+
+  **Parameters**
+
+  * `h`: `np.ndarray` of `Observable`
+  
+    Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
+
+  * `time_step`: `float`
+  
+    Time difference between adjacent points of the array `h`, expressed in microseconds.
+
+  **Returns**
+
+  An `Operator` object representing the 3<sup>rd</sup> order Magnus term of the Hamiltonian, calculated applying nested `Commutator` to the elements in `h` and summing them.
+
+
 * **`Canonical_Density_Matrix(hamiltonian, temperature)`**
 
   Returns the density matrix of a canonical ensemble of quantum systems at thermal equilibrium, i.e. the canonical density matrix calculated through the formula
