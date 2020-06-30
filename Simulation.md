@@ -296,7 +296,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Vector of equally spaced sampled instants of time in the interval \[0, `time_window`].
   
-  * `[1]`: list
+  * `[1]`: `np.ndarray`
   
     FID signal evaluated at the discrete times reported in the first output.
 
@@ -368,7 +368,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Vector of 1000 equally spaced sampled values of frequency in the interval \[`frequency_start`, `frequency_stop`].
   
-  * `[1]`: list
+  * `[1]`: `np.ndarray`
   
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
   
