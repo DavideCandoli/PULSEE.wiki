@@ -1,5 +1,6 @@
 The high-level tasks of the program are carried out by the functions defined in file `Simulation.py`, which are described in the following.
 
+### Functions
 
 * **`Nuclear_System_Setup(spin_par, zeem_par, quad_par)`**
 

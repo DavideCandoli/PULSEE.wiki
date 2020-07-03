@@ -9,6 +9,8 @@ In the present simulation program, we study the dynamics of a nuclear spin under
 
 Each one of these contributions is represented by a distinct function, which takes as arguments the dynamical and fixed parameters which appear in the expression of the Hamiltonian (including time, in the third case) and returns an `Observable` object which embodies the corresponding Hamiltonian. In the general case, the third contribution is made up of the superposition of many independent single-mode electromagnetic waves. For this reason, two functions have been defined: `H_Single_Mode_Pulse` and `H_Multiple_Mode_Pulse`.
 
+### Functions
+
 * **`H_Zeeman(spin, theta_z, phi_z, H_0)`**
 
   Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field. The mathematical formula for this quantity is the following:
