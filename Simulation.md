@@ -2,7 +2,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 ### Functions
 
-* **`Nuclear_System_Setup(spin_par, zeem_par, quad_par)`**
+* **`Nuclear_System_Setup(spin_par, zeem_par, quad_par, initial_state='canonical', temperature=1e-4)`**
 
   Sets up the nuclear system under study, returning the objects representing respectively the spin and the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions).
 
@@ -43,6 +43,22 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
     
+  * `initial_state`: either `'canonical'` or `np.ndarray`
+  
+    Specifies the state of the system at time t=0.
+    
+    If the keyword `canonical` is passed, the function will return a `Density_Matrix` object representing the state of thermal equilibrium at the temperature specified by the same-named argument.
+    
+    If a square complex array is passed, the function will return a `Density_Matrix` object directly initialised with it.
+    
+    Default value is `canonical`.
+    
+  * `temperature`: `float`
+  
+    Temperature of the system (in kelvin).
+    
+    Default value is 10<sup>-4</sup>.
+    
   **Returns**
   
   * `[0]`: `Nuclear_Spin`
@@ -52,9 +68,13 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `[1]`: `Observable`
   
     The unperturbed Hamiltonian, consisting of the Zeeman and quadrupolar terms.
+    
+  * `[2]`: `Density_Matrix`
+  
+    The density matrix representing the state of the system at time t=0, initialised according to `initial_state`.
 
 
-* **`Evolve(spin, h_unperturbed, mode, pulse_time, initial_state = 'canonical', temperature=1e-4, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10)`**
+* **`Evolve(spin, h_unperturbed, dm_initial, mode, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10)`**
 
   Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
   
@@ -67,6 +87,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `h_unperturbed`: `Operator`
   
     Hamiltonian of the nucleus at equilibrium.
+    
+  * `dm_initial`: `Density_Matrix`
+  
+    Density matrix of the system at time t=0, just before the application of the pulse.
 
   * `mode`: `pandas.DataFrame`
   
@@ -76,20 +100,6 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Duration of the pulse of radiation sent onto the sample (in microseconds).
     
-  * `initial_state`: either string or `Density_Matrix`
-  
-    It can take the following values:
-    1. `'canonical'`, which sets the density matrix of the system at time t=0 as the equilibrium (canonical) density matrix;
-    1. Any `Density_Matrix` object, which is assigned directly to the density matrix at time t=0.
-    
-    Default value is `canonical`.
-  
-  * `temperature`: `float`
-  
-    Temperature of the system (in kelvin).
-    
-    Default value is 10<sup>-4</sup>.
-  
   * `picture`: `string`
   
     Sets the dynamical picture where the density matrix of the system is evolved. May take the values:
@@ -181,9 +191,13 @@ The high-level tasks of the program are carried out by the functions defined in 
   [[Wiki_Pictures/DensityMatrixHisto.png]]
  
 
-* **`Transition_Spectrum(spin, h_unperturbed, mode, pulse_time)`**
+* **`Transition_Spectrum(spin, h_unperturbed, dm_initial)`**
 
-  Computes the spectrum of the transitions induced by the pulse of radiation specified by `mode` applied through a time `pulse_time`.
+  Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
+  
+  [[Wiki_Pictures/TransitionSpectrumFormula.png]]
+
+  where p(i) represents the fraction of nuclei in the eigenstate i at equilibrium, u<sub>x</sub> is the x-component of the magnetic moment of the nucleus and e<sub>i</sub> is the energy of eigenstate i.
   
   **Parameters**
   
@@ -195,31 +209,23 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Unperturbed Hamiltonian of the system.
   
-  * `mode`: `pandas.DataFrame`
+  * `dm_initial`: `Density_Matrix`
   
-    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
-  
-  * `pulse_time`: `float`
-    
-    Duration of the pulse.
+    Density matrix of the system at time t=0, when the system is at equilibrium.  
   
   **Action**
   
   Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
   
-  Then, it determines the relative proportions of the probabilities of different transitions evaluating the quantity
-  
-  [[Wiki_Pictures/FermiGoldenRule.png]]
-  
-  for each pair of distinct energy eigenstates.
+  Then, it determines the relative proportions of the power absorption for different lines applying the formula above.
   
   **Returns**
   
   * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed`;
   
-  * `[1]`: The list of the probabilities of transition between the eigenstates of `h_unperturbed`.
+  * `[1]`: The list of the corresponding intensities.
   
-  The frequencies and probabilities located in the same position in the list refer to the same transition.
+  The frequencies and intensities located in the same position in the list refer to the same transition.
   
   
 * **`Plot_Transition_Spectrum(frequencies, probabilities, save=False, name='TransitionSpectrum', destination='')`**

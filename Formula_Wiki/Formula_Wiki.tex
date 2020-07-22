@@ -18,6 +18,7 @@
 \usepackage{mathtools}
 \usepackage{amsfonts}
 \usepackage{array}
+\usepackage{blkarray}
 
 \graphicspath{{Figures/}}
 
@@ -55,7 +56,232 @@ I_{+} = I_x + iI_y& \qquad I_x = \tfrac{1}{2} (I_+ + I_-) \\
 I_{-} = I_x - iI_y& \qquad I_y = \tfrac{1}{2i} (I_+ - I_-) \\
 &I_0 = I_z
 \end{aligned}
+\label{SphericalCartesianConversion}
 \end{equation}
+
+\begin{equation}
+I_{\pm} \ket{m} = \ket{m \pm 1} \hslash \left( I(I+1) - m(m \pm 1) \right)^{\tfrac{1}{2}}
+\label{RaisingLoweringOperators}
+\end{equation}
+
+\begin{equation}
+H_Z = -\hslash \gamma H_0
+\left(
+ \mathrm{sin}\theta_Z \mathrm{cos}\phi_Z I_x +
+ \mathrm{sin}\theta_Z \mathrm{sin}\phi_Z I_y +
+ \mathrm{cos}\theta_Z I_Z
+\right)
+\label{ZeemanHamiltonian}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\mathcal{H}_Q = \frac{e^2qQ}{I(2I-1)}
+				\left[ \right.
+				&\tfrac{1}{2} (3 I_z^2 - I(I+1)) V^0 + \\
+			    + &\tfrac{\sqrt{6}}{4}
+			    \left(
+			    (I_z I_{+} + I_{+} I_z) V^{-1} +
+				(I_z I_{-} + I_{-} I_z) V^{+1} +				
+				I_{+}^2 V^{-2} +
+				I_{-}^2 V^{+2}
+				\right)
+				\left. \right] \nonumber
+\label{QuadrupoleHamiltonianLab}
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+V^{0} = \frac{1}{2 eq} V_{zz} =
+	    \frac{1}{2} \left(
+	    \frac{3 \mathrm{cos}^2 \beta - 1}{2} -
+	    \eta \mathrm{sin}^2 \beta \frac{\mathrm{cos}(2 \gamma)}{2}
+	    \right)
+\label{V0}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+V^{\pm 1} &= \frac{1}{\sqrt{6} eq} \left( V_{xz} \pm i V_{yz} \right) = \\
+&= \frac{1}{2} \left[
+					  \mp i \sqrt{\frac{3}{8}}
+					  \mathrm{sin}(2 \beta) e^{\pm i \alpha} -
+					  i \frac{\eta}{\sqrt{6}} \mathrm{sin} \beta
+					  \left(
+					  	    \frac{1 \pm \mathrm{cos} \beta}{2}
+					  	    e^{i (\pm \alpha + 2 \gamma)} -
+					  	    \frac{1 \mp \mathrm{cos} \beta}{2}
+					  	    e^{i (\pm \alpha - 2 \gamma)}					  	    
+					  \right)
+				\right]
+\end{aligned} \nonumber
+\label{V1}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+V^{\pm 2} &= \frac{1}{2 \sqrt{6} eq} \left( V_{xx} - V_{yy} \pm 2i V_{xy} \right) = \\
+&= \frac{1}{2} \left\lbrace
+					  - \sqrt{\frac{3}{8}}
+					  \mathrm{sin}^2 \beta e^{\pm 2 i \alpha} +
+					  \frac{\eta}{\sqrt{6}} e^{\pm 2 i \alpha}
+					  \left[
+					  	    \frac{(1 \pm \mathrm{cos} \beta)^2}{4}
+					  	    e^{2 i \gamma} +
+					  	    \frac{(1 \mp \mathrm{cos} \beta)^2}{4}
+					  	    e^{-2 i \gamma}					  	    
+					  \right]
+				\right\rbrace
+\end{aligned} \nonumber
+\label{V2}
+\end{equation} 
+
+\begin{equation}
+\mathcal{H}_P(t) = - \hslash \gamma H_1
+				  \left(
+				  \mathrm{sin} \theta_1 \mathrm{cos} \phi_1 I_x +
+				  \mathrm{sin} \theta_1 \mathrm{sin} \phi_1 I_y +
+				  \mathrm{cos} \theta_1 I_z
+				  \right)
+				  \mathrm{cos}(\omega_1 t - \varphi_1)
+\label{HamiltonianPulse}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\mathcal{H}_P(t) &= \displaystyle\sum_{i=1}^N \mathcal{H}_P^{(i)}(t) = \\
+				 &= - \hslash \gamma  \displaystyle\sum_{i=1}^N H_i
+				  \left(
+				  \mathrm{sin} \theta_i \mathrm{cos} \phi_i I_x +
+				  \mathrm{sin} \theta_i \mathrm{sin} \phi_i I_y +
+				  \mathrm{cos} \theta_i I_z
+				  \right)
+				  \mathrm{cos}(\omega_i t - \varphi_i)
+				  \nonumber
+\end{aligned}
+\label{HamiltonianMultipleModePulse}
+\end{equation}
+
+\begin{equation}
+\rho_c = \frac{\mathrm{exp}
+			   \left\lbrace -\mathcal{H}/(k_B T) \right\rbrace}
+			   {\mathcal{Z}}
+\label{CanonicalDensityMatrix}
+\end{equation}
+
+\begin{equation}
+P_{j, i}(T) \propto \lvert \mel{j}{\mathcal{H}_P(T)}{i} \rvert^2
+\label{FermiGoldenRule}
+\end{equation}
+
+\begin{equation}
+\comm{A}{B} = AB - BA
+\label{Commutator}
+\end{equation}
+
+\begin{equation}
+\boldsymbol{\upmu} = \gamma \hslash \mathbf{I}
+\label{GyromagneticRatio}
+\end{equation}
+
+\begin{equation}
+\mathrm{FID} = \mathrm{Tr} \left[ \rho (t) I_- \right]
+\label{FIDSignal}
+\end{equation}
+
+\begin{equation}
+\mathcal{F} (S) (\omega) = -\frac{1}{T}
+						    \int_0^T \mathrm{sin}(\omega t) S(t) dt
+\label{FourierTransform}
+\end{equation}
+
+\begin{equation}
+\Omega_3 =
+\frac{i}{6 \hslash^3}
+\int_{0}^t dt_1
+\int_{0}^{t_1} dt_2
+\int_{0}^{t_2} dt_3
+\left(
+[\mathcal{H}(t_1),
+[\mathcal{H}(t_2), \mathcal{H}(t_3)]]
++
+[\mathcal{H}(t_3),
+[\mathcal{H}(t_2), \mathcal{H}(t_1)]]
+\right) \nonumber
+\label{Magnus3rdTerm}
+\end{equation}
+
+\begin{equation}
+\begin{blockarray}{ccc}
+& \ket{i} & \ket{j}\\
+\begin{block}{c(cc)}
+\ket{i} & a & b \\
+\ket{j} & c & d \\
+\end{block}
+\end{blockarray}
+\otimes
+\begin{blockarray}{ccc}
+\ket{i'} & \ket{j'}\\
+\begin{block}{(cc)c}
+a' & b' & \ket{i'} \\
+c' & d' & \ket{j'} \\
+\end{block}
+\end{blockarray}
+=
+\begin{blockarray}{ccccc}
+\ket{i}\ket{i'} & \ket{i}\ket{j'} & \ket{j}\ket{i'} & \ket{j}\ket{j'} \\
+\begin{block}{(cccc)c}
+aa' & ab' & ba' & bb' & \ket{i}\ket{i'} \\
+ac' & ad' & bc' & bd' & \ket{i}\ket{j'} \\
+ca' & cb' & da' & db' & \ket{j}\ket{i'} \\
+cc' & cd' & dc' & dd' & \ket{j}\ket{j'} \\
+\end{block}
+\end{blockarray}
+\label{OperatorTensorProduct}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+&\left\lbrace
+d_{\mathcal{H}^{(1)}},
+d_{\mathcal{H}^{(2)}},
+\hdots,
+d_{\mathcal{H}^{(n)}}
+\right\rbrace \\
+&\text{where} \\
+&\mathcal{H}^{(1)} = \mathrm{span} \left\lbrace i_k^{(1)} \right\rbrace_k \\
+&\mathcal{H}^{(2)} = \mathrm{span} \left\lbrace i_k^{(2)} \right\rbrace_k \\
+& \hdots \\
+&\mathcal{H}^{(n)} = \mathrm{span} \left\lbrace i_k^{(n)} \right\rbrace_k
+\end{aligned} \nonumber
+\label{ListSubspaceDimensions}
+\end{equation}
+
+\begin{equation}
+\begin{blockarray}{ccccc}
+\ket{i_1^{(1)}}\ket{i_1^{(2)}} \hdots \ket{i_1^{(n)}} &
+\ket{i_1^{(1)}}\ket{i_1^{(2)}} \hdots \ket{i_2^{(n)}} &
+\hdots &
+\ket{i_{d^{(1)}}^{(1)}}\ket{i_{d^{(2)}}^{(2)}} \hdots \ket{i_{d^{(n)}}^{(n)}}
+\\
+\begin{block}{(cccc)c}
+ &  &  &  & \ket{i_1^{(1)}}\ket{i_1^{(2)}} \hdots \ket{i_1^{(n)}} \\
+ &  &  &  & \ket{i_1^{(1)}}\ket{i_1^{(2)}} \hdots \ket{i_2^{(n)}} \\
+ &  &  &  & \hdots \\
+ &  &  &  & \ket{i_{d^{(1)}}^{(1)}}\ket{i_{d^{(2)}}^{(2)}} \hdots \ket{i_{d^{(n)}}^{(n)}} \\
+\end{block}
+\end{blockarray} \nonumber
+\label{OperatorSlicing}
+\end{equation}
+
+\begin{equation*}
+\overline{P}(\omega) \propto \omega
+\displaystyle\sum_{\epsilon_a > \epsilon_b}
+\left[ p(b) - p(a) \right]
+\lvert \mel{a}{\mu_x}{b} \rvert^2
+\delta(\varepsilon_a - \varepsilon_b -\hslash \omega)
+\label{TransitionSpectrum}
+\end{equation*}
 
 \end{document}
 
