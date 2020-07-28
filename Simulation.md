@@ -4,7 +4,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 * **`Nuclear_System_Setup(spin_par, zeem_par, quad_par, initial_state='canonical', temperature=1e-4)`**
 
-  Sets up the nuclear system under study, returning the objects representing respectively the spin and the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions).
+  Sets up the nuclear system under study, returning the objects representing the spin, the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions) and the initial state of the system.
 
   **Parameters**
   
@@ -191,7 +191,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   [[Wiki_Pictures/DensityMatrixHisto.png]]
  
 
-* **`Transition_Spectrum(spin, h_unperturbed, dm_initial)`**
+* **`Transition_Spectrum(spin, h_unperturbed, normalized=True, dm_initial=0)`**
 
   Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
   
@@ -208,16 +208,23 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `h_unperturbed`: `Operator`
   
     Unperturbed Hamiltonian of the system.
+    
+  * `normalized`: `bool`
+  
+    Specifies wether the difference between the states' populations are to be taken into account in the calculation of the line intensities. When `normalized=True`, they are not, when `normalized=False`, the intensities are weighted by the differences p(b)-p(a) just like in the formula above.
   
   * `dm_initial`: `Density_Matrix`
   
-    Density matrix of the system at time t=0, when the system is at equilibrium.  
+    Density matrix of the system at time t=0, when the system is at equilibrium.
+    
+    The default value is 0, and it should be left so only when `normalized=True`, when the initial density matrix is not needed.
+    
   
   **Action**
   
   Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
   
-  Then, it determines the relative proportions of the power absorption for different lines applying the formula above.
+  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations).
   
   **Returns**
   
@@ -267,9 +274,9 @@ The high-level tasks of the program are carried out by the functions defined in 
   [[Wiki_Pictures/TransitionSpectrum.png]]
   
   
-* **`FID_Signal(spin, h_unperturbed, dm, time_window)`**
+* **`FID_Signal(spin, h_unperturbed, dm, time_window, theta=0, phi=0)`**
 
-  Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the density matrix of the system and the time interval of acquisition are given.
+  Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the density matrix of the system, the time interval of acquisition and the direction of the detection coils are given.
   
   **Parameters**
   
@@ -289,11 +296,17 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Duration of the acquisition of the signal, expressed in microseconds.
     
+  * `theta`, `phi`: `float`
+  
+    Polar and azimuthal angles which specify the normal to the plane of detection of the FID signal.
+    
+    Default values are `theta=0`, `phi=0`.
+    
   **Action**
   
   Samples the time interval \[0, `time_window`] with approximately 10 points per microsecond.
   
-  The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the x-y plane of the LAB system. Thus, it is calculated through the formula
+  The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the plane specified by (`theta`, `phi`) of the LAB system. Thus, it is calculated through the formula
   
   [[Wiki_Pictures/FIDSignal.png]]
   
