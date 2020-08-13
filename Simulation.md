@@ -274,9 +274,9 @@ The high-level tasks of the program are carried out by the functions defined in 
   [[Wiki_Pictures/TransitionSpectrum.png]]
   
   
-* **`FID_Signal(spin, h_unperturbed, dm, time_window, theta=0, phi=0)`**
+* **`FID_Signal(spin, h_unperturbed, dm, time_window, T2=100, theta=0, phi=0)`**
 
-  Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the density matrix of the system, the time interval of acquisition and the direction of the detection coils are given.
+  Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the evolved density matrix of the system, the time interval of acquisition, the relaxation time T<sub>2</sub> and the direction of the detection coils are given.
   
   **Parameters**
   
@@ -290,11 +290,17 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `dm`: `Density_Matrix`
   
-    Density matrix representing the state of the system at the beginning of the acquisition of the signal.
+     T2=100,Density matrix representing the state of the system at the beginning of the acquisition of the signal.
     
   * `time_window`: `float`
   
     Duration of the acquisition of the signal, expressed in microseconds.
+    
+  * `T2`: `float`
+  
+    Characteristic time of relaxation of the component of the magnetization on the plane of detection. It is measured in microseconds.
+    
+    Default value is 100 (microseconds).
     
   * `theta`, `phi`: `float`
   
