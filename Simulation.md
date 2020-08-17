@@ -399,7 +399,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
   
 
-* **`Plot_Fourier_Transform(frequencies, fourier, save=False, name='FTSignal', destination='')`**
+* **`Plot_Fourier_Transform(frequencies, fourier, square_modulus=False, save=False, name='FTSignal', destination='')`**
 
   Plots the Fourier transform of a signal as a function of the frequency.
   
@@ -412,6 +412,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `fourier`: list
   
     Sampled values of the Fourier transform.
+    
+  * `square_modulus`: `bool`
+  
+    When `True`, makes the function plot the square modulus of the Fourier spectrum rather than the separate real and imaginary parts, which is the default option (by default, `square_modulus=False`).
     
   * `save`: `bool`
   
@@ -433,7 +437,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Generates a plot of the Fourier transform as a function of the frequency.
+  Generates a plot of the Fourier transform of the passed complex signal as a function of the frequency.
   
   [[Wiki_Pictures/FourierTransformPlot.png]]
   
