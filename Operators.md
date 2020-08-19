@@ -515,10 +515,14 @@ The expectation value of an observable of a quantum system in a certain state is
   
     Hamiltonian of the system at equilibrium;
 
-  * `temperature`: `float`
+  * `temperature`: positive `float`
   
     Temperature of the system in kelvin.
 
   **Returns**
 
   A `Density_Matrix` object which embodies the canonical density matrix.
+  
+  **Raises**
+
+  * `ValueError`, if `temperature` is negative or equal to zero.
