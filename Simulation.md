@@ -156,7 +156,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   An `Observable` object representing the operator which generates the change to the RRF picture.
   
   
-* **`Plot_Real_Density_Matrix(dm, name='RealPartDensityMatrix', destination='Data/DensityMatrices')`**
+* **`Plot_Real_Density_Matrix(dm, show=True, save=False, name='RealPartDensityMatrix', destination='')`**
 
   Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
   
@@ -165,6 +165,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `dm`: `Density_Matrix`
   
     Density matrix to be plotted.
+    
+  * `show`: `bool`
+  
+    When `False`, the graph constructed by the function will not be displayed.
+    
+    Default value is `True`.
     
   * `save`: `bool`
   
@@ -189,6 +195,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   Draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
   
   [[Wiki_Pictures/DensityMatrixHisto.png]]
+  
+  **Returns**
+  
+  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
  
 
 * **`Transition_Spectrum(spin, h_unperturbed, normalized=True, dm_initial=0)`**
@@ -235,7 +245,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   The frequencies and intensities located in the same position in the list refer to the same transition.
   
   
-* **`Plot_Transition_Spectrum(frequencies, probabilities, save=False, name='TransitionSpectrum', destination='')`**
+* **`Plot_Transition_Spectrum(frequencies, probabilities, show=True, save=False, name='TransitionSpectrum', destination='')`**
 
   Plots the transition probabilities as a function of the corresponding frequencies.
   
@@ -248,6 +258,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `probabilities`: list
   
     Probabilities of the transitions.
+    
+  * `show`: `bool`
+  
+    When `False`, the graph constructed by the function will not be displayed.
+    
+    Default value is `True`.
     
   * `save`: `bool`
   
@@ -272,6 +288,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   Generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
   
   [[Wiki_Pictures/TransitionSpectrum.png]]
+  
+  **Returns**
+  
+  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
   
   
 * **`FID_Signal(spin, h_unperturbed, dm, time_window, T2=100, theta=0, phi=0)`**
@@ -327,7 +347,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     FID signal evaluated at the discrete times reported in the first output.
 
 
-* **`Plot_FID_Signal(times, FID, save=False, name='FIDSignal', destination='')`**
+* **`Plot_FID_Signal(times, FID, show=True, save=False, name='FIDSignal', destination='')`**
 
   Plots the real part of the FID signal as a function of time.
   
@@ -340,6 +360,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `FID`: list
   
     Sampled FID values.
+    
+  * `show`: `bool`
+  
+    When `False`, the graph constructed by the function will not be displayed.
+    
+    Default value is `True`.
     
   * `save`: `bool`
   
@@ -364,6 +390,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   Generates a plot of the FID signal as a function of time.
   
   [[Wiki_Pictures/FIDSignalPlot.png]]
+  
+  **Returns**
+  
+  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
   
   
 * **`Fourier_Transform_Signal(signal, times, frequency_start, frequency_stop)`**
@@ -399,7 +429,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
   
 
-* **`Plot_Fourier_Transform(frequencies, fourier, square_modulus=False, save=False, name='FTSignal', destination='')`**
+* **`Plot_Fourier_Transform(frequencies, fourier, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
 
   Plots the Fourier transform of a signal as a function of the frequency.
   
@@ -416,6 +446,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `square_modulus`: `bool`
   
     When `True`, makes the function plot the square modulus of the Fourier spectrum rather than the separate real and imaginary parts, which is the default option (by default, `square_modulus=False`).
+    
+  * `show`: `bool`
+  
+    When `False`, the graph constructed by the function will not be displayed.
+    
+    Default value is `True`.
     
   * `save`: `bool`
   
@@ -440,6 +476,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   Generates a plot of the Fourier transform of the passed complex signal as a function of the frequency.
   
   [[Wiki_Pictures/FourierTransformPlot.png]]
+  
+  **Returns**
+  
+  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
   
   
   
