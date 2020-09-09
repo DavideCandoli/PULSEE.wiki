@@ -127,7 +127,7 @@ If anything fails in this task, an error message will be displayed at the bottom
 
 ### Results of the simulation
 
-[[Wiki_Pictures/GUIResultsSimulation1.png]]
+[[Wiki_Pictures/GUIResultsEvolution1.png]]
 
 The last panel of the GUI (labeled **Evolve**) is where you can specify additional parameters connected with the acquisition and elaboration of simulated data and visualize the results of the whole simulation.
 
@@ -157,7 +157,7 @@ During the execution of this task, whenever an error occurs the simulation is st
 
 When the simulation has finished, the graphical results appear in the bottom half of the page. In particular, for each pulse of the sequence there will be a plot of the NMR spectrum acquired after the action of that pulse and a 3D histogram representing the real part of the evolved density matrix.
 
-[[Wiki_Pictures/GUIResultsSimulation2.png]]
+[[Wiki_Pictures/GUIResultsEvolution2.png]]
 
   
 
