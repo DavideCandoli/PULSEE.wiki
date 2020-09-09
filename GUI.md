@@ -9,4 +9,6 @@ The application connected with the simulation software is called PulseBit, and i
 
 ### System parameters
 
-[[GUISystemParameters1.png]]
+[[Wiki_Pictures/GUISystemParameters1.png]]
+
+The first panel of the GUI, labeled **System**, stores all the input values which determine the intrinsic properties of the nuclear system.
