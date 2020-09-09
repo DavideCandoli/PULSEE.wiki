@@ -39,7 +39,7 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   * Theta<sub>z</sub>
   * Phi<sub>z</sub>
   
-  The two angles stand respectively for the polar and azimuthal angle which define the orientation of the magnetic field with respect to the LAB frame.
+  The two angles stand respectively for the polar and azimuthal angle which define the orientation of the magnetic field with respect to the laboratory frame.
   
 * **Quadrupole interaction**
 
@@ -47,11 +47,11 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   
   * Coupling constant e<sup>2</sup>qQ
   * Asymmetry parameter
-  * Alpha<sub>q</sub>
-  * Beta<sub>q</sub>
-  * Gamma<sub>q</sub>
+  * Alpha<sub>Q</sub>
+  * Beta<sub>Q</sub>
+  * Gamma<sub>Q</sub>
   
-  The three angles stand for the Euler angles which specify the relative orientation of the system of the principal axes of the EFG and the LAB system.
+  The three angles stand for the Euler angles which specify the relative orientation of the system of the principal axes of the EFG and the laboratory system.
   
 * **Relaxation time**
 
@@ -77,7 +77,53 @@ After setting up the nuclear system, a histogram representation of the real part
 
 If the set up of the system fails, an error message will appear at the bottom of the page which explains what has gone wrong. Also, a button named **traceback** will appear on screen: pressing this button will quit the application and print on terminal all the details associated with this error.
   
+
+### Pulse sequence
+
+[[Wiki_Pictures/GUIPulseSequence1.png]]
+
+The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters of the electromagnetic pulses involved in the experiment.
+
+* **Number of pulses**
+
+  Sets the number of pulses which make up the sequence. This number is limited to a maximum of 4 by the GUI, while it has no upper bound in a generic simulation code.
   
+  When this input is validated, the parameters associated to these pulses appear on the left.
+  
+  If a non-valid input is entered, an error message will appear explaining the problem.
+  
+* **Pulse #n**
+
+  For each pulse in the sequence, the set of parameters will include the following controls:
+  
+  * Time
+   
+    Time duration of the pulse.
+    
+  * Table of the electromagnetic modes
+  
+    The pulse might be formed by 1 or 2 distinct modes of radiation. In order to set this number, the **+** and **-** buttons have been implemented.
+    
+    The table lists all the fundamental parameters of each mode, namely:
+      * Frequency
+      * Amplitude
+      * Phase
+      * Theta
+      * Phi
+    where the last two are respectively the polar and azimuthal angles specifying the direction of linear polarization of the mode.
+    
+  * RRF/IP
+  
+    These buttons represent two alternative ways to carry out the evolution of the system, as explained by pressing the question mark on their right.
+    
+    When RRF (Rotating Reference Frame) is down, the state of the system is evolved in a frame rotating with respect to the laboratory frame with the angular frequency and the direction of rotation to be specified in the text inputs below (Theta<sub>RRF</sub> and Phi<sub>RRF</sub> indicate the direction of the **angular frequency vector**). This method is recommended when the applied pulse has a well-defined circular polarization, so that casting the state of the system in a frame which rotates together with the applied rotating field eliminates any time-dependence in the Hamiltonian of the system, leading to exact results of integration.
+    
+    When IP (Interaction Picture) is down, the state of the system is evolved in a dynamical picture where the only relevant term of the Hamiltonian is the perturbing field.
+
+When all the desired pulses have been defined exhaustively, the pulse sequence must be set up by pressing the button at the bottom of the page, named **Set up the pulse sequence**.
+
+If anything fails in this task, an error message will be displayed at the bottom of the page, together with a **traceback** button with the same function as in the previous panel.
+
   
   
   
