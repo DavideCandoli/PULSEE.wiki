@@ -110,6 +110,7 @@ The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters o
       * Phase
       * Theta
       * Phi
+    
     where the last two are respectively the polar and azimuthal angles specifying the direction of linear polarization of the mode.
     
   * RRF/IP
@@ -123,6 +124,43 @@ The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters o
 When all the desired pulses have been defined exhaustively, the pulse sequence must be set up by pressing the button at the bottom of the page, named **Set up the pulse sequence**.
 
 If anything fails in this task, an error message will be displayed at the bottom of the page, together with a **traceback** button with the same function as in the previous panel.
+
+### Results of the simulation
+
+[[Wiki_Pictures/GUIResultsSimulation1.png]]
+
+The last panel of the GUI (labeled **Evolve**) is where you can specify additional parameters connected with the acquisition and elaboration of simulated data and visualize the results of the whole simulation.
+
+* **Normal to the plane of the detection coils**
+
+  These angles determine the orientation of the coils used to detect the FID signal.
+  
+  Be aware that they represent the polar and azimuthal angles of the **normal** to the plane of the detection coils, so that theta=0, phi=0 actually correspond to the conventional configuration where the two coils are oriented along the x and y axes of the laboratory system.
+
+* **Time of acquisition of the FID signal**
+
+ Duration of the FID signal recorded after each pulse of the sequence.
+ 
+* **Square modulus of the NMR signal**
+
+  When it is checked, it makes the application show a graph of the square modulus of the complex NMR signal rather than its separate real and imaginary parts.
+  
+* **Frequency window of the NMR signal plot**
+
+  Left and right bounds of the frequency domain where the NMR signal is to be plotted.
+  
+These parameters are ultimately confirmed pressing the button **Set up the acquisition parameters**. If any error occurs, an appropriate message is printed below this button (together with the already familiar traceback button).
+
+The overall simulation is started after pressing the blue button **Launch simulation**. On conventional PCs, this operation might require from tens of seconds to several minutes to complete, depending mainly on the number of pulses, their time duration and the time of acquisition of the NMR signal.
+
+During the execution of this task, whenever an error occurs the simulation is stopped and an associated error message is printed on screen, together with a traceback button.
+
+When the simulation has finished, the graphical results appear in the bottom half of the page. In particular, for each pulse of the sequence there will be a plot of the NMR spectrum acquired after the action of that pulse and a 3D histogram representing the real part of the evolved density matrix.
+
+[[Wiki_Pictures/GUIResultsSimulation2.png]]
+
+  
+
 
   
   
