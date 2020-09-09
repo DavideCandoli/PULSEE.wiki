@@ -23,6 +23,8 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
 
   Once an acceptable input is validated, a grid of (2s+1)x(2s+1)  cells will appear on the bottom of the page, which allows the manual entry of each element of the initial density matrix.
   
+  [[Wiki_Pictures/GUISystemParameters2.png]]
+  
   If the value entered in this place cannot be interpreted as a spin quantum number, an error message will appear just below the text input.
   
 * **Gyromagnetic ratio**
@@ -70,6 +72,8 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
 When all the required information has been provided, the system can be initialised after pressing the button **Set up the system** which appears at the bottom of the page.
 
 After setting up the nuclear system, a histogram representation of the real part of the initial density matrix appears just above the button.
+
+[[Wiki_Pictures/GUISystemParameters3.png]]
 
 If the set up of the system fails, an error message will appear at the bottom of the page which explains what has gone wrong. Also, a button named **traceback** will appear on screen: pressing this button will quit the application and print on terminal all the details associated with this error.
   
