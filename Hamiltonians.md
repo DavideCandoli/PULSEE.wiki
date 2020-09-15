@@ -33,11 +33,11 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `H_0`: non-negative `float`
   
-    Magnitude of the external magnetic field (expressed in gauss).
+    Magnitude of the external magnetic field (expressed in tesla).
   
   **Returns**
   
-  An `Observable` object which represents the Zeeman Hamiltonian in the laboratory reference frame.
+  An `Observable` object which represents the Zeeman Hamiltonian in the laboratory reference frame (expressed in MHz).
   
   **Raises**
  
@@ -72,7 +72,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   If the quantum number of the spin is 1/2, the whole calculation is skipped and a null `Observable` object is returned.
   
-  Otherwise, the function returns the `Observable` object which correctly represents the quadrupolar Hamiltonian in the laboratory reference frame.
+  Otherwise, the function returns the `Observable` object which correctly represents the quadrupolar Hamiltonian in the laboratory reference frame (expressed in MHz).
   
   **Raises**
  
@@ -103,7 +103,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `H_1`: non-negative `float`
   
-    Maximum amplitude of the oscillating magnetic field (expressed in gauss);
+    Maximum amplitude of the oscillating magnetic field (expressed in tesla);
   
   * `theta`, `phi`: `float`
   
@@ -115,7 +115,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
   **Returns**
   
-  An `Observable` object which represents the Hamiltonian of the coupling with the electromagnetic pulse evaluated at time `t`.
+  An `Observable` object which represents the Hamiltonian of the coupling with the electromagnetic pulse evaluated at time `t` (expressed in MHz).
   
   **Raises**
  
@@ -158,7 +158,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
   **Returns**
   
-  An `Observable` object which represents the Hamiltonian of the coupling with the superposition of the given modes evaluated at time `t`.
+  An `Observable` object which represents the Hamiltonian of the coupling with the superposition of the given modes evaluated at time `t` (expressed in MHz).
   
   
 * **`H_Changed_Picture(spin, mode, h_unperturbed, h_change_of_picture, t)`**
@@ -171,7 +171,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `h_unperturbed`: `Operator`
   
-    Stationary term of the global Hamiltonian;
+    Stationary term of the global Hamiltonian (in MHz);
   
   * `h_change_of_picture`: `Operator`
   
@@ -179,7 +179,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   **Returns**
   
-  `Observable` object representing the Hamiltonian of the pulse evaluated at time `t` in the new picture.
+  `Observable` object representing the Hamiltonian of the pulse evaluated at time `t` in the new picture (in MHz).
   
 
 * **`V0(eta, alpha, beta, gamma)`**
@@ -200,7 +200,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   **Returns**
   
-  A `float` representing the component V<sup>0</sup> of the EFG tensor evaluated in the LAB system.
+  A `float` representing the component V<sup>0</sup> (divided by eq) of the EFG tensor evaluated in the LAB system.
   
   **Raises**
   
@@ -231,9 +231,11 @@ Each one of these contributions is represented by a distinct function, which tak
  
   A `float` representing the component:
  
-  * V<sup>+1</sup>, if `sign` is positive;
+  * V<sup>+1</sup>, if `sign` is positive
  
-  * V<sup>-1</sup>, if `sign` is negative.
+  * V<sup>-1</sup>, if `sign` is negative
+  
+  of the EFG tensor (divided by eq).
   
   **Raises**
  
@@ -263,8 +265,10 @@ Each one of these contributions is represented by a distinct function, which tak
   A `float` representing the component:
  
   * V<sup>+2</sup>, if `sign` is positive;
- 
+  
   * V<sup>-2</sup>, if `sign` is negative.
+  
+  of the EFG tensor (divided by eq).
   
   **Raises**
  
