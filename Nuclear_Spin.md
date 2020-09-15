@@ -5,7 +5,7 @@
 
 Atomic nuclei, which are the main physical systems investigated through NMR/NQR techniques, possess a spin or intrinsic angular momentum. As opposed to the orbital angular momentum, spin quantum numbers can take half-integer values
 
-s = 1/2 1 2 5/2  ...
+s = 1/2 1 3/2 2 5/2  ...
 
 so that the multiplicity of their states can take both even and odd values.
 
@@ -30,7 +30,7 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+</sub> 
   
 * `gyromagnetic_ratio`: `float`
 
-  Gyromagnetic ratio of the nuclear spin measured in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>. The gyromagnetic ratio is the constant of proportionality between the magnetic moment and the spin angular momentum of the nucleus.
+  Gyromagnetic ratio (over 2 pi) of the nuclear spin measured in units of MHz/T. The gyromagnetic ratio is the constant of proportionality between the magnetic moment and the spin angular momentum of the nucleus.
   
   [[Wiki_Pictures/GyromagneticRatio.png]]
   
@@ -65,7 +65,7 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+</sub> 
   
   * `gamma`: `float`
   
-    Gyromagnetic ratio (in units of 10<sup>6</sup> s<sup>-1</sup> T<sup>-1</sup>). The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
+    Gyromagnetic ratio over 2 pi (in units of MHz/T). The constructor checks if it can be cast to `float`, and raises an appropriate error if it doesn't succeed.
 
   **Action**
   
