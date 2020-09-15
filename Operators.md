@@ -450,7 +450,7 @@ The expectation value of an observable of a quantum system in a certain state is
   
   * `h`: `np.ndarray` of `Observable`
   
-    Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
+    Time-dependent Hamiltonian (expressed in MHz). Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
   * `time_step`: `float` 
   
@@ -458,7 +458,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   **Returns**
 
-  An `Operator` object resulting from the integral of `h` over the whole array size, multiplied by `-1j`. The integration is carried out through the traditional trapezoidal rule.
+  An adimensional `Operator` object resulting from the integral of `h` over the whole array size, multiplied by `-1j`. The integration is carried out through the traditional trapezoidal rule.
 
 
 * **`Magnus_Expansion_2nd_Term(h, time_step)`**
@@ -471,7 +471,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   * `h`: `np.ndarray` of `Observable`
   
-    Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
+    Time-dependent Hamiltonian (expressed in MHz). Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
   * `time_step`: `float`
   
@@ -479,7 +479,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   **Returns**
 
-  An `Operator` object representing the 2<sup>nd</sup> order Magnus term of the Hamiltonian, calculated applying `Commutator` to the elements in `h` and summing them.
+  An adimensional `Operator` object representing the 2<sup>nd</sup> order Magnus term of the Hamiltonian, calculated applying `Commutator` to the elements in `h` and summing them.
 
 
 * **`Magnus_Expansion_3rd_Term(h, time_step)`**
@@ -492,7 +492,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   * `h`: `np.ndarray` of `Observable`
   
-    Time-dependent Hamiltonian. Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
+    Time-dependent Hamiltonian (expressed in MHz). Technically, an array of `Observable` objects which correspond to the Hamiltonian evaluated at successive instants of time. The start and end points of the array are taken as the extremes of integration 0 and t;
 
   * `time_step`: `float`
   
@@ -500,7 +500,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   **Returns**
 
-  An `Operator` object representing the 3<sup>rd</sup> order Magnus term of the Hamiltonian, calculated applying nested `Commutator` to the elements in `h` and summing them.
+  An adimensional `Operator` object representing the 3<sup>rd</sup> order Magnus term of the Hamiltonian, calculated applying nested `Commutator` to the elements in `h` and summing them.
 
 
 * **`Canonical_Density_Matrix(hamiltonian, temperature)`**
@@ -513,7 +513,7 @@ The expectation value of an observable of a quantum system in a certain state is
 
   * `hamiltonian`: `Operator`
   
-    Hamiltonian of the system at equilibrium;
+    Hamiltonian of the system at equilibrium, expressed in MHz.
 
   * `temperature`: positive `float`
   
