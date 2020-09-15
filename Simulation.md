@@ -16,6 +16,8 @@ The high-level tasks of the program are carried out by the functions defined in 
     |           ---          |         -----        |
     |   `'quantum number'`   | half-integer `float` |
     | `'gyromagnetic ratio'` |        `float`       |
+    
+    The second item is the gyromagnetic ratio over 2 pi, measured in MHz/T.
   
   * `zeem_par`: `dict`
   
@@ -27,7 +29,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     |      `'phi_z'`      |      `float`     |
     | `'field magnitude'` | positive `float` |
 
-    where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system.
+    where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system (to be measured in radians), while `field magnitude` is to be expressed in tesla.
 
   * `quad_par`: `dict`
     
@@ -41,7 +43,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     |       `'beta_q'`        |      `float`       |
     |       `'gamma_q'`       |      `float`       |
     
-    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian, `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system.
+    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
     
   * `initial_state`: either `'canonical'` or `np.ndarray`
   
@@ -67,7 +69,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `[1]`: `Observable`
   
-    The unperturbed Hamiltonian, consisting of the Zeeman and quadrupolar terms.
+    The unperturbed Hamiltonian, consisting of the Zeeman and quadrupolar terms (expressed in MHz).
     
   * `[2]`: `Density_Matrix`
   
@@ -86,7 +88,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `h_unperturbed`: `Operator`
   
-    Hamiltonian of the nucleus at equilibrium.
+    Hamiltonian of the nucleus at equilibrium (in MHz).
     
   * `dm_initial`: `Density_Matrix`
   
@@ -149,7 +151,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     | `'theta_RRF'` | `float` |
     |  `'phi_RRF'`  | `float` |
     
-    where `'omega_RRF'` is the frequency of rotation of the RRF, while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame.
+    where `'omega_RRF'` is the frequency of rotation of the RRF (in MHz), while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame (in radians).
     
   **Returns**
     
@@ -192,7 +194,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
+  If `show=True`, draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
   
   [[Wiki_Pictures/DensityMatrixHisto.png]]
   
@@ -217,7 +219,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `h_unperturbed`: `Operator`
   
-    Unperturbed Hamiltonian of the system.
+    Unperturbed Hamiltonian of the system (in MHz).
     
   * `normalized`: `bool`
   
@@ -238,9 +240,9 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Returns**
   
-  * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed`;
+  * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed` (in MHz);
   
-  * `[1]`: The list of the corresponding intensities.
+  * `[1]`: The list of the corresponding intensities (in arbitrary units).
   
   The frequencies and intensities located in the same position in the list refer to the same transition.
   
@@ -253,7 +255,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `frequencies`: list
   
-    Frequencies of the transitions.
+    Frequencies of the transitions (in MHz).
     
   * `probabilities`: list
   
@@ -285,7 +287,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
+  If `show=True`, generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
   
   [[Wiki_Pictures/TransitionSpectrum.png]]
   
@@ -306,11 +308,11 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `h_unperturbed`: `Operator`
   
-    Unperturbed Hamiltonian of the system.
+    Unperturbed Hamiltonian of the system (in MHz).
     
   * `dm`: `Density_Matrix`
   
-     T2=100,Density matrix representing the state of the system at the beginning of the acquisition of the signal.
+     Density matrix representing the state of the system at the beginning of the acquisition of the signal.
     
   * `time_window`: `float`
   
@@ -324,7 +326,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `theta`, `phi`: `float`
   
-    Polar and azimuthal angles which specify the normal to the plane of detection of the FID signal.
+    Polar and azimuthal angles which specify the normal to the plane of detection of the FID signal (in radians).
     
     Default values are `theta=0`, `phi=0`.
     
@@ -340,11 +342,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `[0]`: `np.ndarray`
   
-    Vector of equally spaced sampled instants of time in the interval \[0, `time_window`].
+    Vector of equally spaced sampled instants of time in the interval \[0, `time_window`] (in microseconds).
   
   * `[1]`: `np.ndarray`
   
-    FID signal evaluated at the discrete times reported in the first output.
+    FID signal evaluated at the discrete times reported in the first output (in arbitrary units).
 
 
 * **`Plot_FID_Signal(times, FID, show=True, save=False, name='FIDSignal', destination='')`**
@@ -355,11 +357,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `times`: list
   
-    Sampled instants of time.
+    Sampled instants of time (in microseconds).
     
   * `FID`: list
   
-    Sampled FID values.
+    Sampled FID values (in arbitrary units).
     
   * `show`: `bool`
   
@@ -387,7 +389,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Generates a plot of the FID signal as a function of time.
+  If `show=True`, generates a plot of the FID signal as a function of time.
   
   [[Wiki_Pictures/FIDSignalPlot.png]]
   
@@ -412,17 +414,17 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `times`: list
   
-    Sampled time domain.
+    Sampled time domain (in microseconds).
   
   * `frequency_start`, `frequency_stop`: `float`
   
-    Left and right bounds of the frequency interval of interest, respectively.
+    Left and right bounds of the frequency interval of interest, respectively (in MHz).
     
   **Returns**
   
   * `[0]`: `np.ndarray`
   
-    Vector of 1000 equally spaced sampled values of frequency in the interval \[`frequency_start`, `frequency_stop`].
+    Vector of 1000 equally spaced sampled values of frequency in the interval \[`frequency_start`, `frequency_stop`] (in MHz).
   
   * `[1]`: `np.ndarray`
   
@@ -437,7 +439,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `frequencies`: list
   
-    Sampled value of frequency.
+    Sampled value of frequency (in MHz).
     
   * `fourier`: list
   
@@ -473,7 +475,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Generates a plot of the Fourier transform of the passed complex signal as a function of the frequency.
+  If `show=True`, generates a plot of the Fourier transform of the passed complex signal as a function of the frequency.
   
   [[Wiki_Pictures/FourierTransformPlot.png]]
   
