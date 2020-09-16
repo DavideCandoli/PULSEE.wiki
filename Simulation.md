@@ -429,6 +429,41 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `[1]`: `np.ndarray`
   
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
+    
+    
+* **`Calculate_Phase_Shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
+
+  Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency_hint`.
+
+  **Parameters**
+  
+  * `frequencies`: `np.ndarray`
+  
+    Sampled value of frequency (in MHz). 
+  
+  * `fourier`: `np.ndarray`
+  
+    Sampled values of the Fourier transform of the signal.
+  
+  * `peak_frequency_hint`: `float`
+  
+    Indicative position of the peak of interest in the Fourier spectrum.
+
+  * `search_window`: `float`
+  
+    Tolerance bar within which the actual maximum of the Fourier spectrum is searched.
+
+  **Action**
+  
+  The function implements an algorithm with the purpose of localizing the intended peak inside a range of values of width `search_window` centered at `peak_frequency_hint`.
+  
+  Once the position of the peak has been detected, the phase shift is computed according to the formula
+  
+  [[PhaseShift.png]]
+
+  **Returns**
+  
+  A `float` representing the desired phase shift.
   
 
 * **`Plot_Fourier_Transform(frequencies, fourier, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
@@ -439,7 +474,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `frequencies`: list
   
-    Sampled value of frequency (in MHz).
+    Sampled values of frequency (in MHz).
     
   * `fourier`: list
   
