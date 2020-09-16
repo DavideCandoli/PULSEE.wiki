@@ -431,7 +431,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
     
     
-* **`Calculate_Phase_Shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
+* **`Fourier_Phase_Shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
 
   Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency_hint`.
 
@@ -459,7 +459,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   Once the position of the peak has been detected, the phase shift is computed according to the formula
   
-  [[PhaseShift.png]]
+  [[Wiki_Pictures/PhaseShift.png]]
 
   **Returns**
   
