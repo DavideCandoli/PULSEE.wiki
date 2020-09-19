@@ -96,7 +96,7 @@ Operators are linear applications which transform vectors inside a given linear 
   **Parameters**
   
   * `o`: `Operator`
-  * `c`: Scalar quantity (it is required that it can be cast to complex).
+  * `c`: complex number.
   
   **Returns**
   
@@ -104,8 +104,7 @@ Operators are linear applications which transform vectors inside a given linear 
   
   **Raises**
   
-  * `ValueError`, when the casting of `c` into complex number type fails;
-  * `ZeroDivisionError`, when `c` is cast to 0.
+  `ZeroDivisionError`, when `c` is cast to 0.
 
 
 * **`(o)**(exponent)`**
