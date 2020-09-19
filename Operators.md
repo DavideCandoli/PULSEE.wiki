@@ -42,7 +42,7 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`dimension()`**
 
-  Returns the dimensions of the matrix, i.e. the dimensionality of the Hilbert space where the operator acts.
+  Returns the dimension of the matrix, i.e. the dimensionality of the Hilbert space where the operator acts.
 
 
 * **`(o_left)+(o_right)`**
@@ -82,15 +82,11 @@ Operators are linear applications which transform vectors inside a given linear 
   **Parameters**
 
   * `o`: `Operator`
-  * `a`: (1) `Operator`; (2) scalar quantity (it is required that it can be cast into complex).
+  * `a`: (1) `Operator`; (2) complex number.
 
   **Returns**
 
   A new `Operator` object initialised either with: (1) the product between the matrices of `o` and `a`, in reading order; (2) the matrix of `o` multiplied by the scalar `a`.
-
-  **Raises**
-
-  * `ValueError`, when `a` can neither be interpreted as an `Operator` nor as a number.
   
 
 * **`(o)/(c)`**
