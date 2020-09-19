@@ -29,16 +29,15 @@ Operators are linear applications which transform vectors inside a given linear 
     When `x` is a positive integer, the constructor initialises `matrix` as an `x`-dimensional identity array.
     
     When `x` is an array, it is assigned directly to `matrix`.
-    In this case, the constructor checks that the given object is a square array of numbers, and raises appropriate errors if it is not.
+    In this case, the constructor checks that the given object is a square array, and raises an appropriate error if it is not.
     
   **Returns**
   
   The initialised `Operator` object.
   
   **Raises**
-  * `TypeError`, when the argument `x` is of the wrong type (e.g. it is a list or a string, while array or integers are expected);
-  * `ValueError`, when `x` is an array and some of its elements cannot be cast into complex numbers;
-  * `IndexError`, when the passed array `x` is not a 2D square array.
+  
+  `IndexError`, when the passed array `x` is not a 2D square array.
 
 
 * **`dimension()`**
@@ -516,7 +515,7 @@ The expectation value of an observable of a quantum system in a certain state is
     Hamiltonian of the system at equilibrium, expressed in MHz.
 
   * `temperature`: positive `float`
-  
+
     Temperature of the system in kelvin.
 
   **Returns**
