@@ -109,17 +109,15 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`(o)**(exponent)`**
 
-  Returns the operator to the power of `exponent`.
+  Returns the operator raised to the power of `exponent`.
   
   **Parameters**
   
-  * `exponent`: `int` 
-     
-     Exponent of the power. Can be positive, negative, or 0.
+  * `exponent`: `int`
   
   **Returns**
   
-  A new `Operator` object initialised with the matrix of `o` to the power of `exponent`.
+  A new `Operator` object initialised with the matrix of `o` raised to the power of `exponent`.
 
 
 * **`exp()`**
@@ -148,7 +146,7 @@ Operators are linear applications which transform vectors inside a given linear 
   
   * `change_of_basis_operator`: `Operator`
   
-    Operator which enters expression P<sup>-1</sup>MP with the role of P.
+    Operator which enters expression P<sup>-1</sup>MP as P.
     
   * `exp`: `bool`
   
@@ -159,11 +157,6 @@ Operators are linear applications which transform vectors inside a given linear 
   **Returns**
 
   A new `Operator` object representing the outcome of the similarity transformation.
-  
-  **Raises**
-  
-  * `TypeError`, when the argument passed to the method is not recognised as an instance of `Operator`;
-  * `LinAlgError`, when the matrix of `change_of_basis_operator` is singular.
 
 
 * **`trace()`**
