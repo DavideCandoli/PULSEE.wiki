@@ -248,11 +248,11 @@ Operators are linear applications which transform vectors inside a given linear 
   `ValueError`, when the owner Operator object is not hermitian.
 
 
-* **`free_evolution(stat_hamiltonian, time)`**
+* **`evolve_freely(stat_hamiltonian, time)`**
 
   Tries to cast the operator into the type `Density_Matrix` (using method `cast_to_density_matrix`), and in case of success returns this object evolved through the time `time` under the effect of `stat_hamiltonian`, calling the method of `Density_Matrix` with the same name.
   
-  See the description of `Density_Matrix.free_evolution` below for details.
+  See the description of `Density_Matrix.evolve_freely` below for details.
 
   
 * **`expectation_value(density_matrix)`**
@@ -299,17 +299,17 @@ The axiomatic definition of density matrix is based on the following properties:
   * `IndexError`, when the passed array `x` is not a 2D square array.
 
 
-* **`free_evolution(stat_hamiltonian, time)`**
+* **`evolve_freely(static_hamiltonian, time)`**
 
-  Returns the density matrix represented by the owner object evolved through a time interval `time` under the action of the stationary Hamiltonian `stat_hamiltonian`.
+  Returns the density matrix represented by the owner object evolved through a time interval `time` under the action of the stationary Hamiltonian `static_hamiltonian`.
   
   [[Wiki_Pictures/FreeEvolution.png]]
   
   **Parameters**
   
-  * `stat_hamiltonian`: `Observable` or in general a hermitian `Operator`
+  * `static_hamiltonian`: `Observable` or in general a hermitian `Operator`
   
-    Time-independent Hamiltonian of the system;
+    Time-independent Hamiltonian of the system, in MHz.
     
   * `time`: `float`
     
