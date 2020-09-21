@@ -2,7 +2,7 @@
 
 ### Functions
 
-* **`Tensor_Product_Operator(A, B)`**
+* **`tensor_product_operator(A, B)`**
 
   Returns the tensor product of two operators.
   
@@ -29,7 +29,7 @@
   1. If both `A` and `B` belong to type `Observable`, the function returns an `Observable` object initialised with such a matrix;
   1. Otherwise, the function returns a generic `Operator` object initialised with such a matrix.
   
-* **`Partial_Trace(operator, subspace_dimensions, index_position)`**
+* **`partial_trace(operator, subspaces_dimensions, index_position)`**
 
   Returns the partial trace of an operator over the specified subspace of the Hilbert space.
     
@@ -39,7 +39,7 @@
   
     Operator to be sliced through the partial trace operation.
     
-  * `subspace_dimensions`: list
+  * `subspaces_dimensions`: list
   
     List of the dimensions of the subspaces whose direct sum is the Hilbert space where `operator` acts. In particular, if the list refers to the following generic subspaces:
     
