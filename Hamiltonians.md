@@ -11,7 +11,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
 ### Functions
 
-* **`H_Zeeman(spin, theta_z, phi_z, H_0)`**
+* **`h_zeeman(spin, theta_z, phi_z, H_0)`**
 
   Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field. The mathematical formula for this quantity is the following:
   
@@ -25,11 +25,11 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `theta_z`: `float`
   
-    Polar angle of the magnetic field in the laboratory coordinate system (expressed in radian);
+    Polar angle of the magnetic field in the laboratory coordinate system (expressed in radians);
   
   * `phi_z`: `float`
   
-    Azimuthal angle of the magnetic field in the laboratory coordinate system (expressed in radian);
+    Azimuthal angle of the magnetic field in the laboratory coordinate system (expressed in radians);
   
   * `H_0`: non-negative `float`
   
@@ -44,13 +44,13 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `H_0` is a negative number.
 
 
-* **`H_Quadrupole(spin, e2qQ, eta, alpha, beta, gamma)`**
+* **`h_quadrupole(spin, e2qQ, eta, alpha_q, beta_q, gamma_q)`**
 
   Computes the term of the Hamiltonian associated with the quadrupolar interaction. The mathematical formula for this quantity is the following:
   
   [[Wiki_Pictures/QuadrupoleHamiltonian.png]]
   
-  where V<sup>0</sup>, V<sup>+/-1</sup>, V<sup>+/-2</sup> are the electric field gradient (EFG) tensor's spherical components (divided by the parameter eq), represented by the functions `V0`, `V1`, `V2` described below.
+  where V<sup>0</sup>, V<sup>+/-1</sup>, V<sup>+/-2</sup> are the electric field gradient (EFG) tensor's spherical components (divided by the parameter eq), represented by the functions `v0_EFG`, `v1_EFG`, `v2_EFG` described below.
   
   **Parameters**
   
@@ -66,20 +66,16 @@ Each one of these contributions is represented by a distinct function, which tak
   
    Asymmetry parameter of the EFG;
   
-  * `alpha`, `beta`, `gamma`: `float` representing the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radian).
+  * `alpha_q`, `beta_q`, `gamma_q`: `float` representing the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
 
   **Returns**
   
   If the quantum number of the spin is 1/2, the whole calculation is skipped and a null `Observable` object is returned.
   
   Otherwise, the function returns the `Observable` object which correctly represents the quadrupolar Hamiltonian in the laboratory reference frame (expressed in MHz).
-  
-  **Raises**
- 
-  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
  
 
-* **`H_Single_Mode_Pulse(spin, frequency, phase, H_1, theta, phi, t)`**
+* **`h_single_mode_pulse(spin, frequency, phase, H_1, theta_1, phi_1, t)`**
 
   Computes the term of the Hamiltonian describing the interaction with a monochromatic and linearly polarized electromagnetic pulse. The mathematical formula for this quantity is the following:
   
@@ -91,23 +87,23 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `spin`: `Nuclear_Spin`
   
-    Spin under study;
+    Spin under study.
   
   * `frequency`: non-negative `float`
   
-    Frequency of the monochromatic wave (expressed in MHz);
+    Frequency of the monochromatic wave (expressed in MHz).
   
   * `phase`: `float`
    
-    Inital phase of the wave (at t=0) (expressed in radian);
+    Inital phase of the wave (at t=0) (expressed in radians).
   
   * `H_1`: non-negative `float`
   
-    Maximum amplitude of the oscillating magnetic field (expressed in tesla);
+    Maximum amplitude of the oscillating magnetic field (expressed in tesla).
   
-  * `theta`, `phi`: `float`
+  * `theta_1`, `phi_1`: `float`
   
-    Polar and azimuthal angles of the direction of polarization of the magnetic wave in the LAB frame (expressed in radian);
+    Polar and azimuthal angles of the direction of polarization of the magnetic wave in the LAB frame (expressed in radians);
   
   * `t`: `float`
   
@@ -124,7 +120,7 @@ Each one of these contributions is represented by a distinct function, which tak
   1. When the passed `H_1` parameter is a negative quantity.
 
 
-* **`H_Multiple_Mode_Pulse(spin, mode, t)`**
+* **`h_multiple_mode_pulse(spin, mode, t)`**
 
   Computes the term of the Hamiltonian describing the interaction with a superposition of single-mode electromagnetic pulses. The mathematical formula for this quantity is the following:
 
@@ -142,15 +138,15 @@ Each one of these contributions is represented by a distinct function, which tak
   
     Table of the parameters of each electromagnetic mode in the superposition. It is organised according to the following template:
   
-    | index | `'frequency'` | `'amplitude'` | `'phase'` | `'theta'` | `'phi'` |
-    | ----- | ------------- | ------------- | --------- | --------- | ------- |
-    |       |     (MHz)     |      (G)      |   (rad)   |   (rad)   |  (rad)  |
-    |   0   |    omega_0    |      H_0      |  phase_0  |  theta_0  |  phi_0  |
-    |   1   |    omega_1    |      H_1      |  phase_1  |  theta_1  |  phi_1  |
-    |  ...  |      ...      |      ...      |    ...    |    ...    |   ...   |
-    |   N   |    omega_N    |      H_N      |  phase_N  |  theta_N  |  phi_N  |
+    | index | `'frequency'` | `'amplitude'` | `'phase'` | `'theta_p'` | `'phi_p'` |
+    | ----- | ------------- | ------------- | --------- | ----------- | --------- |
+    |       |     (MHz)     |      (T)      |   (rad)   |    (rad)    |   (rad)   |
+    |   0   |    omega_0    |      H_0      |  phase_0  |   theta_0   |   phi_0   |
+    |   1   |    omega_1    |      H_1      |  phase_1  |   theta_1   |   phi_1   |
+    |  ...  |      ...      |      ...      |    ...    |     ...     |    ...    |
+    |   N   |    omega_N    |      H_N      |  phase_N  |   theta_N   |   phi_N   |
   
-    where the meaning of each column is analogous to the corresponding parameters in `H_Single_Mode_Pulse`.
+    where the meaning of each column is analogous to the corresponding parameters in `h_single_mode_pulse`.
   
   * `t`: `float`
   
@@ -161,13 +157,13 @@ Each one of these contributions is represented by a distinct function, which tak
   An `Observable` object which represents the Hamiltonian of the coupling with the superposition of the given modes evaluated at time `t` (expressed in MHz).
   
   
-* **`H_Changed_Picture(spin, mode, h_unperturbed, h_change_of_picture, t)`**
+* **`h_changed_picture(spin, mode, h_unperturbed, h_change_of_picture, t)`**
 
-  Returns the global Hamiltonian of the system, made up of the time-dependent term `H_Multiple_Mode_Pulse(spin, mode, t)` and the stationary term `h_unperturbed`, cast in the picture generated by `h_change_of_picture`.
+  Returns the global Hamiltonian of the system, made up of the time-dependent term `h_multiple_mode_pulse(spin, mode, t)` and the stationary term `h_unperturbed`, cast in the picture generated by `h_change_of_picture`.
   
   **Parameters**
   
-  * `spin`, `mode`, `t`: same meaning as the corresponding arguments of `H_Multiple_Mode_Pulse`;
+  * `spin`, `mode`, `t`: same meaning as the corresponding arguments of `h_multiple_mode_pulse`;
   
   * `h_unperturbed`: `Operator`
   
@@ -175,14 +171,14 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `h_change_of_picture`: `Operator`
   
-    Operator which generates the new picture.
+    Operator which generates the new picture (in MHz).
   
   **Returns**
   
   `Observable` object representing the Hamiltonian of the pulse evaluated at time `t` in the new picture (in MHz).
   
 
-* **`V0(eta, alpha, beta, gamma)`**
+* **`v0_EFG(eta, alpha_q, beta_q, gamma_q)`**
 
   Returns the component V<sup>0</sup> of the EFG tensor (divided by eq) as seen in the LAB system. This quantity is expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
 
@@ -194,9 +190,9 @@ Each one of these contributions is represented by a distinct function, which tak
   
     Asymmetry parameter of the EFG;
   
-  * `alpha`, `beta`, `gamma`: `float`
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radian).
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
   
   **Returns**
   
@@ -207,7 +203,7 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `eta` is not in the interval \[0, 1].
   
 
-* **`V1(sign, eta, alpha, beta, gamma)`**
+* **`v1_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
 
   Returns the components V<sup>+/-1</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
 
@@ -223,26 +219,26 @@ Each one of these contributions is represented by a distinct function, which tak
   
     Asymmetry parameter of the EFG;
   
-  * `alpha`, `beta`, `gamma`: `float`
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radian).
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
   
   **Returns**
  
-  A `float` representing the component:
+  A complex number representing the component:
  
-  * V<sup>+1</sup>, if `sign` is positive
+  * V<sup>+1</sup>, if `sign` is positive;
  
-  * V<sup>-1</sup>, if `sign` is negative
+  * V<sup>-1</sup>, if `sign` is negative.
   
   of the EFG tensor (divided by eq).
   
   **Raises**
- 
+  
   `ValueError`, when the passed `eta` is not in the interval \[0, 1].
 
 
-* **`V2(sign, eta, alpha, beta, gamma)`**
+* **`v2_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
 
   Returns the components V<sup>+/-2</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
 
@@ -258,7 +254,9 @@ Each one of these contributions is represented by a distinct function, which tak
   
     Asymmetry parameter of the EFG tensor;
   
-  * `alpha`, `beta`, `gamma`: `float`, representing the Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radian).
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
+  
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
   
   **Returns**
  
