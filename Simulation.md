@@ -2,7 +2,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 ### Functions
 
-* **`Nuclear_System_Setup(spin_par, zeem_par, quad_par, initial_state='canonical', temperature=1e-4)`**
+* **`nuclear_system_setup(spin_par, zeem_par, quad_par, initial_state='canonical', temperature=1e-4)`**
 
   Sets up the nuclear system under study, returning the objects representing the spin, the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions) and the initial state of the system.
 
@@ -15,7 +15,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     |           key          |         value        |
     |           ---          |         -----        |
     |   `'quantum number'`   | half-integer `float` |
-    | `'gyromagnetic ratio'` |        `float`       |
+    |      `'gamma/2pi'`     |        `float`       |
     
     The second item is the gyromagnetic ratio over 2 pi, measured in MHz/T.
   
@@ -45,7 +45,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
     
-  * `initial_state`: either `'canonical'` or `np.ndarray`
+  * `initial_state`: either string or `np.ndarray`
   
     Specifies the state of the system at time t=0.
     
@@ -76,7 +76,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     The density matrix representing the state of the system at time t=0, initialised according to `initial_state`.
 
 
-* **`Evolve(spin, h_unperturbed, dm_initial, mode, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10)`**
+* **`evolve(spin, h_unperturbed, dm_initial, mode, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10, order=2)`**
 
   Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
   
@@ -96,7 +96,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   * `mode`: `pandas.DataFrame`
   
-    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `H_Multiple_Mode_Pulse` in page Hamiltonians for the details on the tabular organisation of these data.
+    Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `h_multiple_mode_pulse` in page Hamiltonians for the details on the tabular organisation of these data.
     
   * `pulse_time`: `float`
   
@@ -122,16 +122,27 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     Default value is 10.
     
-  **Action**
+  * `order` : `int`
+  
+    Specifies at which order the Magnus expansion of the Hamiltonian is to be truncated. Anyway, for all the values greater than 3 the program will take into account only the 1<sup>st</sup>, 2<sup>nd</sup> and 3<sup>rd</sup>-order terms.
     
-  Sets the density matrix of the system at the specified initial value and then evolves it under the action of the specified pulse. Evolution is carried out in the picture set by parameter `picture`.
+    Default value is 2.
+  
+  **Action**
+  
+  If
+  * `pulse_time` is equal to 0;
+  * `dm_initial` is very close to the identity (with an error margin of 10<sup>-10</sup> for each element)
+  the function returns `dm_initial` without performing any evolution.
+  
+  Otherwise, evolution is carried out in the picture determined by the same-named parameter. The evolution operator is built up appealing to the Magnus expansion of the full Hamiltonian of the system (truncated to the order specified by the same-named argument).
   
   **Returns**
   
   The `Density_Matrix` object representing the state of the system (in the Schroedinger picture) evolved through a time `pulse_time` under the action of the specified pulse.
   
   
-* **`RRF_Operator(spin, RRF_par)`**
+* **`RRF_operator(spin, RRF_par)`**
 
   Returns the operator for the change of picture equivalent to moving to the RRF.
   
@@ -147,18 +158,18 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     |      key      |  value  |
     |      ---      |  -----  |
-    | `'omega_RRF'` | `float` |
+    |   `'nu_RRF'`  | `float` |
     | `'theta_RRF'` | `float` |
     |  `'phi_RRF'`  | `float` |
     
-    where `'omega_RRF'` is the frequency of rotation of the RRF (in MHz), while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame (in radians).
+    where `'nu_RRF'` is the frequency of rotation of the RRF (in MHz), while `'theta_RRF'` and `'phi_RRF'` are the polar and azimuthal angles of the normal to the plane of rotation in the LAB frame (in radians).
     
   **Returns**
     
   An `Observable` object representing the operator which generates the change to the RRF picture.
   
   
-* **`Plot_Real_Density_Matrix(dm, show=True, save=False, name='RealPartDensityMatrix', destination='')`**
+* **`plot_real_part_density_matrix(dm, show=True, save=False, name='RealPartDensityMatrix', destination='')`**
 
   Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
   
@@ -200,10 +211,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Returns**
   
-  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
+  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
  
 
-* **`Transition_Spectrum(spin, h_unperturbed, normalized=True, dm_initial=0)`**
+* **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
 
   Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
   
@@ -224,19 +235,20 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `normalized`: `bool`
   
     Specifies wether the difference between the states' populations are to be taken into account in the calculation of the line intensities. When `normalized=True`, they are not, when `normalized=False`, the intensities are weighted by the differences p(b)-p(a) just like in the formula above.
+    
+    Default value is `True`.
   
   * `dm_initial`: `Density_Matrix`
   
-    Density matrix of the system at time t=0, when the system is at equilibrium.
+    Density matrix of the system at time t=0, just before the application of the pulse.
     
-    The default value is 0, and it should be left so only when `normalized=True`, when the initial density matrix is not needed.
-    
+    The default value is `'none'`, and it should be left so only when `normalized=True`, since the initial density matrix is not needed.
   
   **Action**
   
   Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
   
-  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations).
+  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations, according to `normalized`).
   
   **Returns**
   
@@ -244,12 +256,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `[1]`: The list of the corresponding intensities (in arbitrary units).
   
-  The frequencies and intensities located in the same position in the list refer to the same transition.
   
-  
-* **`Plot_Transition_Spectrum(frequencies, probabilities, show=True, save=False, name='TransitionSpectrum', destination='')`**
+* **`plot_power_absorption_spectrum(frequencies, intensities, show=True, save=False, name='PowerAbsorptionSpectrum', destination='')`**
 
-  Plots the transition probabilities as a function of the corresponding frequencies.
+  Plots the power absorption intensities as a function of the corresponding frequencies.
   
   **Parameters**
   
@@ -257,9 +267,9 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Frequencies of the transitions (in MHz).
     
-  * `probabilities`: list
+  * `intensities`: list
   
-    Probabilities of the transitions.
+    Intensities of the transitions (in a.u.).
     
   * `show`: `bool`
   
@@ -277,7 +287,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Name with which the graph will be saved.
     
-    Default value is `'TransitionSpectrum'`.
+    Default value is `'PowerAbsorptionSpectrum'`.
     
   * `destination`: string
   
@@ -287,16 +297,16 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  If `show=True`, generates a graph with the frequencies of transition on the x axis (in MHz) and the probabilities on the y axis (in arbitrary units).
+  If `show=True`, generates a graph with the frequencies of transition on the x axis and the corresponding intensities on the y axis.
   
-  [[Wiki_Pictures/TransitionSpectrum.png]]
+  [[Wiki_Pictures/PowerAbsorptionSpectrum.png]]
   
   **Returns**
   
-  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
+  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
-* **`FID_Signal(spin, h_unperturbed, dm, time_window, T2=100, theta=0, phi=0)`**
+* **`FID_signal(spin, h_unperturbed, dm, acquisition_time, T2=100, theta=0, phi=0)`**
 
   Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the evolved density matrix of the system, the time interval of acquisition, the relaxation time T<sub>2</sub> and the direction of the detection coils are given.
   
@@ -314,7 +324,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
      Density matrix representing the state of the system at the beginning of the acquisition of the signal.
     
-  * `time_window`: `float`
+  * `acquisition_time`: `float`
   
     Duration of the acquisition of the signal, expressed in microseconds.
     
@@ -332,7 +342,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Samples the time interval \[0, `time_window`] with approximately 10 points per microsecond.
+  Samples the time interval \[0, `acquisition_time`] with approximately 10 points per microsecond.
   
   The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the plane specified by (`theta`, `phi`) of the LAB system. Thus, it is calculated through the formula
   
@@ -342,14 +352,14 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `[0]`: `np.ndarray`
   
-    Vector of equally spaced sampled instants of time in the interval \[0, `time_window`] (in microseconds).
+    Vector of equally spaced sampled instants of time in the interval \[0, `acquisition_time`] (in microseconds).
   
   * `[1]`: `np.ndarray`
   
     FID signal evaluated at the discrete times reported in the first output (in arbitrary units).
 
 
-* **`Plot_FID_Signal(times, FID, show=True, save=False, name='FIDSignal', destination='')`**
+* **`plot_real_part_FID_signal(times, FID, show=True, save=False, name='FIDSignal', destination='')`**
 
   Plots the real part of the FID signal as a function of time.
   
@@ -395,10 +405,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Returns**
   
-  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
+  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
-* **`Fourier_Transform_Signal(signal, times, frequency_start, frequency_stop)`**
+* **`fourier_transform_signal(signal, times, frequency_start, frequency_stop)`**
 
   Computes the Fourier transform of the passed time-domain signal over the frequency interval \[`frequency_start`, `frequency_stop`]. The implemented Fourier transform operation is
   
@@ -428,10 +438,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `[1]`: `np.ndarray`
   
-    Fourier transform of the signal evaluated at the discrete frequencies reported in the first output.
+    Fourier transform of the signal evaluated at the discrete frequencies reported in the first output (in a.u.).
     
     
-* **`Fourier_Phase_Shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
+* **`fourier_phase_shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
 
   Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency_hint`.
 
@@ -439,11 +449,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `frequencies`: `np.ndarray`
   
-    Sampled value of frequency (in MHz). 
+    Sampled values of frequency (in MHz). 
   
   * `fourier`: `np.ndarray`
   
-    Sampled values of the Fourier transform of the signal.
+    Sampled values of the Fourier transform of the signal (in a.u.).
   
   * `peak_frequency_hint`: `float`
   
@@ -463,10 +473,10 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   **Returns**
   
-  A `float` representing the desired phase shift.
+  A `float` representing the desired phase shift (in radians).
   
 
-* **`Plot_Fourier_Transform(frequencies, fourier, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
+* **`plot_fourier_transform(frequencies, fourier, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
 
   Plots the Fourier transform of a signal as a function of the frequency.
   
@@ -478,7 +488,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `fourier`: list
   
-    Sampled values of the Fourier transform.
+    Sampled values of the Fourier transform (in a.u.).
     
   * `square_modulus`: `bool`
   
@@ -516,7 +526,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Returns**
   
-  An object of the class `matplotlib.figure.Figure` containing all the elements of the figure built up by the function.
+  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
   
