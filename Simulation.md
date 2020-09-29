@@ -330,7 +330,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `T2`: `float`
   
-    Characteristic time of relaxation of the component of the magnetization on the plane of detection. It is measured in microseconds.
+    Characteristic time of relaxation of the component of the magnetization on the plane of detectionvanishing. It is measured in microseconds.
     
     Default value is 100 (microseconds).
     
@@ -414,13 +414,13 @@ The high-level tasks of the program are carried out by the functions defined in 
   An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
-* **`fourier_transform_signal(signal, times, frequency_start, frequency_stop)`**
+* **`fourier_transform_signal(signal, times, frequency_start, frequency_stop, opposite_frequency=False)`**
 
-  Computes the Fourier transform of the passed time-domain signal over the frequency interval \[`frequency_start`, `frequency_stop`]. The implemented Fourier transform operation is
+  Computes the Fourier transform of the passed time-dependent signal over the frequency interval \[`frequency_start`, `frequency_stop`]. The implemented Fourier transform operation is
   
   [[Wiki_Pictures/FourierTransform.png]]
   
-  where S is the original signal and T is its duration.
+  where S is the original signal and T is its duration. In order to have a reliable Fourier transform, the signal should be very small beyond time T.
 
   **Parameters**
   
@@ -436,6 +436,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Left and right bounds of the frequency interval of interest, respectively (in MHz).
     
+  * `opposite_frequency`: `bool`
+  
+    When it is `True`, the function computes the Fourier spectrum of the signal in both the intervals `frequency_start` -> `frequency_stop` and -`frequency_start` -> -`frequency_stop` (the arrow specifies the ordering of the Fourier transform's values when they are stored in the arrays to be returned).
+    
   **Returns**
   
   * `[0]`: `np.ndarray`
@@ -445,6 +449,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `[1]`: `np.ndarray`
   
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output (in a.u.).
+    
+  If `opposite_frequency=True`, the function also returns:
+    
+  * `[2]`: `np.ndarray`
+  
+    Fourier transform of the signal evaluated at the discrete frequencies reported in the first output *changed by sign* (in a.u.).
     
     
 * **`fourier_phase_shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
