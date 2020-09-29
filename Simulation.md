@@ -549,6 +549,8 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   [[Wiki_Pictures/FourierTransformPlot.png]]
   
+  [[Wiki_Pictures/FourierTransformDoublePlot.png]]
+  
   **Returns**
   
   An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
