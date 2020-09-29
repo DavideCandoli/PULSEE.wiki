@@ -306,7 +306,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
-* **`FID_signal(spin, h_unperturbed, dm, acquisition_time, T2=100, theta=0, phi=0)`**
+* **`FID_signal(spin, h_unperturbed, dm, acquisition_time, T2=100, theta=0, phi=0, n_points=10)`**
 
   Simulates the free induction decay signal (FID) measured after the shut-off of the electromagnetic pulse, once the evolved density matrix of the system, the time interval of acquisition, the relaxation time T<sub>2</sub> and the direction of the detection coils are given.
   
@@ -340,9 +340,15 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     Default values are `theta=0`, `phi=0`.
     
+  * `n_points`: `float`
+  
+    Counts (approximatively) the number of points per microsecond in which the time interval \[0, `acquisition_time`] is sampled for the generation of the FID signal.
+    
+    Default value is 10.
+    
   **Action**
   
-  Samples the time interval \[0, `acquisition_time`] with approximately 10 points per microsecond.
+  Samples the time interval \[0, `acquisition_time`].
   
   The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the plane specified by (`theta`, `phi`) of the LAB system. Thus, it is calculated through the formula
   
