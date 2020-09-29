@@ -45,7 +45,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
     
-  * `initial_state`: either string or `np.ndarray`
+  * `initial_state`: either string or `numpy.ndarray`
   
     Specifies the state of the system at time t=0.
     
@@ -263,11 +263,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Parameters**
   
-  * `frequencies`: list
+  * `frequencies`: array-like
   
     Frequencies of the transitions (in MHz).
     
-  * `intensities`: list
+  * `intensities`: array-like
   
     Intensities of the transitions (in a.u.).
     
@@ -348,7 +348,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  Samples the time interval \[0, `acquisition_time`].
+  Samples the time interval \[0, `acquisition_time`] with `n_points` points per microsecond.
   
   The FID signal is simulated under the assumption that it is directly related to the time-dependent component of the magnetization on the plane specified by (`theta`, `phi`) of the LAB system. Thus, it is calculated through the formula
   
@@ -356,11 +356,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Returns**
   
-  * `[0]`: `np.ndarray`
+  * `[0]`: `numpy.ndarray`
   
     Vector of equally spaced sampled instants of time in the interval \[0, `acquisition_time`] (in microseconds).
   
-  * `[1]`: `np.ndarray`
+  * `[1]`: `numpy.ndarray`
   
     FID signal evaluated at the discrete times reported in the first output (in arbitrary units).
 
@@ -371,11 +371,11 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   **Parameters**
   
-  * `times`: list
+  * `times`: array-like
   
     Sampled instants of time (in microseconds).
     
-  * `FID`: list
+  * `FID`: array-like
   
     Sampled FID values (in arbitrary units).
     
@@ -424,11 +424,11 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   **Parameters**
   
-  * `signal`: list
+  * `signal`: array-like
   
-    Sampled signal to be transformed in the frequency domain.
+    Sampled signal to be transformed in the frequency domain (in a.u.).
   
-  * `times`: list
+  * `times`: array-like
   
     Sampled time domain (in microseconds).
   
@@ -442,17 +442,17 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Returns**
   
-  * `[0]`: `np.ndarray`
+  * `[0]`: `numpy.ndarray`
   
     Vector of 1000 equally spaced sampled values of frequency in the interval \[`frequency_start`, `frequency_stop`] (in MHz).
   
-  * `[1]`: `np.ndarray`
+  * `[1]`: `numpy.ndarray`
   
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output (in a.u.).
     
   If `opposite_frequency=True`, the function also returns:
     
-  * `[2]`: `np.ndarray`
+  * `[2]`: `numpy.ndarray`
   
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output *changed by sign* (in a.u.).
     
@@ -463,11 +463,11 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   **Parameters**
   
-  * `frequencies`: `np.ndarray`
+  * `frequencies`: array-like
   
     Sampled values of frequency (in MHz). 
   
-  * `fourier`: `np.ndarray`
+  * `fourier`: array-like
   
     Sampled values of the Fourier transform of the signal (in a.u.).
   
@@ -490,21 +490,27 @@ The high-level tasks of the program are carried out by the functions defined in 
   **Returns**
   
   A `float` representing the desired phase shift (in radians).
-  
 
-* **`plot_fourier_transform(frequencies, fourier, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
+
+* **`plot_fourier_transform(frequencies, fourier, fourier_neg=None, square_modulus=False, show=True, save=False, name='FTSignal', destination='')`**
 
   Plots the Fourier transform of a signal as a function of the frequency.
   
   **Parameters**
   
-  * `frequencies`: list
+  * `frequencies`: array-like
   
     Sampled values of frequency (in MHz).
     
-  * `fourier`: list
+  * `fourier`: array-like
   
     Sampled values of the Fourier transform (in a.u.).
+    
+  * `fourier_neg`: array-like
+  
+    Sampled values of the Fourier transform (in a.u.) evaluated at the frequencies in `frequencies` changed by sign.
+    
+    Default value is `None`.
     
   * `square_modulus`: `bool`
   
@@ -536,7 +542,10 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  If `show=True`, generates a plot of the Fourier transform of the passed complex signal as a function of the frequency.
+  Builds up a plot of the Fourier transform of the passed complex signal as a function of the frequency.
+  If `fourier_neg` is different from `None`, two graphs are built up which represent respectively the Fourier spectra for counter-clockwise and clockwise rotation frequencies.
+  
+  If `show=True`, the figure is printed on screen.
   
   [[Wiki_Pictures/FourierTransformPlot.png]]
   
