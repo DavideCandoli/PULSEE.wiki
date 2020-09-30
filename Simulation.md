@@ -457,7 +457,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output *changed by sign* (in a.u.).
     
     
-* **`fourier_phase_shift(frequencies, fourier, peak_frequency_hint, search_window=0.1)`**
+* **`fourier_phase_shift(frequencies, fourier, fourier_neg=None, peak_frequency_hint=0, search_window=0.1)`**
 
   Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency_hint`.
 
@@ -469,11 +469,19 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   * `fourier`: array-like
   
-    Sampled values of the Fourier transform of the signal (in a.u.).
+    Values of the Fourier transform of the signal (in a.u.) sampled at the frequencies passed as the first argument.
+    
+  * `fourier_neg`: array-like
+  
+    Values of the Fourier transform of the signal (in a.u.) sampled at the opposite of the frequencies passed as the first argument. When `fourier_neg` is passed, it is possible to specify a `peak_frequency_hint` located in the range `frequencies` changed by sign.
+    
+    Default value is `None`.
   
   * `peak_frequency_hint`: `float`
   
     Indicative position of the peak of interest in the Fourier spectrum.
+    
+    Default value is 0.
 
   * `search_window`: `float`
   
