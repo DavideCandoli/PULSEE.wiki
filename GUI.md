@@ -2,10 +2,11 @@ The graphic user interface (GUI) provides a direct and user-friendly access to t
 
 In the following, the structure of the interface is described and illustrated.
 
-The application connected with the simulation software is called PulseBit, and is divided in three main sections:
+The application connected with the simulation software is called PulseBit, and is divided in four main sections:
 1. **System parameters**: Lists the set of physical quantities of the nuclear system which are relevant for the scope of an NMR/NQR experiment;
-1. **Pulse sequence**: Lists the set of parameters associated with each electromagnetic pulse involved in the experiment.
-1. **Results of the simulation**: Provides the parameters of the experimental procedure and shows the final plots of the NMR spectrum and the evolved state at each stage of the pulse sequence.
+1. **Pulse sequence**: Lists the set of parameters associated with each electromagnetic pulse involved in the experiment;
+1. **Evolved states**: Displays the density matrix of the system at each stage of the pulse sequence;
+1. **NMR/NQR Spectrum**: Lists the set of parameters associated with the acquisition and analysis of the FID signal and shows the graph of the resulting NMR spectrum.
 
 **Remark:** In the whole application, a text input left empty will make the corresponding quantity take a null value. This is not always a safe practice, because in some circumstances it might raise an error.
 
@@ -27,9 +28,9 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   
   If the value entered in this place cannot be interpreted as a spin quantum number, an error message will appear just below the text input.
   
-* **Gyromagnetic ratio**
+* **Gamma/2pi**
 
-  The name of this input is self-explanatory.
+  Reduced gyromagnetic ratio of the nuclear spin.
   
 * **Magnetic field**
 
@@ -39,7 +40,7 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   * Theta<sub>z</sub>
   * Phi<sub>z</sub>
   
-  The two angles stand respectively for the polar and azimuthal angle which define the orientation of the magnetic field with respect to the laboratory frame.
+  The two angles stand respectively for the polar and azimuthal angles which define the orientation of the magnetic field with respect to the laboratory frame.
   
 * **Quadrupole interaction**
 
@@ -53,13 +54,15 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   
   The three angles stand for the Euler angles which specify the relative orientation of the system of the principal axes of the EFG and the laboratory system.
   
+  Once the system has been set up, an additional label appears that shows the value of the quantity nu<sub>Q</sub>.
+  
 * **Relaxation time**
 
-  Characteristic time of the relaxation process of the magnetization.
+  Characteristic time for the relaxation of the magnetization.
   
 * **Initial density matrix**
 
-  Controls of the shape of the density matrix before the application of any pulse.
+  Controls of the state of the system before the application of any pulse.
   
   * Canonical
   
@@ -75,7 +78,7 @@ After setting up the nuclear system, a histogram representation of the real part
 
 [[Wiki_Pictures/GUISystemParameters3.png]]
 
-If the set up of the system fails, an error message will appear at the bottom of the page which explains what has gone wrong. Also, a button named **traceback** will appear on screen: pressing this button will quit the application and print on terminal all the details associated with this error.
+If the set up of the system fails, an error message will appear at the bottom of the page which explains what has gone wrong. Also, a button named **traceback** will show up: pressing this button will quit the application and print on terminal all the details of the error occurred.
   
 
 ### Pulse sequence
@@ -139,7 +142,7 @@ The last panel of the GUI (labeled **Evolve**) is where you can specify addition
 
 * **Time of acquisition of the FID signal**
 
- Duration of the FID signal recorded after each pulse of the sequence.
+  Duration of the FID signal recorded after each pulse of the sequence.
  
 * **Square modulus of the NMR signal**
 
