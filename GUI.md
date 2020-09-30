@@ -105,7 +105,7 @@ The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters o
     
   * Table of the electromagnetic modes
   
-    The pulse might be formed by 1 or 2 distinct modes of radiation. In order to set this number, the **+** and **-** buttons have been implemented.
+    The pulse might be formed by 1 or 2 linearly polarized modes of radiation. In order to set this number, the **+** and **-** buttons have been implemented.
     
     The table lists all the fundamental parameters of each mode, namely:
       * Frequency
@@ -120,7 +120,7 @@ The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters o
   
     These buttons represent two alternative ways to carry out the evolution of the system, as explained by pressing the question mark on their right.
     
-    When RRF (Rotating Reference Frame) is down, the state of the system is evolved in a frame rotating with respect to the laboratory frame with the angular frequency and the direction of rotation to be specified in the text inputs below (Theta<sub>RRF</sub> and Phi<sub>RRF</sub> indicate the direction of the **angular frequency vector**). This method is recommended when the applied pulse has a well-defined circular polarization, so that casting the state of the system in a frame which rotates together with the applied rotating field eliminates any time-dependence in the Hamiltonian of the system, leading to exact results of integration.
+    When RRF (Rotating Reference Frame) is down, the state of the system is evolved in a frame rotating with respect to the laboratory frame with the angular frequency and the direction of rotation to be specified in the text inputs below (theta<sub>RRF</sub> and phi<sub>RRF</sub> indicate the direction of the *angular frequency vector*). This method is recommended when the applied pulse has a well-defined circular polarization, so that casting the state of the system in a frame which rotates together with the applied rotating field eliminates any time-dependence in the Hamiltonian of the system, leading to exact results of integration.
     
     When IP (Interaction Picture) is down, the state of the system is evolved in a dynamical picture where the only relevant term of the Hamiltonian is the perturbing field.
 
@@ -128,11 +128,28 @@ When all the desired pulses have been defined exhaustively, the pulse sequence m
 
 If anything fails in this task, an error message will be displayed at the bottom of the page, together with a **traceback** button with the same function as in the previous panel.
 
-### Results of the simulation
+### Evolved states
 
-[[Wiki_Pictures/GUIResultsEvolution1.png]]
+[[Wiki_Pictures/GUIEvolvedStates1.png]]
 
-The last panel of the GUI (labeled **Evolve**) is where you can specify additional parameters connected with the acquisition and elaboration of simulated data and visualize the results of the whole simulation.
+The last panel of the GUI (labeled **Evolve**) is where the evolution of the system is triggered and the evolved states of the system are visualized.
+
+The evolution is started after pressing the blue button **Launch evolution**. The failure of this task is followed by an error message and a traceback button, just like for the other buttons.
+
+Once this computation is over, the density matrices corresponding to the states of the system after each step of the pulse sequence are displayed in the form of histograms indicating the real part of the density matrix.
+
+[[Wiki_Pictures/GUIEvolvedStates2.png]]
+
+
+
+
+
+
+
+
+
+
+
 
 * **Normal to the plane of the detection coils**
 
