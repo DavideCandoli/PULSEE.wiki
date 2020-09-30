@@ -131,8 +131,10 @@ The high-level tasks of the program are carried out by the functions defined in 
   **Action**
   
   If
+  
   * `pulse_time` is equal to 0;
   * `dm_initial` is very close to the identity (with an error margin of 10<sup>-10</sup> for each element)
+  
   the function returns `dm_initial` without performing any evolution.
   
   Otherwise, evolution is carried out in the picture determined by the same-named parameter. The evolution operator is built up appealing to the Magnus expansion of the full Hamiltonian of the system (truncated to the order specified by the same-named argument).
@@ -485,7 +487,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   * `search_window`: `float`
   
-    Tolerance bar within which the actual maximum of the Fourier spectrum is searched.
+    Tolerance bar within which the actual maximum of the Fourier spectrum is sought.
 
   **Action**
   
