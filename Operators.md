@@ -122,9 +122,9 @@ Operators are linear applications which transform vectors inside a given linear 
 
 * **`exp()`**
 
-  Returns the exponential of the operator.
+  Returns a new `Operator` object representing the exponential of the operator.
   
-  This is a new `Operator` object constructed using the function `Pade_Exp.expm(A, q)`, which exploits the Padè approximation to the order `q` for the calculation of matrix exponentials. In this program, `q` has been set to 45.
+  The program exploits the Padè approximation for the calculation of matrix exponentials.
 
 
 * **`diagonalisation()`**
