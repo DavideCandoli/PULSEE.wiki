@@ -74,6 +74,98 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `[2]`: `Density_Matrix`
   
     The density matrix representing the state of the system at time t=0, initialised according to `initial_state`.
+    
+    
+* **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
+
+  Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
+  
+  [[Wiki_Pictures/TransitionSpectrumFormula.png]]
+
+  where p(i) represents the fraction of nuclei in the eigenstate i at equilibrium, u<sub>x</sub> is the x-component of the magnetic moment of the nucleus and e<sub>i</sub> is the energy of eigenstate i.
+  
+  **Parameters**
+  
+  * `spin`: `Nuclear_Spin`
+  
+    Spin under study.
+  
+  * `h_unperturbed`: `Operator`
+  
+    Unperturbed Hamiltonian of the system (in MHz).
+    
+  * `normalized`: `bool`
+  
+    Specifies wether the difference between the states' populations are to be taken into account in the calculation of the line intensities. When `normalized=True`, they are not, when `normalized=False`, the intensities are weighted by the differences p(b)-p(a) just like in the formula above.
+    
+    Default value is `True`.
+  
+  * `dm_initial`: `Density_Matrix`
+  
+    Density matrix of the system at time t=0, just before the application of the pulse.
+    
+    The default value is `'none'`, and it should be left so only when `normalized=True`, since the initial density matrix is not needed.
+  
+  **Action**
+  
+  Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
+  
+  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations, according to `normalized`).
+  
+  **Returns**
+  
+  * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed` (in MHz);
+  
+  * `[1]`: The list of the corresponding intensities (in arbitrary units).
+  
+  
+* **`plot_power_absorption_spectrum(frequencies, intensities, show=True, save=False, name='PowerAbsorptionSpectrum', destination='')`**
+
+  Plots the power absorption intensities as a function of the corresponding frequencies.
+  
+  **Parameters**
+  
+  * `frequencies`: array-like
+  
+    Frequencies of the transitions (in MHz).
+    
+  * `intensities`: array-like
+  
+    Intensities of the transitions (in a.u.).
+    
+  * `show`: `bool`
+  
+    When `False`, the graph constructed by the function will not be displayed.
+    
+    Default value is `True`.
+    
+  * `save`: `bool`
+  
+    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
+    
+    Default value is `False`.
+    
+  * `name`: string
+  
+    Name with which the graph will be saved.
+    
+    Default value is `'PowerAbsorptionSpectrum'`.
+    
+  * `destination`: string
+  
+    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
+    
+    Default value is the empty string (current directory).
+    
+  **Action**
+  
+  If `show=True`, generates a graph with the frequencies of transition on the x axis and the corresponding intensities on the y axis.
+  
+  [[Wiki_Pictures/PowerAbsorptionSpectrum.png]]
+  
+  **Returns**
+  
+  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
 
 
 * **`evolve(spin, h_unperturbed, dm_initial, mode, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10, order=2)`**
@@ -210,98 +302,6 @@ The high-level tasks of the program are carried out by the functions defined in 
   If `show=True`, draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
   
   [[Wiki_Pictures/DensityMatrixHisto.png]]
-  
-  **Returns**
-  
-  An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
- 
-
-* **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
-
-  Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
-  
-  [[Wiki_Pictures/TransitionSpectrumFormula.png]]
-
-  where p(i) represents the fraction of nuclei in the eigenstate i at equilibrium, u<sub>x</sub> is the x-component of the magnetic moment of the nucleus and e<sub>i</sub> is the energy of eigenstate i.
-  
-  **Parameters**
-  
-  * `spin`: `Nuclear_Spin`
-  
-    Spin under study.
-  
-  * `h_unperturbed`: `Operator`
-  
-    Unperturbed Hamiltonian of the system (in MHz).
-    
-  * `normalized`: `bool`
-  
-    Specifies wether the difference between the states' populations are to be taken into account in the calculation of the line intensities. When `normalized=True`, they are not, when `normalized=False`, the intensities are weighted by the differences p(b)-p(a) just like in the formula above.
-    
-    Default value is `True`.
-  
-  * `dm_initial`: `Density_Matrix`
-  
-    Density matrix of the system at time t=0, just before the application of the pulse.
-    
-    The default value is `'none'`, and it should be left so only when `normalized=True`, since the initial density matrix is not needed.
-  
-  **Action**
-  
-  Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
-  
-  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations, according to `normalized`).
-  
-  **Returns**
-  
-  * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed` (in MHz);
-  
-  * `[1]`: The list of the corresponding intensities (in arbitrary units).
-  
-  
-* **`plot_power_absorption_spectrum(frequencies, intensities, show=True, save=False, name='PowerAbsorptionSpectrum', destination='')`**
-
-  Plots the power absorption intensities as a function of the corresponding frequencies.
-  
-  **Parameters**
-  
-  * `frequencies`: array-like
-  
-    Frequencies of the transitions (in MHz).
-    
-  * `intensities`: array-like
-  
-    Intensities of the transitions (in a.u.).
-    
-  * `show`: `bool`
-  
-    When `False`, the graph constructed by the function will not be displayed.
-    
-    Default value is `True`.
-    
-  * `save`: `bool`
-  
-    When `False`, the plotted graph will not be saved on disk. When `True`, it will be saved with the name passed as `name` and in the directory passed as `destination`.
-    
-    Default value is `False`.
-    
-  * `name`: string
-  
-    Name with which the graph will be saved.
-    
-    Default value is `'PowerAbsorptionSpectrum'`.
-    
-  * `destination`: string
-  
-    Path of the directory where the graph will be saved (starting from the current directory). The name of the directory must be terminated with a slash /.
-    
-    Default value is the empty string (current directory).
-    
-  **Action**
-  
-  If `show=True`, generates a graph with the frequencies of transition on the x axis and the corresponding intensities on the y axis.
-  
-  [[Wiki_Pictures/PowerAbsorptionSpectrum.png]]
   
   **Returns**
   
