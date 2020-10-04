@@ -416,7 +416,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
   
   
-* **`fourier_transform_signal(signal, times, frequency_start, frequency_stop, opposite_frequency=False)`**
+* **`fourier_transform_signal(times, signal, frequency_start, frequency_stop, opposite_frequency=False)`**
 
   Computes the Fourier transform of the passed time-dependent signal over the frequency interval \[`frequency_start`, `frequency_stop`]. The implemented Fourier transform operation is
   
@@ -426,13 +426,13 @@ The high-level tasks of the program are carried out by the functions defined in 
 
   **Parameters**
   
-  * `signal`: array-like
-  
-    Sampled signal to be transformed in the frequency domain (in a.u.).
-  
   * `times`: array-like
   
     Sampled time domain (in microseconds).
+    
+  * `signal`: array-like
+  
+    Sampled signal to be transformed in the frequency domain (in a.u.).
   
   * `frequency_start`, `frequency_stop`: `float`
   
