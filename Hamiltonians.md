@@ -66,14 +66,111 @@ Each one of these contributions is represented by a distinct function, which tak
   
    Asymmetry parameter of the EFG;
   
-  * `alpha_q`, `beta_q`, `gamma_q`: `float` representing the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
+  
+   Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
 
   **Returns**
   
   If the quantum number of the spin is 1/2, the whole calculation is skipped and a null `Observable` object is returned.
   
-  Otherwise, the function returns the `Observable` object which correctly represents the quadrupolar Hamiltonian in the laboratory reference frame (expressed in MHz).
+  Otherwise, the function returns the `Observable` object which represents the quadrupolar Hamiltonian in the laboratory reference frame (expressed in MHz).
+  
+  
+* **`v0_EFG(eta, alpha_q, beta_q, gamma_q)`**
+
+  Returns the component V<sup>0</sup> of the EFG tensor (divided by eq) as seen in the LAB system. This quantity is expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
+
+  [[Wiki_Pictures/V0.png]]
+
+  **Parameters**
+    
+  * `eta`: `float` in the interval \[0, 1]
+  
+    Asymmetry parameter of the EFG;
+  
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
+  
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+  
+  **Returns**
+  
+  A `float` representing the component V<sup>0</sup> (divided by eq) of the EFG tensor evaluated in the LAB system.
+  
+  **Raises**
+  
+  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
+  
+
+* **`v1_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
+
+  Returns the components V<sup>+/-1</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
+
+  [[Wiki_Pictures/V1.png]]
+
+  **Parameters**
+  
+  * `sign`: `float`
+  
+    Specifies wether the V<sup>+1</sup> or the V<sup>-1</sup> component is to be computed;
+    
+  * `eta`: `float` in the interval \[0, 1]
+  
+    Asymmetry parameter of the EFG;
+  
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
+  
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+  
+  **Returns**
  
+  A complex number representing the component:
+ 
+  * V<sup>+1</sup>, if `sign` is positive;
+ 
+  * V<sup>-1</sup>, if `sign` is negative.
+  
+  of the EFG tensor (divided by eq).
+  
+  **Raises**
+  
+  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
+
+
+* **`v2_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
+
+  Returns the components V<sup>+/-2</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
+
+  [[Wiki_Pictures/V2.png]]
+
+  **Parameters**
+  
+  * `sign`: `float`
+  
+    Specifies wether the V<sup>+2</sup> or the V<sup>-2</sup> component is to be returned;
+    
+  * `eta`: `float` in the interval \[0, 1]
+  
+    Asymmetry parameter of the EFG tensor;
+  
+  * `alpha_q`, `beta_q`, `gamma_q`: `float`
+  
+    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+  
+  **Returns**
+ 
+  A `float` representing the component:
+ 
+  * V<sup>+2</sup>, if `sign` is positive;
+  
+  * V<sup>-2</sup>, if `sign` is negative.
+  
+  of the EFG tensor (divided by eq).
+  
+  **Raises**
+ 
+  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
+  
 
 * **`h_single_mode_pulse(spin, frequency, phase, H_1, theta_1, phi_1, t)`**
 
@@ -178,99 +275,6 @@ Each one of these contributions is represented by a distinct function, which tak
   `Observable` object representing the Hamiltonian of the pulse evaluated at time `t` in the new picture (in MHz).
   
 
-* **`v0_EFG(eta, alpha_q, beta_q, gamma_q)`**
-
-  Returns the component V<sup>0</sup> of the EFG tensor (divided by eq) as seen in the LAB system. This quantity is expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
-
-  [[Wiki_Pictures/V0.png]]
-
-  **Parameters**
-    
-  * `eta`: `float` in the interval \[0, 1]
-  
-    Asymmetry parameter of the EFG;
-  
-  * `alpha_q`, `beta_q`, `gamma_q`: `float`
-  
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
-  
-  **Returns**
-  
-  A `float` representing the component V<sup>0</sup> (divided by eq) of the EFG tensor evaluated in the LAB system.
-  
-  **Raises**
-  
-  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
-  
-
-* **`v1_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
-
-  Returns the components V<sup>+/-1</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
-
-  [[Wiki_Pictures/V1.png]]
-
-  **Parameters**
-  
-  * `sign`: `float`
-  
-    Specifies wether the V<sup>+1</sup> or the V<sup>-1</sup> component is to be computed;
-    
-  * `eta`: `float` in the interval \[0, 1]
-  
-    Asymmetry parameter of the EFG;
-  
-  * `alpha_q`, `beta_q`, `gamma_q`: `float`
-  
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
-  
-  **Returns**
- 
-  A complex number representing the component:
- 
-  * V<sup>+1</sup>, if `sign` is positive;
- 
-  * V<sup>-1</sup>, if `sign` is negative.
-  
-  of the EFG tensor (divided by eq).
-  
-  **Raises**
-  
-  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
-
-
-* **`v2_EFG(sign, eta, alpha_q, beta_q, gamma_q)`**
-
-  Returns the components V<sup>+/-2</sup> of the EFG tensor (divided by eq) as seen in the LAB system. These quantities are expressed in terms of the Euler angles which relate PAS and LAB systems and the parameter `eta` as shown in the following formula:
-
-  [[Wiki_Pictures/V2.png]]
-
-  **Parameters**
-  
-  * `sign`: `float`
-  
-    Specifies wether the V<sup>+2</sup> or the V<sup>-2</sup> component is to be returned;
-    
-  * `eta`: `float` in the interval \[0, 1]
-  
-    Asymmetry parameter of the EFG tensor;
-  
-  * `alpha_q`, `beta_q`, `gamma_q`: `float`
-  
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
-  
-  **Returns**
- 
-  A `float` representing the component:
- 
-  * V<sup>+2</sup>, if `sign` is positive;
-  
-  * V<sup>-2</sup>, if `sign` is negative.
-  
-  of the EFG tensor (divided by eq).
-  
-  **Raises**
- 
-  `ValueError`, when the passed `eta` is not in the interval \[0, 1].
   
   
   
