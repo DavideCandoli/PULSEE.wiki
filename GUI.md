@@ -17,21 +17,17 @@ The application connected with the simulation software is called PulseBit, and i
 
 The first panel of the GUI, labeled **System**, stores all the input values which determine the intrinsic properties of the nuclear system.
 
-* **Nuclear species**
-
-  Dropdown menu which lists a number of the most common elements investigated in NMR/NQR experiments. Selecting one of them will automatically set the spin quantum number and the gyromagnetic ratio to their known value for that element.
+* **General properties**
   
-* **Spin quantum number**
-
-  Once an acceptable input is validated, a grid of (2s+1)x(2s+1)  cells will appear on the bottom of the page, which allows the manual entry of each element of the initial density matrix.
+  At the top of the page there are the inputs for some fundamental parameters of the system.
   
-  [[Wiki_Pictures/GUISystemParameters2.png]]
+  * A dropdown menu lists a number of the most common elements investigated in NMR/NQR experiments. Selecting one of them will automatically set the spin quantum number and the gyromagnetic ratio to their known value for that element.
   
-  If the value entered in this place cannot be interpreted as a spin quantum number, an error message will appear just below the text input.
+  * Spin quantum number
   
-* **Gamma/2pi**
-
-  Reduced gyromagnetic ratio of the nuclear spin.
+  * Gamma/2pi
+  
+    Reduced gyromagnetic ratio of the nuclear spin.
   
 * **Magnetic field**
 
@@ -57,27 +53,22 @@ The first panel of the GUI, labeled **System**, stores all the input values whic
   
   Once the system has been set up, an additional label appears that shows the value of the quantity nu<sub>Q</sub>.
   
-* **Relaxation time**
+* **Decoherence time**
 
-  Characteristic time for the relaxation of the magnetization.
+  Characteristic time of the exponential decay of the magnetization.
+  
+  [[Wiki_Pictures/GUISystemParameters2.png]]
   
 * **Initial density matrix**
 
-  Controls of the state of the system before the application of any pulse.
+  Controls of the state of the system before the application of any pulse. The state can be assigned in two alternative ways:
+  1. When the checkbox **Canonical** is active, the system will be prepared in its equilibrium state at the temperature specified in the same-named input;
   
-  * Canonical
-  
-    When it is checked, the system will be prepared in its equilibrium state at the specified temperature. When it is not checked, the grid of inputs associated with the initial density matrix is enabled.
-    
-  * Temperature
-
-  * Elements of the initial density matrix
+  1. If the user wants to set an arbitrary matrix, he has to generate the grid of inputs associated with the initial density matrix' elements by pressing the button **Set density matrix element by element**. Then, a grid of (2s+1)x(2s+1) cells, where s is the specified spin quantum number, will appear at the bottom of the page, which allows the manual entry of each element of the initial density matrix. These inputs are enabled only when the checkbox Canonical is not active.
   
 When all the required information has been provided, the system can be initialised after pressing the button **Set up the system** which appears at the bottom of the page.
 
 After setting up the nuclear system, a histogram representation of the real part of the initial density matrix appears just above the button.
-
-[[Wiki_Pictures/GUISystemParameters3.png]]
 
 If the set up of the system fails, an error message will appear at the bottom of the page which explains what has gone wrong. Also, a button named **traceback** will show up: pressing this button will quit the application and print on terminal all the details of the error occurred.
   
