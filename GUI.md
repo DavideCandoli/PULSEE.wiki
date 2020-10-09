@@ -203,11 +203,11 @@ The fourth panel of the GUI (labeled **Spectrum**) contains a set of inputs whic
   
   * Peak frequency
   
-    Indicative position of the peak with respect to which the phase adjustment is to be performed.
+    Position of the peak with respect to which the phase adjustment is to be performed.
     
-  * Uncertainty
+  * Width of the domain of integration
   
-    Error bar within which the position of the actual maximum of the Fourier spectrum is sought.
+    Sets the length of the interval (centered at the specified peak frequency) where the integration of the Fourier spectrum is carried out for the calculation of the corrective phase. This interval must include the full peak under study and none of the others in order for the phase adjustment to succeed.
     
   Once these inputs have been given, the button **Adjust phase** triggers the calculation of the phase shift required for the correction of the spectrum and a recalculation of this latter, which is eventually plotted on screen. Any error is handled through the traditional message-traceback button strategy.
   
