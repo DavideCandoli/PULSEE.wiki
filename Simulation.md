@@ -459,9 +459,9 @@ The high-level tasks of the program are carried out by the functions defined in 
     Fourier transform of the signal evaluated at the discrete frequencies reported in the first output *changed by sign* (in a.u.).
     
     
-* **`fourier_phase_shift(frequencies, fourier, fourier_neg=None, peak_frequency_hint=0, search_window=0.1)`**
+* **`fourier_phase_shift(frequencies, fourier, fourier_neg=None, peak_frequency=0, int_domain_width=0.5)`**
 
-  Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency_hint`.
+  Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency`.
 
   **Parameters**
   
@@ -475,25 +475,25 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `fourier_neg`: array-like
   
-    Values of the Fourier transform of the signal (in a.u.) sampled at the opposite of the frequencies passed as the first argument. When `fourier_neg` is passed, it is possible to specify a `peak_frequency_hint` located in the range `frequencies` changed by sign.
+    Values of the Fourier transform of the signal (in a.u.) sampled at the opposite of the frequencies passed as the first argument. When `fourier_neg` is passed, it is possible to specify a `peak_frequency` located in the range `frequencies` changed by sign.
     
     Default value is `None`.
   
-  * `peak_frequency_hint`: `float`
+  * `peak_frequency`: `float`
   
-    Indicative position of the peak of interest in the Fourier spectrum.
+    Position of the peak of interest in the Fourier spectrum.
     
     Default value is 0.
 
-  * `search_window`: `float`
+  * `int_domain_width`: `float`
   
-    Tolerance bar within which the actual maximum of the Fourier spectrum is sought.
+    Width of the domain (centered at `peak_frequency`) where the real and imaginary parts of the Fourier spectrum will be integrated.
+    
+    Default value is 0.5.
 
   **Action**
   
-  The function implements an algorithm with the purpose of localizing the intended peak inside a range of values of width `search_window` centered at `peak_frequency_hint`.
-  
-  Once the position of the peak has been detected, the phase shift is computed according to the formula
+  The function integrates both the real and the imaginary parts of the spectrum over an interval of frequencies centered at `peak_frequency` whose width is given by `int_domain_width`. Then, it computes the phase shift as
   
   [[Wiki_Pictures/PhaseShift.png]]
 
