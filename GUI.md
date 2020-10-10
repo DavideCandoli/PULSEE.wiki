@@ -83,7 +83,7 @@ The second panel of the GUI, labeled **Pulse**, is dedicated to the parameters o
 
   Sets the number of pulses which make up the sequence. This number is limited to a maximum of 4 by the GUI, while it has no upper bound in a generic simulation code.
   
-  When this input is validated, the parameters associated to these pulses appear on the left.
+  When this input is confirmed pressing return, the parameters associated to these pulses appear on the left.
   
   If a non-valid input is entered, an error message will appear explaining the problem.
   
