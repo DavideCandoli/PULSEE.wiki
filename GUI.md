@@ -17,11 +17,28 @@ The application connected with the simulation software is called PulseBit, and i
 
 The first panel of the GUI, labeled **System**, stores all the input values which determine the intrinsic properties of the nuclear system.
 
+* **Retrieve configuration**
+
+  In order to perform a simulation with the same input parameters already employed in a previous run of the GUI, one can specify the name of the JSON file where those input have been stored and press this button to fill in all the inputs just as they were set in the simulation which is to be reproduced.
+  
+  **Remark:** This button simply writes the parameters in the corresponding inputs of the GUI, but doesn't run the simulation automatically. One has to manually set up the system, the pulse sequence, launch the simulation and perform the data acquisition and analysis in order to visualize the results.
+  
+  Learn how to generate a JSON file which stores the inputs of a simulation below in this document, where the action of the button **Save configuration** is described.
+
 * **General properties**
   
   At the top of the page there are the inputs for some fundamental parameters of the system.
   
-  * A dropdown menu lists a number of the most common elements investigated in NMR/NQR experiments. Selecting one of them will automatically set the spin quantum number and the gyromagnetic ratio to their known value for that element.
+  * A dropdown menu provides a list of chemical elements which is read directly from a JSON file named *nuclear_species.txt*. This file must contain information about the spin quantum number and gyromagnetic ratio of each nucleus in the list, formatted as follows
+  
+    ```
+    {"species_1": {"spin quantum number": s_1, "gamma/2pi": g_1},
+     "species_2": {"spin quantum number": s_2, "gamma/2pi": g_2},
+     [...]
+     }
+    ```
+  
+    Selecting one of the elements in the dropdown will automatically set the spin quantum number and the gyromagnetic ratio to their known value for that element.
   
   * Spin quantum number
   
@@ -141,6 +158,12 @@ Once this computation is over, the density matrices corresponding to the states 
 [[Wiki_Pictures/GUINMRSpectrum1.png]]
 
 The fourth panel of the GUI (labeled **Spectrum**) contains a set of inputs which allow the user to manipulate the signal and plot its Fourier spectrum.
+
+* **Save configuration**
+
+  Stores all the values of the inputs written in each panel of the GUI in a JSON file whose name is to be specified in the blank below the button. This allows the exact reproduction of the current simulation in the future.
+  
+  See the description of button **Retrieve configuration** above to learn how to reset the data stored in such a file.
 
 * **Acquisition of the FID**
 
