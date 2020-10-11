@@ -232,7 +232,3 @@ The fourth panel of the GUI (labeled **Spectrum**) contains a set of inputs whic
 
   
   
-  
-  
-  
-  
