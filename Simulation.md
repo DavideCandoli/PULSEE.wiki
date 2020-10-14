@@ -342,6 +342,12 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     Default values are `theta=0`, `phi=0`.
     
+  * `reference_frequency`: float
+    
+    Specifies the frequency of rotation of the measurement apparatus with respect to the LAB system.
+    
+    Default value is 0.
+    
   * `n_points`: `float`
   
     Counts (approximatively) the number of points per microsecond in which the time interval \[0, `acquisition_time`] is sampled for the generation of the FID signal.
