@@ -467,7 +467,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
 * **`fourier_phase_shift(frequencies, fourier, fourier_neg=None, peak_frequency=0, int_domain_width=0.5)`**
 
-  Computes the phase factor which is to be added to the FID signal connected with the passed Fourier spectrum (`fourier`) in such a way that the real and imaginary part of the adjusted spectrum exhibit the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency`.
+  Computes the phase factor which must multiply the Fourier spectrum (`fourier`) in order to have the real and imaginary part of the adjusted spectrum showing the conventional dispersive/absorptive shapes at the peak specified by `peak_frequency`.
 
   **Parameters**
   
