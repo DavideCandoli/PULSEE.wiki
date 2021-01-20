@@ -223,7 +223,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
   [[Wiki_Pictures/MultiplePulse.png]]
   
-  where all quantities labelled with the subscript i belong to the single mode of the magnetic field **H**<sub>i</sub>.
+  where all quantities labelled with the subscript i belong to the single mode of the magnetic field **B**<sub>i</sub>.
   
   **Parameters**
   
@@ -238,10 +238,10 @@ Each one of these contributions is represented by a distinct function, which tak
     | index | `'frequency'` | `'amplitude'` | `'phase'` | `'theta_p'` | `'phi_p'` |
     | ----- | ------------- | ------------- | --------- | ----------- | --------- |
     |       |     (MHz)     |      (T)      |   (rad)   |    (rad)    |   (rad)   |
-    |   0   |    omega_0    |      H_0      |  phase_0  |   theta_0   |   phi_0   |
-    |   1   |    omega_1    |      H_1      |  phase_1  |   theta_1   |   phi_1   |
+    |   0   |    omega_0    |      B_0      |  phase_0  |   theta_0   |   phi_0   |
+    |   1   |    omega_1    |      B_1      |  phase_1  |   theta_1   |   phi_1   |
     |  ...  |      ...      |      ...      |    ...    |     ...     |    ...    |
-    |   N   |    omega_N    |      H_N      |  phase_N  |   theta_N   |   phi_N   |
+    |   N   |    omega_N    |      B_N      |  phase_N  |   theta_N   |   phi_N   |
   
     where the meaning of each column is analogous to the corresponding parameters in `h_single_mode_pulse`.
   
