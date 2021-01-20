@@ -172,13 +172,13 @@ Each one of these contributions is represented by a distinct function, which tak
   `ValueError`, when the passed `eta` is not in the interval \[0, 1].
   
 
-* **`h_single_mode_pulse(spin, frequency, phase, H_1, theta_1, phi_1, t)`**
+* **`h_single_mode_pulse(spin, frequency, phase, B_1, theta_1, phi_1, t)`**
 
   Computes the term of the Hamiltonian describing the interaction with a monochromatic and linearly polarized electromagnetic pulse. The mathematical formula for this quantity is the following:
   
   [[Wiki_Pictures/PulseHamiltonian.png]]
   
-  where all quantities labelled with the subscript 1 belong to the oscillating magnetic component **H**<sub>1</sub> of the electromagnetic wave.
+  where all quantities labelled with the subscript 1 belong to the oscillating magnetic component **B**<sub>1</sub> of the electromagnetic wave.
   
   **Parameters**
   
@@ -194,7 +194,7 @@ Each one of these contributions is represented by a distinct function, which tak
    
     Inital phase of the wave (at t=0) (expressed in radians).
   
-  * `H_1`: non-negative `float`
+  * `B_1`: non-negative `float`
   
     Maximum amplitude of the oscillating magnetic field (expressed in tesla).
   
@@ -214,7 +214,7 @@ Each one of these contributions is represented by a distinct function, which tak
  
   `ValueError`, in two distinct cases:
   1. When the passed `frequency` parameter is a negative quantity;
-  1. When the passed `H_1` parameter is a negative quantity.
+  1. When the passed `B_1` parameter is a negative quantity.
 
 
 * **`h_multiple_mode_pulse(spin, mode, t)`**
