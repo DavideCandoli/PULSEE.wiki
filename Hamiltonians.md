@@ -11,7 +11,7 @@ Each one of these contributions is represented by a distinct function, which tak
 
 ### Functions
 
-* **`h_zeeman(spin, theta_z, phi_z, H_0)`**
+* **`h_zeeman(spin, theta_z, phi_z, B_0)`**
 
   Computes the term of the Hamiltonian associated with the Zeeman interaction between the nuclear spin and the external static field. The mathematical formula for this quantity is the following:
   
@@ -31,7 +31,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
     Azimuthal angle of the magnetic field in the laboratory coordinate system (expressed in radians);
   
-  * `H_0`: non-negative `float`
+  * `B_0`: non-negative `float`
   
     Magnitude of the external magnetic field (expressed in tesla).
   
@@ -41,7 +41,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   **Raises**
  
-  `ValueError`, when the passed `H_0` is a negative number.
+  `ValueError`, when the passed `B_0` is a negative number.
 
 
 * **`h_quadrupole(spin, e2qQ, eta, alpha_q, beta_q, gamma_q)`**
