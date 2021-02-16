@@ -219,7 +219,8 @@ Each one of these contributions is represented by a distinct function, which tak
 
 * **`h_multiple_mode_pulse(spin, mode, t)`**
 
-  Computes the term of the Hamiltonian describing the interaction with a superposition of single-mode electromagnetic pulses. The mathematical formula for this quantity is the following:
+  Computes the term of the Hamiltonian describing the interaction with a superposition of single-mode electromagnetic pulses. If the passed argument `spin` is a `Nuclear_Spin` object, the returned Hamiltonian will describe the interaction between the pulse of radiation and the single spin; if it is a `Many_Spins` object, it will represent the interaction with the whole system of many spins.
+  The mathematical formula of this term of the Hamiltonian for a single spin is the following:
 
   [[Wiki_Pictures/MultiplePulse.png]]
   
@@ -227,9 +228,9 @@ Each one of these contributions is represented by a distinct function, which tak
   
   **Parameters**
   
-  * `spin`: `Nuclear_Spin`
+  * `spin`: `Nuclear_Spin` or `Many_Spins`
   
-    Spin under study;
+    Spin or spin system under study;
   
   * `mode`: `pandas.DataFrame`
   

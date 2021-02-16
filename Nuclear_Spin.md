@@ -1,4 +1,4 @@
-`Nuclear_Spin` is the package dedicated to the definition of the same-named class. Its instances represent full-fledged nuclear spins, equipped with their operator representations in cartesian and spherical components and other useful parameters.
+Nuclear_Spin is the package dedicated to the definition of the same-named class and its subclasses. The instances of `Nuclear_Spin` represent full-fledged nuclear spins, equipped with their operator representations in cartesian and spherical components and other useful parameters. The subclass `Many_Spins(Nuclear_Spin)`, on the other hand, allows to build up collections of two or more spins, provided with the operators for their total angular momentum.
 
 
 ### Class Nuclear_Spin
@@ -123,5 +123,71 @@ The spherical components of **I** are indicated as I<sub>0</sub>, I<sub>+</sub> 
   * `[2]`: an `Observable` object standing for the z component of the spin;
 
 
+### Class Many_Spins(Nuclear_Spin)
 
+Any composite quantum system possesses an intrinsic angular momentum represented by the sum of the individual spin operators of its parts. Notice, however, that each of the operators to be summed is in turn a tensor product of one of the individual spins and the identity operator related to the rest of the full system's Hilbert space. For example, the z component of the spin for a couple of nuclei is computed as
+
+[[Wiki_Pictures/ManySpinSum.png]]
+
+Following this rule, the constructor of the class `Many_Spins` computes and initialises the cartesian and spherical components of the total spin for a system of spins given as argument. Below you can find further details about the attributes and methods of this class.
+
+#### Attributes
+
+* `n_spins`: `int`
+
+  Number of spins in the system.
+  
+* `spin` : list
+
+  Set of the `Nuclear_Spin` objects representing each spin in the system.
+  
+* `d`: `int`
+
+  Dimensions of the full Hilbert space of the system.
+  
+* `I`: `dict`
+
+  Dictionary whose values are `Operator` objects representing the cartesian and spherical components of the spin, according to the key-value correspondence described above for the same-named attribute of class `Nuclear_Spin`.
+
+#### Methods
+
+* **`Many_Spins(*spins)`**
+
+  Constructs an instance of `Many_Spins`.
+  
+  **Parameters**
+  
+  * `spins`: list
+  
+    List of the `Nuclear_Spin` objects which represent the spins in the system.
+
+  **Action**
+  
+  Stores the `Nuclear_Spin` objects contained in the `spins` argument into the attribute `spin`, maintaining their original ordering.
+  
+  Initialises the attribute `d` with the product of each spin's dimensions `d`.
+  
+  Initialises the elements of the dictionary `I` from the corresponding attributes of its spin components by calling the method `many_spin_operator()`.
+
+  **Returns**
+  
+  The initialised `Many_Spins` object.
+  
+* **`many_spin_operator(component)`**
+
+  Returns the specified spherical or cartesian component of the spin operator of the `Many_Spins` system.
+  
+  **Parameters**
+  
+  * `component`: `str`
+  
+    Specifies which component of the overall spin is to be computed, following the key-value correspondence of the attribute `I` of `Nuclear_Spin`.
+    
+  **Returns**
+  
+  If `component = +, -`, an `Operator` object representing the corresponding spherical spin component is returned.
+  
+  If `component = x, y, z`, an `Observable` object representing the corresponding cartesian spin component is returned.
+  
+  
   
