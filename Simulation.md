@@ -263,7 +263,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   An `Observable` object representing the operator which generates the change to the RRF picture.
   
   
-* **`plot_real_part_density_matrix(dm, show=True, save=False, name='RealPartDensityMatrix', destination='')`**
+* **`plot_real_part_density_matrix(dm, many_spin_indexing = None, show=True, save=False, name='RealPartDensityMatrix', destination='')`**
 
   Generates a 3D histogram displaying the real part of the elements of the passed density matrix.
   
@@ -272,6 +272,12 @@ The high-level tasks of the program are carried out by the functions defined in 
   * `dm`: `Density_Matrix`
   
     Density matrix to be plotted.
+    
+  * `many_spin_indexing`: either `None` or list
+  
+    If it is different from `None`, the density matrix `dm` is interpreted as the state of a many spins' system, and this parameter provides the list of the dimensions of the subspaces of the full Hilbert space related to the individual nuclei of the system. The ordering of the elements of `many_spin_indexing` should match that of the single spins' density matrices in their tensor product resulting in `dm`.
+    
+    Default value is `None`.
     
   * `show`: `bool`
   
