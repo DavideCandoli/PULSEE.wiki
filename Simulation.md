@@ -2,22 +2,37 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 ### Functions
 
-* **`nuclear_system_setup(spin_par, zeem_par, quad_par, initial_state='canonical', temperature=1e-4)`**
+* **`nuclear_system_setup(spin_par, quad_par, zeem_par, j_matrix=None, initial_state='canonical', temperature=1e-4)`**
 
-  Sets up the nuclear system under study, returning the objects representing the spin, the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions) and the initial state of the system.
+  Sets up the nuclear system under study, returning the objects representing the spin (either a single one or a multiple spins' system), the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions) and the initial state of the system.
 
   **Parameters**
   
-  * `spin_par`: `dict`
+  * `spin_par`: `dict`/`list` of `dict`
   
-    Map containing information about the nuclear spin under consideration. The keys and values required to this argument are shown in the table below.
-  
+    Map/maps containing information about the nuclear spin/spins under consideration. The keys and values required to each dictionary in this argument are shown in the table below.
+    
     |           key          |         value        |
     |           ---          |         -----        |
     |   `'quantum number'`   | half-integer `float` |
     |      `'gamma/2pi'`     |        `float`       |
     
     The second item is the gyromagnetic ratio over 2 pi, measured in MHz/T.
+    
+
+  * `quad_par`: `dict`/`list` of `dict`
+    
+    Map/maps containing information about the quadrupolar interaction between the electric quadrupole moment and the EFG for each nucleus in the system. The keys and values required to each dictionary in this argument are shown in the table below:
+  
+    |           key           |       value        |
+    |           ---           |       -----        |
+    |  `'coupling constant'`  |      `float`       |
+    | `'asymmetry parameter'` | `float` in \[0, 1] |
+    |       `'alpha_q'`       |      `float`       |
+    |       `'beta_q'`        |      `float`       |
+    |       `'gamma_q'`       |      `float`       |
+    
+    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
   
   * `zeem_par`: `dict`
   
@@ -30,20 +45,14 @@ The high-level tasks of the program are carried out by the functions defined in 
     | `'field magnitude'` | positive `float` |
 
     where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system (to be measured in radians), while `field magnitude` is to be expressed in tesla.
-
-  * `quad_par`: `dict`
     
-    Map containing information about the quadrupolar interaction between the nucleus and the EFG. The keys and values required to this argument are shown in the table below:
-  
-    |           key           |       value        |
-    |           ---           |       -----        |
-    |  `'coupling constant'`  |      `float`       |
-    | `'asymmetry parameter'` | `float` in \[0, 1] |
-    |       `'alpha_q'`       |      `float`       |
-    |       `'beta_q'`        |      `float`       |
-    |       `'gamma_q'`       |      `float`       |
+  * `j_matrix`: `None` or `np.ndarray`
     
-    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
+    When it is `None`, the J-coupling effects are not taken into account.
+    
+    Array whose elements represent the coefficients J</sub>mn</sub> which determine the strength of the J-coupling between each pair of spins in the system. For the details on these data, see the same-named parameter in the description of the function `h_j_coupling` in the module `Hamiltonians.py`.
+      
+    Default value is `None`.
     
   * `initial_state`: either string or `numpy.ndarray`
   
@@ -63,19 +72,19 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Returns**
   
-  * `[0]`: `Nuclear_Spin`
+  * `[0]`: `Nuclear_Spin`/`Many_Spins`
   
-    The spin subject to the NMR/NQR experiment.
+    The single spin/spin system subject to the NMR/NQR experiment.
     
   * `[1]`: `Observable`
   
-    The unperturbed Hamiltonian, consisting of the Zeeman and quadrupolar terms (expressed in MHz).
+    The unperturbed Hamiltonian, consisting of the Zeeman, quadrupolar and J-coupling terms (expressed in MHz).
     
   * `[2]`: `Density_Matrix`
   
     The density matrix representing the state of the system at time t=0, initialised according to `initial_state`.
-    
-    
+
+
 * **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
 
   Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
