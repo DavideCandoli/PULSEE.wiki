@@ -274,7 +274,31 @@ Each one of these contributions is represented by a distinct function, which tak
   **Returns**
   
   `Observable` object representing the Hamiltonian of the pulse evaluated at time `t` in the new picture (in MHz).
+
+
+* **`h_j_coupling(spins, j_matrix)`**
+
+  Returns the term of the Hamiltonian describing the j-coupling between the spins of a system of many nuclei, computed through the following formula
   
+  [[Wiki_Pictures/JCouplingHamiltonian.png]]
+  
+  
+  **Parameters**
+  
+  * `spins`: `Many_Spins`
+  
+    Spins' system under study;
+  
+  * `j_matrix`: `np.ndarray`
+  
+    Array storing the coefficients J</sub>mn</sub> which enter the formula above.
+    
+    *Remark*: `j_matrix` doesn't have to be symmetric, since the function reads only those elements located in the upper half of the array with respect to its diagonal. This means that the elements `j_matrix[m, n]` which matter are those for which `m`<`n`.
+  
+  **Returns**
+  
+  `Observable` object acting on the full Hilbert space of the spins' system representing the Hamiltonian of the j-coupling between the spins.
+
 
   
   
