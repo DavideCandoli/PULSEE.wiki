@@ -87,17 +87,17 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 * **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
 
-  Computes the spectrum of power absorption of the system due to x-polarized single-mode pulses, appealing to the formula
+  Computes the spectrum of power absorption of the system due to x-polarized monochromatic pulses, appealing to the formula
   
   [[Wiki_Pictures/TransitionSpectrumFormula.png]]
 
-  where p(i) represents the fraction of nuclei in the eigenstate i at equilibrium, u<sub>x</sub> is the x-component of the magnetic moment of the nucleus and e<sub>i</sub> is the energy of eigenstate i.
+  where p(i) represents the fraction of nuclei in the eigenstate i at equilibrium, u<sub>x</sub> is the x-component of the magnetic moment of the full spin system and e<sub>i</sub> is the energy of eigenstate i.
   
   **Parameters**
   
-  * `spin`: `Nuclear_Spin`
+  * `spin`: `Nuclear_Spin` / `Many_Spins`
   
-    Spin under study.
+    Single spin/spin system under study.
   
   * `h_unperturbed`: `Operator`
   
@@ -109,11 +109,11 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     Default value is `True`.
   
-  * `dm_initial`: `Density_Matrix`
+  * `dm_initial`: `Density_Matrix` or `None`
   
     Density matrix of the system at time t=0, just before the application of the pulse.
     
-    The default value is `'none'`, and it should be left so only when `normalized=True`, since the initial density matrix is not needed.
+    The default value is `None`, and it should be left so only when `normalized=True`, since the initial density matrix is not needed.
   
   **Action**
   
