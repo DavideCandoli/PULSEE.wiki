@@ -2,7 +2,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 ### Functions
 
-* **`nuclear_system_setup(spin_par, quad_par, zeem_par, j_matrix=None, initial_state='canonical', temperature=1e-4)`**
+* **`nuclear_system_setup(spin_par, quad_par=None, zeem_par=None, j_matrix=None, initial_state='canonical', temperature=1e-4)`**
 
   Sets up the nuclear system under study, returning the objects representing the spin (either a single one or a multiple spins' system), the unperturbed Hamiltonian (made up of the Zeeman and quadrupolar contributions) and the initial state of the system.
 
@@ -33,9 +33,13 @@ The high-level tasks of the program are carried out by the functions defined in 
     |       `'gamma_q'`       |      `float`       |
     
     where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
-  
+    
+    When it is `None`, the quadrupolar interaction of all the spins in the system is not taken into account.
+    
+    The default value is `None`
+
   * `zeem_par`: `dict`
-  
+    
     Map containing information about the magnetic field interacting with the nuclear magnetic moment. The keys and values required to this argument are shown in the table below:
 
     |         key         |       value      |
@@ -43,16 +47,20 @@ The high-level tasks of the program are carried out by the functions defined in 
     |     `'theta_z'`     |      `float`     |
     |      `'phi_z'`      |      `float`     |
     | `'field magnitude'` | positive `float` |
-
+    
     where `'theta_z'` and `'phi_z'` are the polar and azimuthal angles of the magnetic field with respect to the LAB system (to be measured in radians), while `field magnitude` is to be expressed in tesla.
     
+    When it is `None`, the Zeeman interaction is not taken into account.
+    
+    The default value is `None`.
+    
   * `j_matrix`: `None` or `np.ndarray`
-    
-    When it is `None`, the J-coupling effects are not taken into account.
-    
+        
     Array whose elements represent the coefficients J</sub>mn</sub> which determine the strength of the J-coupling between each pair of spins in the system. For the details on these data, see the same-named parameter in the description of the function `h_j_coupling` in the module `Hamiltonians.py`.
       
-    Default value is `None`.
+    When it is `None`, the J-coupling effects are not taken into account.
+    
+    The default value is `None`.
     
   * `initial_state`: either string or `numpy.ndarray`
   
@@ -62,13 +70,13 @@ The high-level tasks of the program are carried out by the functions defined in 
     
     If a square complex array is passed, the function will return a `Density_Matrix` object directly initialised with it.
     
-    Default value is `canonical`.
+    The default value is `canonical`.
     
   * `temperature`: `float`
   
     Temperature of the system (in kelvin).
     
-    Default value is 10<sup>-4</sup>.
+    The default value is 10<sup>-4</sup>.
     
   **Returns**
   
@@ -177,7 +185,7 @@ The high-level tasks of the program are carried out by the functions defined in 
   An object of the class `matplotlib.figure.Figure` representing the figure built up by the function.
 
 
-* **`evolve(spin, h_unperturbed, dm_initial, mode, pulse_time, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10, order=2)`**
+* **`evolve(spin, h_unperturbed, dm_initial, mode=None, pulse_time=0, picture='RRF', RRF_par={'omega_RRF': 0, 'theta_RRF': 0, 'phi_RRF': 0}, n_points=10, order=2)`**
 
   Simulates the evolution of the density matrix of a nuclear spin under the action of an electromagnetic pulse in a NMR/NQR experiment.
   
@@ -199,9 +207,15 @@ The high-level tasks of the program are carried out by the functions defined in 
   
     Table of the parameters of each electromagnetic mode in the pulse. See the description of the same-named argument of the function `h_multiple_mode_pulse` in page Hamiltonians for the details on the tabular organisation of these data.
     
+    When it is `None`, the evolution of the system is performed for the given time duration without any applied pulse.
+    
+    The default value is `None`.
+  
   * `pulse_time`: `float`
   
     Duration of the pulse of radiation sent onto the sample (in microseconds).
+    
+    The default value is 0.
     
   * `picture`: `string`
   
