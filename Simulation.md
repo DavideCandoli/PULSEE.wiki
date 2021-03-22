@@ -32,7 +32,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     |       `'beta_q'`        |      `float`       |
     |       `'gamma_q'`       |      `float`       |
     
-    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the LAB system (to be expressed in radians).
+    where `'coupling constant'` stands for the product e<sup>2</sup>qQ in the expression of the quadrupole term of the Hamiltonian (to be provided in MHz), `'asymmetry parameter'` refers to the same-named property of the EFG, and `'alpha_q'`, `'beta_q'` and `'gamma_q'` are the Euler angles for the conversion from the LAB coordinate system to the system of the principal axes of the EFG tensor (PAS) (to be expressed in radians).
     
     When it is `None`, the quadrupolar interaction of all the spins in the system is not taken into account.
     
@@ -233,7 +233,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   * `n_points`: `float`
   
-    Counts (approximatively) the number of points per microsecond in which the time interval \[0, `pulse_time`] is sampled in the discrete approximation of the time-dependent Hamiltonian of the system.
+    Counts the number of points in which the time interval \[0, `pulse_time`] is sampled in the discrete approximation of the time-dependent Hamiltonian of the system.
     
     Default value is 10.
     

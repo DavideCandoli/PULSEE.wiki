@@ -68,7 +68,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-   Euler angles for the conversion from the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+   Euler angles for the conversion from the lab coordinate system (LAB) to the system of the principal axes of the EFG tensor (PAS) (expressed in radians).
 
   **Returns**
   
@@ -91,7 +91,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+    Euler angles for the conversion from the lab coordinate system (LAB) to the system of the principal axes of the EFG tensor (PAS) (expressed in radians).
   
   **Returns**
   
@@ -120,7 +120,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+    Euler angles for the conversion from the lab coordinate system (LAB) to the system of the principal axes of the EFG tensor (PAS) (expressed in radians).
   
   **Returns**
  
@@ -155,7 +155,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   * `alpha_q`, `beta_q`, `gamma_q`: `float`
   
-    Euler angles connecting the system of the principal axes of the EFG tensor (PAS) to the lab system (LAB) (expressed in radians).
+    Euler angles for the conversion from the lab coordinate system (LAB) to the system of the principal axes of the EFG tensor (PAS) (expressed in radians).
   
   **Returns**
  
@@ -278,10 +278,9 @@ Each one of these contributions is represented by a distinct function, which tak
 
 * **`h_j_coupling(spins, j_matrix)`**
 
-  Returns the term of the Hamiltonian describing the j-coupling between the spins of a system of many nuclei, computed through the following formula
+  Returns the term of the Hamiltonian describing the J-coupling between the spins of a system of many nuclei, computed through the following formula
   
   [[Wiki_Pictures/JCouplingHamiltonian.png]]
-  
   
   **Parameters**
   
@@ -297,7 +296,7 @@ Each one of these contributions is represented by a distinct function, which tak
   
   **Returns**
   
-  `Observable` object acting on the full Hilbert space of the spins' system representing the Hamiltonian of the j-coupling between the spins.
+  `Observable` object acting on the full Hilbert space of the spins' system representing the Hamiltonian of the J-coupling between the spins.
 
 
   
