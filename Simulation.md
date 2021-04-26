@@ -95,7 +95,7 @@ The high-level tasks of the program are carried out by the functions defined in 
 
 * **`power_absorption_spectrum(spin, h_unperturbed, normalized=True, dm_initial='none')`**
 
-  Computes the spectrum of power absorption of the system due to x-polarized monochromatic pulses, appealing to the formula
+  Computes the spectrum of the power absorbed by the system after the application of x-polarized resonant pulses, appealing to the formula
   
   [[Wiki_Pictures/TransitionSpectrumFormula.png]]
 
@@ -127,13 +127,13 @@ The high-level tasks of the program are carried out by the functions defined in 
   
   Diagonalises `h_unperturbed` and computes the frequencies of transitions between its eigenstates.
   
-  Then, it determines the relative proportions of the power absorption for different lines applying the formula above (with or without the states' populations, according to `normalized`).
+  Then, it determines the relative intensities of the power absorption for different resonant pulses applying the formula above (with or without the states' populations, according to `normalized`).
   
   **Returns**
   
   * `[0]`: The list of the frequencies of transition between the eigenstates of `h_unperturbed` (in MHz);
   
-  * `[1]`: The list of the corresponding intensities (in arbitrary units).
+  * `[1]`: The list of the corresponding power absorption intensities (in arbitrary units).
   
   
 * **`plot_power_absorption_spectrum(frequencies, intensities, show=True, save=False, name='PowerAbsorptionSpectrum', destination='')`**
