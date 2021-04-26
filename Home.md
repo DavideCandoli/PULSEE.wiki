@@ -1,1 +1,1 @@
-Welcome to the wiki of NQR/NMR Simulation Software!
+Welcome to the wiki of PULSEE (Program for the simULation of nuclear Spin Ensemble Evolution)!
