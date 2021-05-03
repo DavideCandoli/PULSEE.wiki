@@ -328,7 +328,7 @@ The high-level tasks of the program are carried out by the functions defined in 
     
   **Action**
   
-  If `show=True`, draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis.
+  If `show=True`, draws a histogram on a 2-dimensional grid representing the density matrix, with the real part of each element indicated along the z axis. Blue bars indicate the positive matrix elements, red bars the negative ones.
   
   [[Wiki_Pictures/DensityMatrixHisto.png]]
   
